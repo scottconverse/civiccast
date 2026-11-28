@@ -4,7 +4,9 @@ CivicCast v1.0.0-rc.9 is a complete native Windows station. It includes Python, 
 
 [RC9 manual PDF](https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.9/USER-MANUAL.pdf) · [rc.9 release notes](docs/releases/v1.0.0-rc.9-release-notes.md) · [Current source manual](docs/USER-MANUAL.md)
 
-`v1.0.0-rc.9` is the current [published release](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.9). Check `setup.exe` against the SHA-256 in the [release notes](docs/releases/v1.0.0-rc.9-release-notes.md), then run it with the adjacent `packs` and `station` folders intact, or use the download command below.
+The RC9 manual PDF was built before publish, so it still says the published release is rc.8.
+
+`v1.0.0-rc.9` is the current [published release](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.9). Check `setup.exe` against the SHA-256 on the [release page](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.9), then run it with the adjacent `packs` and `station` folders intact, or use the download command below.
 
 ## Download and install the complete station
 
