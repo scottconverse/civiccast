@@ -35,7 +35,7 @@ It replaces [`v1.0.0-rc.8`](https://github.com/scottconverse/civiccast/releases/
 What changed since rc.8, in plain words:
 
 - **The cable output no longer crashes** when a stream ends with a future-dated
-  closing frame. Every TS mux now guards against it.
+  closing frame. The cable output stream now guards against it.
 - **Automatic H.264 encoding prefers the Media Foundation encoder** over
   `nvh264enc`.
 - **The stall watchdog now sees a cable feed that has audio but no video.**
@@ -132,7 +132,7 @@ names the step in progress. If a download is interrupted, rerun the same command
 
 See [Install CivicCast on Windows](INSTALL-WINDOWS.md) for first setup, existing installations, offline copies and password recovery. Open **CivicCast Operator Console** after setup finishes.
 
-The [source manual](docs/USER-MANUAL.md) describes the current controls. The published RC9 manual ([PDF](https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.9/USER-MANUAL.pdf), [Word](https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.9/USER-MANUAL.docx)) covers that package's operation, installation and architecture. Online manual revisions reach installed copies with a replacement application package. Additional guides: [Admin](docs/admin-guide.md), [Meeting Operator](docs/meeting-operator-guide.md), [Records Clerk](docs/records-clerk-guide.md) and [Tester Start Here](docs/tester/START-HERE.md).
+The [source manual](docs/USER-MANUAL.md) describes the current controls. The published RC9 manual ([PDF](https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.9/USER-MANUAL.pdf), [Word](https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.9/USER-MANUAL.docx)) covers that package's operation, installation and architecture. The RC9 manual was built before publish, so it still says the published release is rc.8. Online manual revisions reach installed copies with a replacement application package. Additional guides: [Admin](docs/admin-guide.md), [Meeting Operator](docs/meeting-operator-guide.md), [Records Clerk](docs/records-clerk-guide.md) and [Tester Start Here](docs/tester/START-HERE.md).
 
 ### Developer — run from source, contribute
 
