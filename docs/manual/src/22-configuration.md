@@ -56,7 +56,7 @@ What the form does not show you, but the server chooses for you when you click *
 | --- | --- | --- |
 | Number of channels | 3 | The channels `public`, `education` and `government` |
 | Default channel | `government` | Used when the first-run sample content is added |
-| Time zone | `local` | Until you set an IANA zone, `local` means UTC in the running service (see [Station Profile](#configuration-profile)) |
+| Time zone | `local` | Until you set an IANA zone, `local` means UTC in the running service (see [Station Profile](#configuration-profile)). The on-air CG clock is the exception: with `local` or an unknown zone name it shows the station PC's own time zone |
 | Operation mode | `test` | Shown as "Test mode" on the First-run defaults card |
 | Sample content | on | A short sample video is added to the library in the background |
 | Starter schedule | on | A starter schedule is created with the sample content |
@@ -99,7 +99,7 @@ The Station Profile shows the station's identity and what this computer actually
 | **Default channel id** | The channel the first-run sample content uses; unknown ids are healed to `government` when read | It does not change which channel residents see first |
 | **Public base URL (optional)** | Stored and displayed | See the Known issue below: nothing reads it, and it cannot be cleared here |
 | **Media library / Recordings / Backups** folders | The three paths stored in the profile; each Copy path button copies one | See the Known issue below: they do not move or choose where any file is written |
-| **Show live captions on air** | The operator switch for live captions (the live speech-to-text tap on every on-air channel and the CEA-708 caption leg in the video). Turning it off stops recognition and drains queued audio on the next tap-worker scan; turning it on resumes recognition on the next scan. The caption routing in the video changes when each channel next starts | It does not affect captions on published recordings (those are the offline job, see [Captions](#configuration-captions)). New station profiles default to off |
+| **Show live captions on air** | The operator switch for live captions (the live speech-to-text tap on every on-air channel and the CEA-708 caption leg in the video). Turning it off stops recognition and drains queued audio on the next tap-worker scan; turning it on resumes recognition on the next scan. The caption routing in the video changes when each channel next starts | It does not affect captions on published recordings (those are the offline job, see [Captions](#configuration-captions)). New station profiles default to on |
 
 The time zone is free text. Choose an IANA name such as `America/Denver`. The default `local`, a blank value, or an unknown name falls back to UTC; an unknown name is logged as a warning. Set the station's real zone here before creating schedules. A zone change does not rewrite already-generated occurrences; check the future calendar after saving.
 
@@ -151,7 +151,7 @@ A channel has an **egress configuration**, stored in the database. "Egress" mean
 - **slate message** (1 to 240 characters), optional **NDI output name** and **SDI output device**.
 - **sinks**: one or more output targets (below).
 - **loudness target and tolerance** and the **canonical profile** (picture size, frame rate, codec, bitrates): see [Loudness](#configuration-loudness).
-- the **lower-third banner** switch and text (up to 240 characters).
+- the **lower-third banner** switch and text (up to 240 characters), and the **station logo** switch (the image itself is uploaded separately on the Channels screen).
 
 A new channel has no configuration until you create one. The Start button is disabled with "No outgoing-feed configuration for &lt;id&gt;. Apply a headend preset or the local rehearsal preset first." The normal way to create one is to apply a preset (next section). Creating it by preset gives the channel `enabled: true` and the slate message "CivicCast is preparing the channel."
 
@@ -284,7 +284,7 @@ CivicCast captions in two different ways and they are configured separately. Nat
 | | Live captions | Offline captions on recordings |
 | --- | --- | --- |
 | What it is | A real-time speech-to-text tap on each on-air channel's audio, with the text embedded in the video as CEA-708 captions | A job that captions a published recording after the meeting |
-| Switch | **Show live captions on air** (Station Profile); the tap rechecks it on each scan and video routing changes at the next channel start | **Enable recorded captions** in Station Profile; disabling pauses caption work and stops new jobs being queued |
+| Switch | **Show live captions on air** (Station Profile); the tap rechecks it on each scan and video routing changes at the next channel start, or at once with **Apply captions now** on the **Channels** screen | **Enable recorded captions** in Station Profile; disabling pauses caption work and stops new jobs being queued |
 | Where results go | Into the stream as captions; live history is bounded and ordinary live operation does not create permanent per-cue review records or evidence WAVs | To the review queue; attach after all selected languages are reviewed, or attach reviewed English first if that completion option is selected |
 | Engine | Whistle CPU primary by default, with Whisper fallback; service environment can select Whisper directly | Whisper speech recognition and the translation model |
 | Needs | CPU for Whistle and video playout; no CUDA GPU is required | Whisper; a translation model is needed only when Spanish is selected |
@@ -715,7 +715,7 @@ For all other variables, the appendix of settings ([Appendix: settings](#app-set
 
 ## Package status
 
-These instructions describe the published v1.0.0-rc.6 edition. Use the release page and the Help and verification record that match the package on the station. The [RC6 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.6-verification.md) identifies that package's scoped checks; the [Beta 20 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md) remains historical.
+These instructions describe the published v1.0.0-rc.9 edition. Use the release page and the Help and verification record that match the package on the station. The [RC9 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.9-verification.md) identifies this package's scoped checks; the [Beta 20 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md) remains historical.
 
 ## Related
 

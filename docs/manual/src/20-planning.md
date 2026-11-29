@@ -38,6 +38,8 @@ The installer's first-run window has a screen called **Checking This Computer**.
 
 A value the installer cannot read is shown as **Unavailable**. It is never replaced with a guess. If the whole check fails, the window says **Hardware check unavailable** and lets setup continue.
 
+The minimum machine is 32 GB of RAM. A 16 GB computer is below the minimum and is not supported. Integrated graphics are enough; no separate graphics card is required.
+
 > **Known issue (beta.11):** The **Checking This Computer** screen runs after Windows setup has already copied and extracted the program. Its free-space check covers only optional downloads selected in the first-run window; it is not a pre-flight for the full installation. Use the storage table below to plan room for the staged packs, extracted models, conform cache and recordings, and follow the exact package's disk-space message.
 
 ### The operating system and software
@@ -100,7 +102,7 @@ The three-channel evidence in the verification record came from one lab computer
 
 ### Our recommendation
 
-These follow from the evidence above. They are not tested minimums, because the project has not published any.
+These follow from the evidence above. The minimum machine is 32 GB of RAM; a 16 GB computer is below the minimum and is not supported. Integrated graphics are enough, so no separate graphics card is required.
 
 1. **For several live channels with captions**, size the processor for video playout and Whistle's station-wide serialized recognition, then observe and measure the planned workload on the intended computer.
 2. **Without an NVIDIA card**, Whistle live captions still run on CPU. An NVIDIA card can accelerate Whisper fallback/recorded captions and may allow the larger summary model; neither the GPU nor CUDA is required for Whistle. Test the summary and caption workload on the intended machine.
@@ -221,7 +223,7 @@ Windows may show a blue **Windows protected your PC** screen. That screen is abo
 
 ### Pre-install checklist
 
-- [ ] I know this is a release candidate (v1.0.0-rc.6) and who in the city has accepted that.
+- [ ] I know this is a release candidate (v1.0.0-rc.9) and who in the city has accepted that.
 - [ ] For a first install, I have prepared the matching kit with `scripts\download_windows_release_artifacts.ps1 -Install`; the helper verifies and assembles runtime and signed station resources before setup runs. The R9 asset set failed activation because required station packs were missing.
 - [ ] I checked the installer's SHA-256 against two sources and its signature shows `Valid` for the expected signer.
 - [ ] The computer is 64-bit Windows, dedicated to CivicCast, and not running the older WSL-based CivicCast.

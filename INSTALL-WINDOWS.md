@@ -64,7 +64,7 @@ It prompts privately, preserves station data and revokes that administrator's ex
 
 The release's `station-models.zip.001`, `.002` and subsequent parts form one ZIP64 archive. **Use the helper to verify and extract them.** Individual parts are not runtime packs.
 
-The layout below is the RC9 kit created by the published-download command. It matches the rc.9 release asset list; the same folder layout was checked against a full public download with the RC4 helper on November 5, 2026 (exit 0, every file's SHA-256 verified) and has not been re-checked against a fresh RC9 download.
+The layout below is the RC9 kit created by the published-download command. It matches the rc.9 release asset list.
 
 ```text
 CivicCast-RC9/

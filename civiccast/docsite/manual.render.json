@@ -1,8 +1,8 @@
 {
   "source": "docs/USER-MANUAL.md",
-  "source_sha256": "cde66790f35b0aabc3244f572941164af91078279bf7c1a9ad353469c6edd2c1",
+  "source_sha256": "aaefcacb4c89e3a08229a7f3cbad53c5fd2357be23c077b7beda781b5be43d44",
   "artifact": {
     "path": "civiccast/docsite/manual.json",
-    "sha256": "2fdbe9c78ccac1c5a2d1c7039c67b27a954520a4201b35c292d988dead865ad3"
+    "sha256": "1c45b0b0bde55ecd5a38d691acb707b14c07c5a96ad034c87cfdf24d4f0768e1"
   }
 }

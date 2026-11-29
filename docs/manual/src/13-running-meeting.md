@@ -17,7 +17,7 @@ This chapter is for the people who work the room on meeting night: the camera op
 | Take a channel live, return to schedule (Channels) | Meeting operator or Setup admin |
 | Approve a program to air, take it off (Channels) | Publish operator or Setup admin |
 | Change "Keep this channel on air" and other 24/7 settings | Setup admin |
-| Lower-third banner (Channels) | Meeting operator (the screen only enables it for this role) |
+| Lower-third banner and station logo (Channels) | Meeting operator (the screen only enables it for this role) |
 | Open a Control Room session and fire cues | Meeting operator |
 | Create a remote-guest room | Setup admin |
 | Open a room, invite, admit, put guests on air | Meeting operator |
@@ -215,7 +215,7 @@ Speech recognition, delivery of embedded captions in the emitted stream, and cap
 
 The detailed **Decode-back proofs** panel includes the sample time and any blocker. **Caption proof unavailable** means CivicCast could not capture an emitted-stream segment and the decoder did not run; check that the channel has a progressing output. This differs from **Caption proof failed**, where a captured segment did not pass verification. Local HLS channels are checked using the same advertised playlist residents receive. Neither result measures speech-to-caption delay or certifies transcription accuracy.
 
-Live captions are a station setting, not a control on the Live screen. On a new station, **Show live captions on air** is off. A Setup admin can enable it in **Station Profile**; see [Live captions: what the settings change](#live-captions-what-the-settings-change).
+Live captions are a station setting, not a control on the Live screen. On a new station, **Show live captions on air** is on. A Setup admin can turn it off or on in **Station Profile**; see [Live captions: what the settings change](#live-captions-what-the-settings-change). A change to that switch reaches a channel at its next start. To apply it at once, click **Apply captions now** on the channel's **Channels** screen and confirm. Only that channel's playout restarts, and residents lose that channel for a few seconds.
 
 Whistle runs live recognition on the CPU and sends first-pass captions without waiting for a second recognition to agree. Primary inference is serialized across the station's channels. If Whistle fails or exceeds its 30-second request deadline, Whisper supplies backup captions while CivicCast automatically tries a fresh Whistle process. A successful recovery returns that channel to Whistle without restarting the station. Whisper also transcribes recordings and can use supported NVIDIA CUDA acceleration. On **System Health**, temporary delay is distinguished from sustained overload so an operator can see when captioning is catching up.
 
@@ -283,6 +283,16 @@ A *lower third* is the strip of text across the lower part of the picture, such 
 2. Click **Put on air**. The box asks "Put this banner on air?"
 3. Click **Confirm: put on air**, or **Cancel**.
 4. To remove it, click **Take off air**, then **Confirm: take off air**.
+
+## Put a station logo on air
+
+The same box holds the channel's station logo: a small picture shown in the top-left corner of the program. Each channel has one logo, and the station stores the file for you; you never type a file path.
+
+1. Under **Station logo**, choose a PNG or JPEG image in **Logo image** (up to 2 MB, no larger than 1920 x 1080). A small preview appears beside it once the station has saved it.
+2. Tick **Show logo on air**. The logo shows only while the overlay above is on air.
+3. To change it, upload a new image: it replaces the old one. To take it off, click **Remove logo**.
+
+The station refuses a file that is not a PNG or JPEG, is larger than 2 MB, is bigger than 1920 x 1080, damaged, or cannot be read, and the box shows the reason in plain words under the buttons. If the logo is switched on but the file is missing or damaged, the channel still goes on air, without a logo.
 
 > **Warning:** this changes what is on the air, but not at once. The confirmation line explains that the change applies "to this channel's next pipeline build (a fresh start or a scheduled content swap)" and "Does not hot-change an already-live broadcast's on-screen text." ("Pipeline" here means the chain of software steps that builds the channel's picture.)
 
@@ -433,7 +443,7 @@ To send a bulletin back, click **Request changes**, type a note and click **Send
 1. In the left menu, under **Run Meeting**, click **CG Designer**. You can see this item only with the Publish operator, Setup admin or Support admin role.
 2. Choose a **Channel**.
 3. If the channel has no board, choose a **Template** and click **Create board**.
-4. To add a zone, click **Add zone**, fill in **Region**, **Zone kind** and **Content source**, then click **Add zone** again. To delete a zone, click **Delete**, then **Confirm delete?**.
+4. To add a zone, click **Add zone**, fill in **Region**, **Zone kind** and **Content source**, then click **Add zone** again. To delete a zone, click **Delete**, then **Confirm delete?**. For a zone whose **Content source** is **Image**, choose **Station logo** under **Image** to show the logo uploaded on the **Channels** screen. If no logo has been uploaded yet, the form says so, and the zone shows nothing until one is.
 5. To bring in an outside source such as a news feed or a calendar, click **Add feed**, fill in **Feed kind**, **Trust tier**, **Feed label**, **Source URL** and **Refresh (minutes)**, and click **Register feed**.
 6. To vet individual feed items, click **Review items** on a feed and click **Approve** on each item you want to allow.
 7. Use **Board background audio** to choose an uploaded track with a measured duration and reduce its level if needed. The track plays across board slides while the board fills a gap between programs. **Delete** removes the selection. The visual preview does not play sound.

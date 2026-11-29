@@ -32,7 +32,7 @@ RC9 is published as a release candidate ([release notes](docs/releases/v1.0.0-rc
 
 ## Retired WSL2 Support History
 
-The following paragraph records the old WSL2 product line only. It is not
+The old WSL2 product line was a different product with its own version numbers (its `rc13` to `rc18` are not newer than this native rc.9). The following paragraph records that line only. It is not
 installation or support guidance for the native product in this repository.
 
 `v1.0.0-rc13` was withdrawn after a genuine clean-host bootstrap failure;
