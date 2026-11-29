@@ -51,28 +51,22 @@ setup admin, meeting operator, records clerk, publish operator and support admin
   (ActivityPub, off by default) lets Mastodon and similar services follow the
   station and see each new published meeting.
 
-## Unpublished source candidate
-
-`v1.0.0-rc.10` is an unpublished candidate and is not available as a public
-release. Its program is the same as rc.9. It ships the refreshed manual and
-in-app Help: **Apply captions now**, live captions on by default, and
-regenerated API, command-line and settings references. Source changes do not
-update an installed station or replace the published downloads below.
-
 ## Current published package
 
-[`v1.0.0-rc.9`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.9)
-is the current published native Windows release candidate (published November 28, 2026).
-Its source tag and the signed artifacts are commit `559f28a4`; the build run was
-46172249755. The signed `setup.exe` has SHA-256
-`fd5b9e118b414ed009ed22391c59bbf15ca2f8bddb72af3b70d4a9d889dd168a`
-and a valid Authenticode signature. The
-[rc.9 release notes](docs/releases/v1.0.0-rc.9-release-notes.md) identify the package and its known issues; the
-[rc.9 verification record](docs/releases/v1.0.0-rc.9-verification.md) lists the checks behind it.
-It replaces [`v1.0.0-rc.8`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.8)
-(November 23, 2026), whose release notes and verification record are kept as history.
+[`v1.0.0-rc.10`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.10)
+is the current published native Windows release candidate (published November 29, 2026).
+Its source tag and the signed artifacts are commit `e0319254`; the build run was
+46235579390. The signed `setup.exe` has SHA-256
+`8654f616ab34713216a3c392d071188dffcad6e96350cee2dce7bc4ff68deda4`
+and a valid Authenticode signature. Its program is the same as rc.9; it ships the
+refreshed manual and in-app Help: **Apply captions now**, live captions on by
+default, and regenerated API, command-line and settings references. The
+[rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md) identify the package and its known issues; the
+[rc.10 verification record](docs/releases/v1.0.0-rc.10-verification.md) lists the checks behind it.
+It replaces [`v1.0.0-rc.9`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.9)
+(November 28, 2026), whose release notes and verification record are kept as history.
 
-What changed since rc.8, in plain words:
+What changed since rc.8 (the rc.9 program, which rc.10 carries), in plain words:
 
 - **The cable output no longer crashes** when a stream ends with a future-dated
   closing frame. The cable output stream now guards against it.
@@ -82,7 +76,7 @@ What changed since rc.8, in plain words:
 - **An operator can put a station logo on air.** Upload a PNG or JPEG on the
   **Channels** page.
 - **The FFmpeg runtime is newer**, and the native vulnerability audit is clean
-  against the November 28, 2026 scanner database.
+  on the rc.10 build against the November 29, 2026 scanner database.
 
 The smallest supported machine is still **32 GB of RAM**. A processor with
 integrated graphics is enough; no separate graphics card is required. A 16 GB
@@ -92,10 +86,15 @@ This is a **release candidate, not a 48-hour soak**. Four development stations
 (two NVIDIA, two AMD integrated graphics) were upgraded to this exact build and
 checked for cable output, captions and real video on all three channels. That was
 a short check. No Intel integrated-graphics station was tested. The
-[rc.9 release notes](docs/releases/v1.0.0-rc.9-release-notes.md)
+[rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md)
 list the full results and the open OpenSSL advisory.
 
-## Previous published package (RC8)
+## Previous published packages
+
+[`v1.0.0-rc.9`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.9)
+was the published native Windows pre-release from November 28, 2026 until rc.10
+replaced it. Its [release notes](docs/releases/v1.0.0-rc.9-release-notes.md)
+and [verification record](docs/releases/v1.0.0-rc.9-verification.md) are kept as history.
 
 [`v1.0.0-rc.8`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.8)
 was the published native Windows pre-release from November 23, 2026 until rc.9
@@ -157,12 +156,12 @@ identities are recorded in
 
 ## Install and run
 
-Download the signed rc.9 station with the Windows helper. It obtains the installer, runtime packs and required station models, verifies them, and installs without separately installed development tools. Use Windows 11 x64, a Windows administrator account, and a machine with at least **32 GB of RAM**. A processor with integrated graphics is enough; no separate graphics card is required. A 16 GB machine is below the supported minimum. Allow about **100 GB free** when preparation and installation share a drive (including roughly **22 GB of model downloads**), plus recording space. Keep the complete kit for offline installation:
+Download the signed rc.10 station with the Windows helper. It obtains the installer, runtime packs and required station models, verifies them, and installs without separately installed development tools. Use Windows 11 x64, a Windows administrator account, and a machine with at least **32 GB of RAM**. A processor with integrated graphics is enough; no separate graphics card is required. A 16 GB machine is below the supported minimum. Allow about **100 GB free** when preparation and installation share a drive (including roughly **22 GB of model downloads**), plus recording space. Keep the complete kit for offline installation:
 
 ```powershell
-$installerScript = Join-Path $env:TEMP 'CivicCast-Install-RC9.ps1'
-Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.9/download_windows_release_artifacts.ps1' -OutFile $installerScript
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File $installerScript -Tag v1.0.0-rc.9 -Version 1.0.0-rc.9 -Install -Destination "$env:USERPROFILE\Downloads\CivicCast-RC9"
+$installerScript = Join-Path $env:TEMP 'CivicCast-Install-RC10.ps1'
+Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.10/download_windows_release_artifacts.ps1' -OutFile $installerScript
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $installerScript -Tag v1.0.0-rc.10 -Version 1.0.0-rc.10 -Install -Destination "$env:USERPROFILE\Downloads\CivicCast-RC10"
 ```
 
 Keep the PowerShell window open until it reports **Done**. During silent setup,
@@ -172,14 +171,14 @@ names the step in progress. If a download is interrupted, rerun the same command
 
 See [Install CivicCast on Windows](INSTALL-WINDOWS.md) for first setup, existing installations, offline copies and password recovery. Open **CivicCast Operator Console** after setup finishes.
 
-The [source manual](docs/USER-MANUAL.md) describes the current controls. The published rc.9 manual ([PDF](https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.9/USER-MANUAL.pdf), [Word](https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.9/USER-MANUAL.docx)) covers that package's operation, installation and architecture. The rc.9 manual was built before publish, so it still says the published release is rc.8. Online manual revisions reach installed copies with a replacement application package. Additional guides: [Admin](docs/admin-guide.md), [Meeting Operator](docs/meeting-operator-guide.md), [Records Clerk](docs/records-clerk-guide.md) and [Tester Start Here](docs/tester/START-HERE.md).
+The [source manual](docs/USER-MANUAL.md) describes the current controls. The published rc.10 manual ([PDF](https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.10/USER-MANUAL.pdf), [Word](https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.10/USER-MANUAL.docx)) covers that package's operation, installation and architecture. Online manual revisions reach installed copies with a replacement application package. Additional guides: [Admin](docs/admin-guide.md), [Meeting Operator](docs/meeting-operator-guide.md), [Records Clerk](docs/records-clerk-guide.md) and [Tester Start Here](docs/tester/START-HERE.md).
 
 ### Developer — run from source, contribute
 
 Source contributors can inspect the [station operations record](docs/ops/station-operations-goal.md),
 [Sprint 2](docs/ops/sprint2-unattended.md), and
 [Sprint 3](docs/ops/sprint3-output-completion.md) for the implementation scope
-and focused evidence behind Beta 16. Use the current published rc.9
+and focused evidence behind Beta 16. Use the current published rc.10
 release page for installation.
 
 ```bash
@@ -251,7 +250,7 @@ still limited; the release notes list what was checked. The [Roadmap Status Mani
 repo-verified, fail-closed manifest that checks each spec item's claimed
 status against evidence that actually exists on disk; treat "Built" there
 as "the code and its tests exist," not as a field-proven claim for this
-release. The [rc.9 release notes](docs/releases/v1.0.0-rc.9-release-notes.md)
+release. The [rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md)
 describe the current published package boundary, verification and known issues, and the Beta 11
 host report is separately scoped historical runtime evidence.
 

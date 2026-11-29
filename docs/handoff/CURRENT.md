@@ -6,8 +6,8 @@ Everything before 2026-11-05 is in [CURRENT-HISTORY-to-2026-11-05.md](CURRENT-HI
 
 ## Release state
 
-- Current release: **v1.0.0-rc.9** (published 2026-11-28, owner decision). Record: `docs/releases/v1.0.0-rc.9-verification.md`.
-- v1.0.0-rc.8 is superseded. rc.9 signed kit from source `559f28a4f7b6bf7e83106e647df4c07d808d3f5e`, build run 46172249755. Details: `docs/releases/v1.0.0-rc.9-release-notes.md`.
+- Current release: **v1.0.0-rc.10** (published 2026-11-29, owner decision). Record: `docs/releases/v1.0.0-rc.10-verification.md`.
+- v1.0.0-rc.9 and rc.8 are superseded. rc.10 signed kit from source `e0319254f423f787a70e48a73f8badc01c23952d`, build run 46235579390. Details: `docs/releases/v1.0.0-rc.10-release-notes.md`.
 - No release, tag or station upgrade is authorized by this note. Publishing needs Scott's word "publish".
 
 ## Machines (checked 2026-11-15, 07:50 local time)

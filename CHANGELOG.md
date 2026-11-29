@@ -4,7 +4,8 @@
 
 ## [1.0.0-rc.10] - 2026-11-29
 
-Release candidate **v1.0.0-rc.10** (unpublished candidate). The program is the same as rc.9; this candidate ships the refreshed manual and in-app Help.
+Release candidate **v1.0.0-rc.10**, published November 29, 2026. The program is the same as rc.9; this candidate ships the refreshed manual and in-app Help. Full notes, verification and known issues:
+`docs/releases/v1.0.0-rc.10-release-notes.md`.
 
 - The manual and in-app Help describe **Apply captions now** on the **Channels** screen and state that live captions are on by default for a new station (#408).
 - The API, command-line and settings references in the manual are regenerated from the code (#408).

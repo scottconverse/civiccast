@@ -31,7 +31,7 @@ For a historical release, specify `-Tag`; `-Version`, if supplied, must match fo
 [CmdletBinding()]
 param(
   [string]$Repository = "scottconverse/civiccast",
-  [string]$Tag = "v1.0.0-rc.9",
+  [string]$Tag = "v1.0.0-rc.10",
   [string]$Version = "",
   [ValidateSet("", "NativeCandidate", "ProofKit", "TesterPackage", "All")]
   [string]$AssetSet = "",

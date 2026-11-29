@@ -28,11 +28,11 @@ community-driven; there is no commercial support contract or SLA.
 The source manual describes current station operation, scheduling,
 output and recorded-caption settings. For an installed station, use the Help
 bundled with its release or the matching manual assets from that release page.
-RC9 is published as a release candidate ([release notes](docs/releases/v1.0.0-rc.9-release-notes.md)). Its known issues are listed there. Source changes after publication do not update an installed station.
+RC10 is published as a release candidate ([release notes](docs/releases/v1.0.0-rc.10-release-notes.md)). Its known issues are listed there. Source changes after publication do not update an installed station.
 
 ## Retired WSL2 Support History
 
-The old WSL2 product line was a different product with its own version numbers (its `rc13` to `rc18` are not newer than this native rc.9). The following paragraph records that line only. It is not
+The old WSL2 product line was a different product with its own version numbers (its `rc13` to `rc18` are not newer than this native rc.10). The following paragraph records that line only. It is not
 installation or support guidance for the native product in this repository.
 
 `v1.0.0-rc13` was withdrawn after a genuine clean-host bootstrap failure;
@@ -60,13 +60,13 @@ enabled throwaway development.
 ## Native Windows Beta
 
 The native Windows runtime ([ADR 0021](docs/adr/0021-native-windows-runtime.md))
-is a public pre-release. The current published package is `v1.0.0-rc.9`, available
-from its [GitHub Release](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.9).
-Its [release notes](docs/releases/v1.0.0-rc.9-release-notes.md)
+is a public pre-release. The current published package is `v1.0.0-rc.10`, available
+from its [GitHub Release](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.10).
+Its [release notes](docs/releases/v1.0.0-rc.10-release-notes.md)
 identify the signed installer, verification and known issues.
 Package and installation claims must name the exact published version; source
 changes do not update an installed station. The
-[rc.9 release notes](docs/releases/v1.0.0-rc.9-release-notes.md)
+[rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md)
 contain package-specific results and boundaries. There is no dedicated,
 SLA-backed support intake for the native beta.
 
