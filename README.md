@@ -65,8 +65,10 @@ default, and regenerated API, command-line and settings references. The
 [rc.10 verification record](docs/releases/v1.0.0-rc.10-verification.md) lists the checks behind it.
 It replaces [`v1.0.0-rc.9`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.9)
 (November 28, 2026), whose release notes and verification record are kept as history.
+Windows 11 is the verified platform. Source changes after publication do not
+update an installed station.
 
-What changed since rc.8 (the rc.9 program, which rc.10 carries), in plain words:
+What rc.9 and rc.10 changed, in plain words:
 
 - **The cable output no longer crashes** when a stream ends with a future-dated
   closing frame. The cable output stream now guards against it.
@@ -76,7 +78,11 @@ What changed since rc.8 (the rc.9 program, which rc.10 carries), in plain words:
 - **An operator can put a station logo on air.** Upload a PNG or JPEG on the
   **Channels** page.
 - **The FFmpeg runtime is newer**, and the native vulnerability audit is clean
-  on the rc.10 build against the November 29, 2026 scanner database.
+  on the rc.10 build against the November 29, 2026 scanner database, apart from
+  the open OpenSSL advisory described in the
+  [rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md).
+- **rc.10 itself only refreshed the manual and in-app Help.** The other items
+  above are rc.9 program changes, which rc.10 carries unchanged.
 
 The smallest supported machine is still **32 GB of RAM**. A processor with
 integrated graphics is enough; no separate graphics card is required. A 16 GB
@@ -88,71 +94,6 @@ checked for cable output, captions and real video on all three channels. That wa
 a short check. No Intel integrated-graphics station was tested. The
 [rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md)
 list the full results and the open OpenSSL advisory.
-
-## Previous published packages
-
-[`v1.0.0-rc.9`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.9)
-was the published native Windows pre-release from November 28, 2026 until rc.10
-replaced it. Its [release notes](docs/releases/v1.0.0-rc.9-release-notes.md)
-and [verification record](docs/releases/v1.0.0-rc.9-verification.md) are kept as history.
-
-[`v1.0.0-rc.8`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.8)
-was the published native Windows pre-release from November 23, 2026 until rc.9
-replaced it. Its source tag and the signed artifacts are commit `d125c16d`; the
-build run was 44968448604. Its [release notes](docs/releases/v1.0.0-rc.8-release-notes.md)
-and [verification record](docs/releases/v1.0.0-rc.8-verification.md) are kept as history.
-Windows 11 is the verified platform. Source changes after publication do not
-update an installed station.
-
-## Previous published package (RC7)
-
-[`v1.0.0-rc.7`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.7)
-was the published native Windows pre-release from November 19, 2026 until rc.8
-replaced it. Its source tag and the signed artifacts are commit `93bb148c`; the
-build run was 44583617980. Its [release notes](docs/releases/v1.0.0-rc.7-release-notes.md)
-and [verification record](docs/releases/v1.0.0-rc.7-verification.md) are kept as history.
-Windows 11 is the verified platform. Source changes after publication do not
-update an installed station.
-
-## Previous published package (RC6)
-
-[`v1.0.0-rc.6`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.6)
-was the published native Windows pre-release from November 15, 2026 until rc.7
-replaced it. Its source tag and the signed artifacts are commit `d74a8c31`; the
-build run was 43576185174 (its run record is no longer on GitHub). Its
-[release notes](docs/releases/v1.0.0-rc.6-release-notes.md) and
-[verification record](docs/releases/v1.0.0-rc.6-verification.md) are kept as history.
-Windows 11 is the verified platform. Source changes after publication do not
-update an installed station.
-
-## Previous published package (RC5)
-
-The signed RC5 [release page](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.5)
-provides the installer, runtime packs, station-model bundle, manuals, and
-checksums. The [RC5 verification record](docs/releases/v1.0.0-rc.5-verification.md)
-identifies the exact package and its scoped verification results. For
-installation, begin with [Install CivicCast on Windows](INSTALL-WINDOWS.md);
-for RC5 operation, use the manual bundled on that release page. The
-[source manual](docs/USER-MANUAL.md) documents current source and may differ from
-the RC5 bundled manual; use the bundled manual for that historical installer.
-
-Beta 20 and Beta 19 are older historical packages. Their release pages and
-verification records are retained as history; do not install them for a new
-station. [Sprint 6](docs/ops/sprint6.md) records the preparation, webhook, Roku
-and station-integration work that shipped in Beta 20.
-
-The working manual also corrects older operating instructions and refreshes the
-CLI/API/settings references. These documentation corrections do not replace the
-Help inside an existing installation.
-
-Whistle is the CPU live-caption primary; Whisper supplies per-channel backup
-captions, with supported NVIDIA CUDA applying to Whisper only. The native
-installer registers a Windows service and supervises the control plane,
-PostgreSQL, and media workers from the bundled runtime. This repository carries
-the native Windows product line, with no WSL, Docker, or Linux installation
-target. See [BRANCHES.md](BRANCHES.md) for project history. Current release
-identities are recorded in
-[`docs/releases/release-truth.yaml`](docs/releases/release-truth.yaml).
 
 ## Install and run
 
@@ -178,8 +119,8 @@ The [source manual](docs/USER-MANUAL.md) describes the current controls. The pub
 Source contributors can inspect the [station operations record](docs/ops/station-operations-goal.md),
 [Sprint 2](docs/ops/sprint2-unattended.md), and
 [Sprint 3](docs/ops/sprint3-output-completion.md) for the implementation scope
-and focused evidence behind Beta 16. Use the current published rc.10
-release page for installation.
+and focused evidence behind Beta 16 (historical; see Release history). For
+installation, use the current published rc.10 release page.
 
 ```bash
 # One-time: install uv, then sync the workspace.
@@ -240,6 +181,15 @@ flowchart LR
 The [Architecture Overview](ARCHITECTURE.md) goes deeper into module
 boundaries and security boundaries.
 
+Whistle is the CPU live-caption primary; Whisper supplies per-channel backup
+captions, with supported NVIDIA CUDA applying to Whisper only. The native
+installer registers a Windows service and starts and supervises the main
+service, PostgreSQL, and media workers from the bundled runtime. This repository carries
+the native Windows product line, with no WSL, Docker, or Linux installation
+target. See [BRANCHES.md](BRANCHES.md) for project history. Current release
+identities are recorded in
+[`docs/releases/release-truth.yaml`](docs/releases/release-truth.yaml).
+
 ## The broader 3.0 spec and roadmap
 
 The [3.0 Master Spec](docs/spec/3.0/civiccast-3.0-station-in-a-box-MASTER.md)
@@ -290,6 +240,85 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions are accepted via
 pull request under the Developer Certificate of Origin (DCO).
 Conventional Commits are required.
 
+## Release history
+
+Older packages and evidence, newest first. They are kept as history; for a new
+station, install the current published package above.
+
+### rc.9
+
+[`v1.0.0-rc.9`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.9)
+was the published native Windows pre-release from November 28, 2026 until rc.10
+replaced it. Its [release notes](docs/releases/v1.0.0-rc.9-release-notes.md)
+and [verification record](docs/releases/v1.0.0-rc.9-verification.md) are kept as history.
+
+### rc.8
+
+[`v1.0.0-rc.8`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.8)
+was the published native Windows pre-release from November 23, 2026 until rc.9
+replaced it. Its source tag and the signed artifacts are commit `d125c16d`; the
+build run was 44968448604. Its [release notes](docs/releases/v1.0.0-rc.8-release-notes.md)
+and [verification record](docs/releases/v1.0.0-rc.8-verification.md) are kept as history.
+
+### rc.7
+
+[`v1.0.0-rc.7`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.7)
+was the published native Windows pre-release from November 19, 2026 until rc.8
+replaced it. Its source tag and the signed artifacts are commit `93bb148c`; the
+build run was 44583617980. Its [release notes](docs/releases/v1.0.0-rc.7-release-notes.md)
+and [verification record](docs/releases/v1.0.0-rc.7-verification.md) are kept as history.
+
+### rc.6
+
+[`v1.0.0-rc.6`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.6)
+was the published native Windows pre-release from November 15, 2026 until rc.7
+replaced it. Its source tag and the signed artifacts are commit `d74a8c31`; the
+build run was 43576185174 (its run record is no longer on GitHub). Its
+[release notes](docs/releases/v1.0.0-rc.6-release-notes.md) and
+[verification record](docs/releases/v1.0.0-rc.6-verification.md) are kept as history.
+
+### rc.5
+
+The signed RC5 [release page](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.5)
+provides the installer, runtime packs, station-model bundle, manuals, and
+checksums. The [RC5 verification record](docs/releases/v1.0.0-rc.5-verification.md)
+identifies the exact package and its scoped verification results. For
+installation, begin with [Install CivicCast on Windows](INSTALL-WINDOWS.md);
+for RC5 operation, use the manual bundled on that release page. The
+[source manual](docs/USER-MANUAL.md) documents current source and may differ from
+the RC5 bundled manual; use the bundled manual for that historical installer.
+
+### Beta 20, Beta 19 and Sprint 6
+
+Beta 20 and Beta 19 are older historical packages. Their release pages and
+verification records are retained as history; do not install them for a new
+station. [Sprint 6](docs/ops/sprint6.md) records the preparation, webhook, Roku
+and station-integration work that shipped in Beta 20.
+
+The working manual also corrects older operating instructions and refreshes the
+CLI/API/settings references. These documentation corrections do not replace the
+Help inside an existing installation.
+
+### Historical evidence (Beta)
+
+The Beta 15 package passed scoped Windows Sandbox installation, first-admin
+setup, installed Help, uninstall, simulated activation-failure restoration, and
+a short Welcome-programme rollover check. Its [verification
+record](docs/releases/v1.0.0-beta.15-verification.md) binds those results to
+the named package. A separate Beta 15 R9 field evaluation later sampled slate
+during scheduled speech, found a CG playlist advertising missing segments,
+observed an unsigned installed native executable while the setup executable
+was signed, and found a caption-range mismatch after trimming. Causes and
+follow-up workflows remain as stated in the [owner-deferred Beta 17
+backlog](docs/ops/beta17-deferred.md); these are Beta 15 observations, not Beta
+16 package results.
+
+**Historical Beta 11 host result:** 72 hours across Public, Government, and
+Education, with 99.78% live caption-input coverage and 216 healthy scheduled
+checkpoints. See the [72-hour
+report](docs/ops/beta11-host-caption-performance-72-hour-2026-10-11.md). This
+result remains Beta 11 evidence and does not qualify later packages.
+
 ## License
 
 - **Code:** [Apache License 2.0](LICENSE-CODE).
@@ -314,24 +343,6 @@ enable those adapters. The optional Podcast surface creates an MP3 and RSS
 entry from a local recording; subscriber notices use configured mail or
 webhook providers with delivery receipts. See the [capability matrix](CAPABILITIES.md) for current-source
 behavior and its package boundary.
-
-The Beta 15 package passed scoped Windows Sandbox installation, first-admin
-setup, installed Help, uninstall, simulated activation-failure restoration, and
-a short Welcome-programme rollover check. Its [verification
-record](docs/releases/v1.0.0-beta.15-verification.md) binds those results to
-the named package. A separate Beta 15 R9 field evaluation later sampled slate
-during scheduled speech, found a CG playlist advertising missing segments,
-observed an unsigned installed native executable while the setup executable
-was signed, and found a caption-range mismatch after trimming. Causes and
-follow-up workflows remain as stated in the [owner-deferred Beta 17
-backlog](docs/ops/beta17-deferred.md); these are Beta 15 observations, not Beta
-16 package results.
-
-**Historical Beta 11 host result:** 72 hours across Public, Government, and
-Education, with 99.78% live caption-input coverage and 216 healthy scheduled
-checkpoints. See the [72-hour
-report](docs/ops/beta11-host-caption-performance-72-hour-2026-10-11.md). This
-result remains Beta 11 evidence and does not qualify later packages.
 
 ## Code Of Conduct
 

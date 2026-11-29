@@ -120,4 +120,4 @@ The current supported station activation contract requires all six signed statio
 
 English OCR has shipped in the offline runtime since `v1.0.0-rc.2`. Do not install Tesseract separately or edit service environment variables for ordinary PrimeGov setup. A setup administrator uses **Agendas → Agenda source setup → Use Longmont / PrimeGov → Save agenda source**. Review the chosen meeting’s preview and original pages before confirming. Unreadable pages cannot be confirmed. Use the matching package verification record for the scope and limitations of installed checks.
 
-Qualified human review of Spanish, Simplified Chinese, Filipino/Tagalog, Vietnamese and Arabic remains pending. RC2 does not claim human-validated translation accuracy; review translated records before publication.
+Qualified human review of Spanish, Simplified Chinese, Filipino/Tagalog, Vietnamese and Arabic remains pending. CivicCast does not claim human-validated translation accuracy; review translated records before publication.
