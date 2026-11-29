@@ -1379,7 +1379,7 @@ Speech recognition, delivery of embedded captions in the emitted stream, and cap
 
 The detailed **Decode-back proofs** panel includes the sample time and any blocker. **Caption proof unavailable** means CivicCast could not capture an emitted-stream segment and the decoder did not run; check that the channel has a progressing output. This differs from **Caption proof failed**, where a captured segment did not pass verification. Local HLS channels are checked using the same advertised playlist residents receive. Neither result measures speech-to-caption delay or certifies transcription accuracy.
 
-Live captions are a station setting, not a control on the Live screen. On a new station, **Show live captions on air** is off. A Setup admin can enable it in **Station Profile**; see [Live captions: what the settings change](#live-captions-what-the-settings-change).
+Live captions are a station setting, not a control on the Live screen. On a new station, **Show live captions on air** is on. A Setup admin can turn it off or on in **Station Profile**; see [Live captions: what the settings change](#live-captions-what-the-settings-change). A change to that switch reaches a channel at its next start. To apply it at once, click **Apply captions now** on the channel's **Channels** screen and confirm. Only that channel's playout restarts, and residents lose that channel for a few seconds.
 
 Whistle runs live recognition on the CPU and sends first-pass captions without waiting for a second recognition to agree. Primary inference is serialized across the station's channels. If Whistle fails or exceeds its 30-second request deadline, Whisper supplies backup captions while CivicCast automatically tries a fresh Whistle process. A successful recovery returns that channel to Whistle without restarting the station. Whisper also transcribes recordings and can use supported NVIDIA CUDA acceleration. On **System Health**, temporary delay is distinguished from sustained overload so an operator can see when captioning is catching up.
 
@@ -3995,7 +3995,7 @@ What the form does not show you, but the server chooses for you when you click *
 | --- | --- | --- |
 | Number of channels | 3 | The channels `public`, `education` and `government` |
 | Default channel | `government` | Used when the first-run sample content is added |
-| Time zone | `local` | Until you set an IANA zone, `local` means UTC in the running service (see [Station Profile](#configuration-profile)) |
+| Time zone | `local` | Until you set an IANA zone, `local` means UTC in the running service (see [Station Profile](#configuration-profile)). The on-air CG clock is the exception: with `local` or an unknown zone name it shows the station PC's own time zone |
 | Operation mode | `test` | Shown as "Test mode" on the First-run defaults card |
 | Sample content | on | A short sample video is added to the library in the background |
 | Starter schedule | on | A starter schedule is created with the sample content |
@@ -4038,7 +4038,7 @@ The Station Profile shows the station's identity and what this computer actually
 | **Default channel id** | The channel the first-run sample content uses; unknown ids are healed to `government` when read | It does not change which channel residents see first |
 | **Public base URL (optional)** | Stored and displayed | See the Known issue below: nothing reads it, and it cannot be cleared here |
 | **Media library / Recordings / Backups** folders | The three paths stored in the profile; each Copy path button copies one | See the Known issue below: they do not move or choose where any file is written |
-| **Show live captions on air** | The operator switch for live captions (the live speech-to-text tap on every on-air channel and the CEA-708 caption leg in the video). Turning it off stops recognition and drains queued audio on the next tap-worker scan; turning it on resumes recognition on the next scan. The caption routing in the video changes when each channel next starts | It does not affect captions on published recordings (those are the offline job, see [Captions](#configuration-captions)). New station profiles default to off |
+| **Show live captions on air** | The operator switch for live captions (the live speech-to-text tap on every on-air channel and the CEA-708 caption leg in the video). Turning it off stops recognition and drains queued audio on the next tap-worker scan; turning it on resumes recognition on the next scan. The caption routing in the video changes when each channel next starts | It does not affect captions on published recordings (those are the offline job, see [Captions](#configuration-captions)). New station profiles default to on |
 
 The time zone is free text. Choose an IANA name such as `America/Denver`. The default `local`, a blank value, or an unknown name falls back to UTC; an unknown name is logged as a warning. Set the station's real zone here before creating schedules. A zone change does not rewrite already-generated occurrences; check the future calendar after saving.
 
@@ -4223,7 +4223,7 @@ CivicCast captions in two different ways and they are configured separately. Nat
 | | Live captions | Offline captions on recordings |
 | --- | --- | --- |
 | What it is | A real-time speech-to-text tap on each on-air channel's audio, with the text embedded in the video as CEA-708 captions | A job that captions a published recording after the meeting |
-| Switch | **Show live captions on air** (Station Profile); the tap rechecks it on each scan and video routing changes at the next channel start | **Enable recorded captions** in Station Profile; disabling pauses caption work and stops new jobs being queued |
+| Switch | **Show live captions on air** (Station Profile); the tap rechecks it on each scan and video routing changes at the next channel start, or at once with **Apply captions now** on the **Channels** screen | **Enable recorded captions** in Station Profile; disabling pauses caption work and stops new jobs being queued |
 | Where results go | Into the stream as captions; live history is bounded and ordinary live operation does not create permanent per-cue review records or evidence WAVs | To the review queue; attach after all selected languages are reviewed, or attach reviewed English first if that completion option is selected |
 | Engine | Whistle CPU primary by default, with Whisper fallback; service environment can select Whisper directly | Whisper speech recognition and the translation model |
 | Needs | CPU for Whistle and video playout; no CUDA GPU is required | Whisper; a translation model is needed only when Spanish is selected |
@@ -5596,7 +5596,7 @@ CivicCast conforms every program to a loudness target. There are three targets: 
 
 ### Captions late or missing
 
-There are two separate caption paths. **Live captions** are on by default. A station that saved them off under an older build is turned on once at upgrade; an operator who turns them off after that keeps them off. Enabling **Show live captions on air** in Station Profile starts speech recognition on the next tap-worker scan; stop and start each channel before expecting captions in its video. Turning the switch off stops recognition and drains queued audio on the next scan; caption routing is removed when each channel next starts. The service setting `CIVICCAST_CAPTION_TAP=off` overrides the profile and keeps the tap off. **Recorded captions** run after publication and use the separate review workflow; see the Publishing and Recording sections.
+There are two separate caption paths. **Live captions** are on by default. A station that saved them off under an older build is turned on once at upgrade; an operator who turns them off after that keeps them off. Enabling **Show live captions on air** in Station Profile starts speech recognition on the next tap-worker scan; then click **Apply captions now** on each channel's **Channels** screen (or stop and start the channel) before expecting captions in its video. **Apply captions now** restarts only that channel's playout; residents lose that channel for a few seconds, and other channels and the CivicCast service do not restart. It works only while the channel is on air or on its fallback slate. Turning the switch off stops recognition and drains queued audio on the next scan; caption routing is removed when each channel next starts. The service setting `CIVICCAST_CAPTION_TAP=off` overrides the profile and keeps the tap off. **Recorded captions** run after publication and use the separate review workflow; see the Publishing and Recording sections.
 
 #### Live captions and recovery
 
@@ -5608,7 +5608,7 @@ The audio tap has bounded queues and can discard older working audio or pause ca
 
 | Symptom | Likely cause | How to confirm | Fix |
 |---|---|---|---|
-| No captions on the live picture at all | The Station Profile switch is off, the service override is `off`, or the current channel has not started since the switch was enabled. | Station Profile checkbox **Show live captions on air**; the **Channels** caption status card; confirm `CIVICCAST_CAPTION_TAP` is not `off`. | Enable the profile switch; recognition resumes on the next worker scan. Then stop and start the channel so its video includes captions. |
+| No captions on the live picture at all | The Station Profile switch is off, the service override is `off`, or the current channel has not started since the switch was enabled. | Station Profile checkbox **Show live captions on air**; the **Channels** caption status card; confirm `CIVICCAST_CAPTION_TAP` is not `off`. | Enable the profile switch; recognition resumes on the next worker scan. Then click **Apply captions now** on the **Channels** screen (or stop and start the channel) so its video includes captions. |
 | `Whistle failed for <channel>; switching to Whisper` appears | Whistle failed or missed its 30-second deadline; that channel is using backup captioning during recovery. | Check the engine and recovery countdown on **System Health**; search `C:\ProgramData\CivicCast\logs\control_plane-app.log*` for the failure and recovery messages. | CivicCast retries Whistle after 30 seconds, with further failed probes backing off to at most 300 seconds. Successful recognition restores Whistle automatically. A failed Whisper child gets one immediate replay, then a 30-second cooldown after another failure. Bounded failure diagnostics are retained for investigation. |
 | Captions have gaps and the log says `Caption tap catch-up ... Discarded` | Recognition fell behind and the bounded tap shed old working audio to preserve playout. | `Select-String -Path C:\ProgramData\CivicCast\logs\control_plane-app.log* -Pattern "Caption tap"`. | Reduce other heavy work on the station and watch the output. An NVIDIA GPU is optional for Whisper and does not accelerate Whistle. Do not treat a gap-free run as established until it has been observed under your workload. |
 | Caption status shows delayed, overloaded or paused | Delayed means the queue is temporarily behind; overloaded indicates sustained backlog; paused means the tap has engaged its protective pause. | Check queue depth, queue age and engine recovery on **System Health**, and search the control-plane log for `Caption tap overload`. | Let a temporary delay catch up. For persistent overload, reduce competing CPU/disk work; caption recognition resumes according to its backoff. Restart the channel only if its caption state does not recover. |
@@ -6990,7 +6990,8 @@ Restore while the station service and database writers are stopped.
 | `archive` (required) | path |  |  |  |
 | `--target-paths-json` (required) | path |  |  | JSON map of old absolute paths to new absolute paths |
 | `--confirmation` (required) | text |  |  | must be exactly "RESTORE" |
-| `--target-database-url` | text |  | CIVICAST_TARGET_DATABASE_URL | replacement database URL (prefer protected station configuration or environment) |
+| `--target-database-url` | text |  |  | explicit replacement database URL; alternatively set CIVICCAST_TARGET_DATABASE_URL |
+| `--restore-local-station-settings` | boolean | False |  | acknowledge that portable credentials/settings replace this machine's station settings |
 
 ###### `civiccast backup verify`
 
@@ -7419,7 +7420,7 @@ Generate a random secret for one CIVICCAST_STAFF_TOKENS entry.
 
 ###### `civiccast token issue`
 
-Issue a staff bearer token and print the secret once.
+Issue a staff bearer token; show the secret once or write it to --out.
 
 | Option / argument | Type | Default | Env var | What it does |
 | --- | --- | --- | --- | --- |
@@ -7427,6 +7428,7 @@ Issue a staff bearer token and print the secret once.
 | `--display-name` (required) | text |  |  | Human-readable operator display name. |
 | `--scopes` | text | operator |  | Comma-separated token scopes. |
 | `--save-keyring` | boolean | False |  | Save the issued token in the OS keyring. |
+| `--out` | path |  |  | Write the secret to this NEW file, readable only by administrators, instead of printing it. |
 | `--json` | boolean | False |  | Emit machine-readable JSON. |
 
 ###### `civiccast token list`
@@ -7455,6 +7457,7 @@ Revoke one staff token and issue a replacement for the same operator.
 | --- | --- | --- | --- | --- |
 | `token_id` (required) | text |  |  | Public token id to rotate. |
 | `--save-keyring` | boolean | False |  | Save the replacement token in the OS keyring. |
+| `--out` | path |  |  | Write the secret to this NEW file, readable only by administrators, instead of printing it. |
 | `--json` | boolean | False |  | Emit machine-readable JSON. |
 
 <!-- SOURCES: inventory/generated/cli.md; civiccast/cli.py:2040-2180 (token commands, DATABASE_URL message), :2746-2755 (main_entrypoint); pyproject.toml:138-144 (two launchers); civiccast/native/app_payload.py:116-130 (bin/civiccast.exe inside site-packages); civiccast/native/supervisor/install_layout.py:95-100 (runtime\Lib\site-packages); civiccast/native/supervisor/service_env.py:74-78 (DatabaseUrl registry value); inventory/screens/installer-install-layout.md section 4 (registry ACL); civiccast/native/runtime_cli.py:1-40 (runtime group is for the WSL edition) -->
@@ -7512,7 +7515,7 @@ Branch on the HTTP status first. The `detail` field is text for ordinary errors,
 
 ### Full route tables
 
-432 paths, 522 operations, 84 groups. Generated by `ops/docs-sprint/tools/gen_api_inventory.py`; do not edit by hand.
+450 paths, 544 operations, 85 groups. Generated by `ops/docs-sprint/tools/gen_api_inventory.py`; do not edit by hand.
 
 Staff routes (`/api/staff/*`) require a bearer token and a role; public routes do not. See `docs/ops/staff-route-protection.md` and the role matrix in `inventory/screens/_shell-navigation-and-roles.md`.
 
@@ -7541,7 +7544,7 @@ Staff routes (`/api/staff/*`) require a bearer token and a role; public routes d
 
 | Method | Path | Summary | Body | Responses |
 | --- | --- | --- | --- | --- |
-| GET | `/api/public/agendas/{meeting_asset_id}` | Public read: published meeting agenda for one meeting asset |  | 200, 404, 422, 503 |
+| GET | `/api/public/agendas/{meeting_asset_id}` | Public read: published meeting agenda for one meeting asset |  | 200, 403, 404, 422, 503 |
 
 ##### /api/public/app
 
@@ -7564,6 +7567,7 @@ Staff routes (`/api/staff/*`) require a bearer token and a role; public routes d
 | --- | --- | --- | --- | --- |
 | GET | `/api/public/assets` | List every asset in the active store |  | 200 |
 | GET | `/api/public/assets/{asset_id}` | Get a single asset by id |  | 200, 404, 422 |
+| GET | `/api/public/assets/{asset_id}/transcript` | Read the current published reviewed transcript |  | 200, 403, 404, 422, 503 |
 
 ##### /api/public/cg
 
@@ -7575,7 +7579,7 @@ Staff routes (`/api/staff/*`) require a bearer token and a role; public routes d
 | GET | `/api/public/cg/channels/{channel_id}/overlay-contract` | Read the CG linear overlay contract |  | 200, 422 |
 | GET | `/api/public/cg/channels/{channel_id}/render-plan` | Read the CG HLS render plan |  | 200, 422 |
 | GET | `/api/public/cg/channels/{channel_id}/snapshot` | Read the multi-zone CG bulletin-board snapshot |  | 200, 422 |
-| GET | `/api/public/cg/channels/{channel_id}/stream.m3u8` | Read the CG HLS manifest |  | 200, 422 |
+| GET | `/api/public/cg/channels/{channel_id}/stream.m3u8` | Standalone CG video preview is unavailable |  | 200, 422, 503 |
 | GET | `/api/public/cg/channels/{channel_id}/templates` | Read the CG template library |  | 200, 422 |
 | GET | `/api/public/cg/emergency-overlay` | Read the emergency-notification overlay state |  | 200, 422 |
 | GET | `/api/public/cg/idle` | Read the between-streams idle page state |  | 200, 422 |
@@ -7617,7 +7621,8 @@ Staff routes (`/api/staff/*`) require a bearer token and a role; public routes d
 
 | Method | Path | Summary | Body | Responses |
 | --- | --- | --- | --- | --- |
-| GET | `/api/public/embed/{asset_id}` | Get embed snippet + manifest URL for a public asset |  | 200, 404, 422 |
+| GET | `/api/public/embed/channel/{channel_id}` | Get Channel Embed |  | 200, 422 |
+| GET | `/api/public/embed/{asset_id}` | Get embed snippet + manifest URL for a public asset |  | 200, 403, 404, 422, 503 |
 
 ##### /api/public/live
 
@@ -7744,12 +7749,26 @@ Staff routes (`/api/staff/*`) require a bearer token and a role; public routes d
 | Method | Path | Summary | Body | Responses |
 | --- | --- | --- | --- | --- |
 | POST | `/api/staff/agenda/{agenda_id}/import-external` | Import agenda items from an external agenda system | application/json | 200, 401, 404, 422, 429, 502, 503 |
+| POST | `/api/staff/agenda/{agenda_id}/import-previews` | Create Import Preview | application/json | 202, 401, 422, 429 |
+| GET | `/api/staff/agenda/{agenda_id}/import-previews/{preview_id}` | Get Import Preview |  | 200, 401, 422, 429 |
+| POST | `/api/staff/agenda/{agenda_id}/import-previews/{preview_id}/cancel` | Cancel Import Preview |  | 200, 401, 422, 429 |
+| POST | `/api/staff/agenda/{agenda_id}/import-previews/{preview_id}/confirm` | Confirm Import Preview |  | 200, 401, 422, 429 |
+| GET | `/api/staff/agenda/{agenda_id}/import-previews/{preview_id}/document` | Get Preview Original |  | 200, 401, 422, 429 |
+| POST | `/api/staff/agenda/{agenda_id}/import-previews/{preview_id}/resume` | Resume Import Preview |  | 202, 401, 422, 429 |
+
+##### /api/staff/agenda-meetings
+
+| Method | Path | Summary | Body | Responses |
+| --- | --- | --- | --- | --- |
+| GET | `/api/staff/agenda-meetings` | Agenda Meetings |  | 200, 401, 429 |
 
 ##### /api/staff/agenda-sources
 
 | Method | Path | Summary | Body | Responses |
 | --- | --- | --- | --- | --- |
 | GET | `/api/staff/agenda-sources/js-portal/posture` | Report whether the optional js_portal (crawl4ai/Playwright) runtime is installed |  | 200, 401, 429 |
+| GET | `/api/staff/agenda-sources/settings` | Read Agenda Source Settings |  | 200, 401, 429 |
+| PUT | `/api/staff/agenda-sources/settings` | Save Agenda Source Settings | application/json | 200, 401, 422, 429 |
 | GET | `/api/staff/agenda-sources/{source}/{client_code}/meetings` | List upcoming/recent meetings from an external agenda system |  | 200, 401, 404, 422, 429, 502, 503 |
 
 ##### /api/staff/agendas
@@ -7766,6 +7785,7 @@ Staff routes (`/api/staff/*`) require a bearer token and a role; public routes d
 | POST | `/api/staff/agendas/{agenda_id}/items` | Create an agenda item | application/json | 201, 401, 404, 409, 422, 429, 503 |
 | DELETE | `/api/staff/agendas/{agenda_id}/items/{item_id}` | Delete an agenda item |  | 204, 401, 404, 422, 429, 503 |
 | PATCH | `/api/staff/agendas/{agenda_id}/items/{item_id}` | Patch an agenda item (absent keys unchanged) | application/json | 200, 401, 404, 409, 422, 429, 503 |
+| POST | `/api/staff/agendas/{agenda_id}/items/{item_id}/mark-now` | Mark Item Now |  | 200, 401, 422, 429 |
 | POST | `/api/staff/agendas/{agenda_id}/sync-from-chapters` | Seed agenda items from the meeting asset's chapter markers |  | 200, 401, 404, 422, 429, 503 |
 
 ##### /api/staff/ai-models
@@ -7928,7 +7948,9 @@ Staff routes (`/api/staff/*`) require a bearer token and a role; public routes d
 | --- | --- | --- | --- | --- |
 | POST | `/api/staff/captions/external-ingest` | Add external caption appliance output to the review queue | application/json | 201, 400, 401, 409, 422, 429 |
 | GET | `/api/staff/captions/offline-jobs` | List offline caption jobs (K3) for operator visibility |  | 200, 401, 422, 429, 503 |
-| POST | `/api/staff/captions/offline-jobs/{job_id}/retry` | Manually retry a failed offline caption job (K3) |  | 200, 401, 404, 409, 422, 429, 503 |
+| POST | `/api/staff/captions/offline-jobs/batch` | Queue up to ten selected recordings for caption review | application/json | 200, 401, 422, 429 |
+| POST | `/api/staff/captions/offline-jobs/{job_id}/cancel` | Cancel remaining caption work at the next audio chunk boundary |  | 200, 401, 422, 429 |
+| POST | `/api/staff/captions/offline-jobs/{job_id}/retry` | Retry failed or resume cancelled offline caption work |  | 200, 401, 404, 409, 422, 429, 503 |
 | GET | `/api/staff/captions/review-items` | List caption review queue items |  | 200, 401, 422, 429 |
 | POST | `/api/staff/captions/review-items` | Add a stable caption cue to the review queue | application/json | 201, 401, 409, 422, 429 |
 | GET | `/api/staff/captions/review-items/{review_item_id}` | Get one caption review queue item |  | 200, 401, 404, 422, 429 |
@@ -8006,6 +8028,7 @@ Staff routes (`/api/staff/*`) require a bearer token and a role; public routes d
 | DELETE | `/api/staff/control-room/devices/{device_id}` | Delete Device |  | 204, 401, 422, 429 |
 | PATCH | `/api/staff/control-room/devices/{device_id}` | Update Device | application/json | 200, 401, 422, 429 |
 | POST | `/api/staff/control-room/devices/{device_id}/probe` | Probe Device |  | 200, 401, 422, 429 |
+| GET | `/api/staff/control-room/devices/{device_id}/profile` | Get Profile |  | 200, 401, 422, 429 |
 | PUT | `/api/staff/control-room/devices/{device_id}/profile` | Upsert Profile | application/json | 200, 401, 422, 429 |
 | GET | `/api/staff/control-room/readiness` | Read control-room readiness (local configuration only; not station-device evidence) |  | 200, 401, 403, 429, 503 |
 | POST | `/api/staff/control-room/sessions` | Open Session | application/json | 201, 401, 422, 429 |
@@ -8028,7 +8051,7 @@ Staff routes (`/api/staff/*`) require a bearer token and a role; public routes d
 | Method | Path | Summary | Body | Responses |
 | --- | --- | --- | --- | --- |
 | GET | `/api/staff/custom-fields` | List the station's custom-field definitions |  | 200, 401, 429, 503 |
-| POST | `/api/staff/custom-fields` | Define a new custom field (setup_admin) | application/json | 201, 401, 422, 429, 503 |
+| POST | `/api/staff/custom-fields` | Define a new custom field (setup_admin) | application/json | 201, 401, 409, 422, 429, 503 |
 | DELETE | `/api/staff/custom-fields/{field_id}` | Delete a custom-field definition (blocked if values exist unless confirm) |  | 204, 401, 404, 409, 422, 429, 503 |
 | GET | `/api/staff/custom-fields/{field_id}` | Get one custom-field definition |  | 200, 401, 404, 422, 429, 503 |
 | PATCH | `/api/staff/custom-fields/{field_id}` | Edit a custom-field definition (label/options/flags; key is immutable) | application/json | 200, 401, 404, 409, 422, 429, 503 |
@@ -8059,6 +8082,7 @@ Staff routes (`/api/staff/*`) require a bearer token and a role; public routes d
 | --- | --- | --- | --- | --- |
 | GET | `/api/staff/egress/channels` | List configured egress channels |  | 200, 401, 429, 503 |
 | GET | `/api/staff/egress/channels/{channel_id}` | Read egress channel config, state, and latest health |  | 200, 401, 404, 422, 429, 503 |
+| POST | `/api/staff/egress/channels/{channel_id}/apply-captions` | Apply the live-caption switch to this channel now (restarts its playout) |  | 202, 401, 409, 422, 429, 503 |
 | GET | `/api/staff/egress/channels/{channel_id}/caption-proofs` | Recent CEA-608/708 caption decode-back proof samples (S11a) |  | 200, 401, 422, 429, 503 |
 | GET | `/api/staff/egress/channels/{channel_id}/caption-status` | Live CEA-608/708 caption decode-back status (S11a) |  | 200, 401, 422, 429, 503 |
 | POST | `/api/staff/egress/channels/{channel_id}/commands` | Queue an egress daemon command | application/json | 202, 401, 409, 422, 429, 503 |
@@ -8068,9 +8092,9 @@ Staff routes (`/api/staff/*`) require a bearer token and a role; public routes d
 | POST | `/api/staff/egress/channels/{channel_id}/config/headend-profile` | Apply a headend delivery profile to a channel's egress config | application/json | 200, 401, 404, 422, 429, 503 |
 | GET | `/api/staff/egress/channels/{channel_id}/graphics-overlay` | Read the S15 graphics-overlay (lower-third) state for a channel |  | 200, 401, 404, 422, 429, 503 |
 | PUT | `/api/staff/egress/channels/{channel_id}/graphics-overlay` | Set the S15 graphics-overlay (lower-third) state for a channel | application/json | 200, 401, 404, 422, 429, 503 |
-| GET | `/api/staff/egress/channels/{channel_id}/graphics-overlay/logo` | Read this channel's uploaded station logo image |  | 200, 401, 404, 429 |
+| DELETE | `/api/staff/egress/channels/{channel_id}/graphics-overlay/logo` | Remove this channel's uploaded station logo |  | 204, 401, 404, 422, 429 |
+| GET | `/api/staff/egress/channels/{channel_id}/graphics-overlay/logo` | Read this channel's uploaded station logo image |  | 200, 401, 404, 422, 429 |
 | PUT | `/api/staff/egress/channels/{channel_id}/graphics-overlay/logo` | Upload this channel's station logo (PNG or JPEG, up to 2 MB) | multipart/form-data | 200, 401, 404, 413, 422, 429, 503 |
-| DELETE | `/api/staff/egress/channels/{channel_id}/graphics-overlay/logo` | Remove this channel's uploaded station logo |  | 204, 401, 404, 429 |
 | GET | `/api/staff/egress/channels/{channel_id}/health` | Read recent egress health samples |  | 200, 401, 422, 429, 503 |
 | GET | `/api/staff/egress/channels/{channel_id}/loudness-plan` | Resolve the per-sink loudness plan for a channel (S11b) |  | 200, 401, 404, 422, 429, 503 |
 | GET | `/api/staff/egress/channels/{channel_id}/proof` | Read recent egress as-aired proof events |  | 200, 401, 422, 429, 503 |
@@ -8318,9 +8342,10 @@ Staff routes (`/api/staff/*`) require a bearer token and a role; public routes d
 | --- | --- | --- | --- | --- |
 | GET | `/api/staff/publish/assets` | List publish-dashboard status for every asset |  | 200, 401, 429, 503 |
 | GET | `/api/staff/publish/assets/{asset_id}` | Get publish-dashboard status for one asset |  | 200, 401, 404, 422, 429, 503 |
-| POST | `/api/staff/publish/assets/{asset_id}/approve` | Approve and run the v0.7 three-tier publish workflow | application/json | 200, 401, 404, 409, 422, 429, 503 |
-| GET | `/api/staff/publish/assets/{asset_id}/preflight` | Check v0.7 publish readiness before operator approval |  | 200, 401, 404, 422, 429, 503 |
-| POST | `/api/staff/publish/assets/{asset_id}/surfaces/{surface_id}/retry` | Retry one v0.7 publish surface | application/json | 200, 401, 404, 409, 422, 429, 503 |
+| POST | `/api/staff/publish/assets/{asset_id}/approve` | Approve and run the three-tier publish workflow | application/json | 200, 401, 404, 409, 422, 429, 503 |
+| GET | `/api/staff/publish/assets/{asset_id}/preflight` | Check publish readiness before operator approval |  | 200, 401, 404, 422, 429, 503 |
+| POST | `/api/staff/publish/assets/{asset_id}/surfaces/{surface_id}/retry` | Retry one publish surface | application/json | 200, 401, 404, 409, 422, 429, 503 |
+| POST | `/api/staff/publish/assets/{asset_id}/youtube/stop` | Stop Youtube Output |  | 200, 401, 422, 429 |
 
 ##### /api/staff/recording
 
@@ -8414,6 +8439,7 @@ Staff routes (`/api/staff/*`) require a bearer token and a role; public routes d
 
 | Method | Path | Summary | Body | Responses |
 | --- | --- | --- | --- | --- |
+| POST | `/api/staff/summaries/agendas/{agenda_id}/minutes` | Draft agenda minutes from a cited summary or start a manual draft | application/json | 201, 401, 422, 429 |
 | POST | `/api/staff/summaries/generate` | Generate a sourced summary draft from committed transcript cues | application/json | 201, 401, 422, 429, 503 |
 | GET | `/api/staff/summaries/jobs` | List summary generation jobs for operator visibility |  | 200, 401, 422, 429, 503 |
 | POST | `/api/staff/summaries/jobs` | Queue async summary generation from committed transcript cues | application/json | 201, 401, 422, 429, 503 |
@@ -8423,6 +8449,7 @@ Staff routes (`/api/staff/*`) require a bearer token and a role; public routes d
 | POST | `/api/staff/summaries/transcript.csv` | Export committed transcript cues as CSV | application/json | 200, 401, 422, 429 |
 | PATCH | `/api/staff/summaries/{summary_id}` | Edit a pending summary narrative before approval | application/json | 200, 401, 404, 409, 422, 429 |
 | POST | `/api/staff/summaries/{summary_id}/approve` | Approve a sourced summary for signed-record export | application/json | 200, 401, 404, 409, 422, 429 |
+| PATCH | `/api/staff/summaries/{summary_id}/minutes` | Edit sourced agenda discussion and human-entered motions/votes | application/json | 200, 401, 422, 429 |
 
 ##### /api/staff/system-resources
 
@@ -8551,70 +8578,74 @@ How to read it. **Name**: exactly as the code reads it. **Prod refs**: how many 
 
 A few rows are not real settings. Names ending in an underscore (for example `CIVICCAST_FASTLY_`) are family prefixes written in code comments. `CIVICCAST_ALERT` is the name of an installer script macro, not a setting. The generated table lists the names found in this source edition, including legacy one-C spellings; it is not a list of recommended settings.
 
-443 distinct names (20 use the one-C `CIVICAST_` spelling). Generated by `ops/docs-sprint/tools/gen_env_inventory.py`; do not edit by hand.
+456 distinct names (21 use the one-C `CIVICAST_` spelling). Generated by `ops/docs-sprint/tools/gen_env_inventory.py`; do not edit by hand.
 
 `Documented` = the name appears in a prose doc under `docs/` or a root `.md` file. `Prod refs` counts non-test source references; the first location is shown.
 
 | Name | Prod refs | First location | Documented | Notes |
 | --- | --- | --- | --- | --- |
-| `CIVICAST_ACTIVE_NETWORK_SETTINGS` | 1 | civiccast/native/supervisor/service.py:2320 | no | one-C spelling: check it is not silently inert |
-| `CIVICAST_CAPTION_PROOF_POLL_SECONDS` | 1 | civiccast/app.py:1767 | yes | one-C spelling: check it is not silently inert |
-| `CIVICAST_CAPTION_PROOF_TIMEOUT_SECONDS` | 1 | civiccast/app.py:1769 | yes | one-C spelling: check it is not silently inert |
+| `CIVICAST_ACTIVE_NETWORK_SETTINGS` | 1 | civiccast/native/supervisor/service.py:2484 | yes | one-C spelling: check it is not silently inert |
+| `CIVICAST_CAPTION_PROOF_POLL_SECONDS` | 1 | civiccast/app.py:1801 | yes | one-C spelling: check it is not silently inert |
+| `CIVICAST_CAPTION_PROOF_TIMEOUT_SECONDS` | 1 | civiccast/app.py:1806 | yes | one-C spelling: check it is not silently inert |
+| `CIVICAST_CI_MEDIA_IMAGE` | 1 | scripts/ci/install_media_test_prerequisites.sh:161 | no | one-C spelling: check it is not silently inert |
 | `CIVICAST_CI_SOURCE_SHA` | 1 | scripts/collect_source_state.py:107 | yes | one-C spelling: check it is not silently inert |
 | `CIVICAST_CLEANROOM_VBOX_REPORT` | 1 | scripts/run_clean_windows_install_proof.py:248 | yes | one-C spelling: check it is not silently inert |
 | `CIVICAST_CLEANROOM_VBOX_REPORT_MAX_AGE_SECONDS` | 1 | scripts/run_clean_windows_install_proof.py:442 | yes | one-C spelling: check it is not silently inert |
 | `CIVICAST_CLEANROOM_VBOX_VM` | 2 | scripts/run_clean_windows_install_proof.py:84 | yes | one-C spelling: check it is not silently inert |
 | `CIVICAST_CONTROL_ROOM_TSR_URL` | 1 | civiccast/apps/portal-operator/e2e/control-room-readiness.spec.ts:30 | yes | one-C spelling: check it is not silently inert |
-| `CIVICAST_EGRESS_PREPARATION_TIMEOUT_SECONDS` | 4 | civiccast/egress/automation.py:1599 | yes | one-C spelling: check it is not silently inert |
+| `CIVICAST_EGRESS_PREPARATION_TIMEOUT_SECONDS` | 5 | civiccast/egress/automation.py:1698 | yes | one-C spelling: check it is not silently inert |
 | `CIVICAST_EXPECTED_VERSION` | 1 | scripts/policy/check_release_identity.py:229 | yes | one-C spelling: check it is not silently inert |
 | `CIVICAST_GSTREAMER_SOURCE_SEGMENT_SECONDS` | 2 | civiccast/egress/env_vars.py:17 | yes | one-C spelling: check it is not silently inert |
-| `CIVICAST_GST_LEG_RATE_DIAG` | 2 | civiccast/egress/gst/engine.py:656 | yes | one-C spelling: check it is not silently inert |
+| `CIVICAST_GST_LEG_RATE_DIAG` | 2 | civiccast/egress/gst/engine.py:801 | yes | one-C spelling: check it is not silently inert |
 | `CIVICAST_KEEP_PASSING_UI_EVIDENCE` | 5 | civiccast/apps/portal-operator/playwright.config.ts:14 | yes | one-C spelling: check it is not silently inert |
 | `CIVICAST_OBS_WEBSOCKET_PASSWORD` | 4 | civiccast/control_room/lpm_lab_stage45.py:2440 | yes | one-C spelling: check it is not silently inert |
-| `CIVICAST_PUBLIC_BASE_URL` | 1 | civiccast/native/supervisor/service.py:2321 | no | one-C spelling: check it is not silently inert |
-| `CIVICAST_TARGET_DATABASE_URL` | 1 | civiccast/dr/station_backup_cli.py:84 | no | one-C spelling: check it is not silently inert |
-| `CIVICAST_TRANSLATE_WINDOWS_BACKUP_PATHS` | 1 | civiccast/installer/service.py:1131 | yes | one-C spelling: check it is not silently inert |
-| `CIVICAST_TRUSTED_PROXY_CIDRS_EXACT` | 1 | civiccast/native/supervisor/service.py:2322 | no | one-C spelling: check it is not silently inert |
+| `CIVICAST_PUBLIC_BASE_URL` | 1 | civiccast/native/supervisor/service.py:2485 | yes | one-C spelling: check it is not silently inert |
+| `CIVICAST_TARGET_DATABASE_URL` | 1 | civiccast/dr/station_backup_cli.py:55 | yes | one-C spelling: check it is not silently inert |
+| `CIVICAST_TRANSLATE_WINDOWS_BACKUP_PATHS` | 1 | civiccast/installer/service.py:1175 | yes | one-C spelling: check it is not silently inert |
+| `CIVICAST_TRUSTED_PROXY_CIDRS_EXACT` | 1 | civiccast/native/supervisor/service.py:2486 | yes | one-C spelling: check it is not silently inert |
 | `CIVICAST_WORKER_PERSISTENT` | 1 | civiccast/egress/gst/reload_policy.py:75 | yes | one-C spelling: check it is not silently inert |
-| `CIVICAST_WSL_DRIVE_MOUNT_ROOT` | 1 | civiccast/installer/service.py:1130 | yes | one-C spelling: check it is not silently inert |
-| `CIVICCAST_ACCEPTANCE_PACKET_DIR` | 1 | civiccast/installer/service.py:3517 | yes |  |
-| `CIVICCAST_ACTIVE_NETWORK_SETTINGS` | 2 | civiccast/app.py:2663 | no |  |
+| `CIVICAST_WSL_DRIVE_MOUNT_ROOT` | 1 | civiccast/installer/service.py:1174 | yes | one-C spelling: check it is not silently inert |
+| `CIVICCAST_ACCEPTANCE_PACKET_DIR` | 1 | civiccast/installer/service.py:3584 | yes |  |
+| `CIVICCAST_ACTIVE_NETWORK_SETTINGS` | 2 | civiccast/app.py:2747 | yes |  |
 | `CIVICCAST_ACTIVITYPUB_ALLOWLIST` | 1 | civiccast/activitypub/config.py:79 | yes |  |
 | `CIVICCAST_ACTIVITYPUB_ALLOWLIST_FILE` | 1 | civiccast/activitypub/config.py:80 | yes |  |
-| `CIVICCAST_ACTIVITYPUB_AUTHORIZED_FETCH` | 5 | civiccast/cli.py:2228 | yes |  |
-| `CIVICCAST_ACTIVITYPUB_BASE_URL` | 5 | civiccast/cli.py:2225 | yes |  |
+| `CIVICCAST_ACTIVITYPUB_AUTHORIZED_FETCH` | 5 | civiccast/cli.py:2388 | yes |  |
+| `CIVICCAST_ACTIVITYPUB_BASE_URL` | 5 | civiccast/cli.py:2385 | yes |  |
 | `CIVICCAST_ACTIVITYPUB_BLOCKLIST` | 1 | civiccast/activitypub/config.py:75 | yes |  |
 | `CIVICCAST_ACTIVITYPUB_BLOCKLIST_FILE` | 1 | civiccast/activitypub/config.py:76 | yes |  |
 | `CIVICCAST_ACTIVITYPUB_DISPLAY_NAME` | 1 | civiccast/activitypub/config.py:86 | yes |  |
-| `CIVICCAST_ACTIVITYPUB_HANDLE` | 5 | civiccast/cli.py:2226 | yes |  |
+| `CIVICCAST_ACTIVITYPUB_HANDLE` | 5 | civiccast/cli.py:2386 | yes |  |
 | `CIVICCAST_ACTIVITYPUB_INBOX_RATE_LIMIT` | 1 | civiccast/activitypub/config.py:95 | yes |  |
 | `CIVICCAST_ACTIVITYPUB_INBOX_RATE_WINDOW_SECONDS` | 1 | civiccast/activitypub/config.py:97 | yes |  |
 | `CIVICCAST_ACTIVITYPUB_LAB_ALLOW_LOCAL` | 1 | civiccast/activitypub/config.py:94 | yes |  |
-| `CIVICCAST_ACTIVITYPUB_MODE` | 10 | civiccast/cli.py:2224 | yes |  |
-| `CIVICCAST_ACTIVITYPUB_PRIVATE_KEY_PATH` | 6 | civiccast/cli.py:2227 | yes |  |
-| `CIVICCAST_ACTIVITYPUB_PUBLIC_KEY_PEM` | 2 | civiccast/cli.py:2230 | yes |  |
+| `CIVICCAST_ACTIVITYPUB_MODE` | 10 | civiccast/cli.py:2384 | yes |  |
+| `CIVICCAST_ACTIVITYPUB_PRIVATE_KEY_PATH` | 6 | civiccast/cli.py:2387 | yes |  |
+| `CIVICCAST_ACTIVITYPUB_PUBLIC_KEY_PEM` | 2 | civiccast/cli.py:2390 | yes |  |
 | `CIVICCAST_ACTIVITYPUB_RETRY_BACKOFF_SECONDS` | 1 | civiccast/activitypub/retry_worker.py:74 | yes |  |
 | `CIVICCAST_ACTIVITYPUB_RETRY_MAX_ATTEMPTS` | 1 | civiccast/activitypub/retry_worker.py:77 | yes |  |
 | `CIVICCAST_ACTIVITYPUB_RETRY_POLL_SECONDS` | 1 | civiccast/activitypub/retry_worker.py:71 | yes |  |
 | `CIVICCAST_ACTIVITYPUB_RETRY_WORKER` | 3 | civiccast/activitypub/retry_worker.py:15 | yes |  |
 | `CIVICCAST_ADDSIZE_PACKS_KB` | 4 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:172 | yes |  |
-| `CIVICCAST_AGENDA_SOURCE` | 10 | civiccast/agenda_import/config.py:7 | yes |  |
-| `CIVICCAST_AGENDA_SOURCE_CLIENT` | 1 | civiccast/agenda_import/config.py:118 | yes |  |
-| `CIVICCAST_AGENDA_SOURCE_TIMEOUT_S` | 2 | civiccast/agenda_import/config.py:120 | yes |  |
+| `CIVICCAST_AGENDA_DOCUMENT_DIR` | 2 | civiccast/agenda_import/documents.py:216 | yes |  |
+| `CIVICCAST_AGENDA_SOURCE` | 11 | civiccast/agenda_import/config.py:7 | yes |  |
+| `CIVICCAST_AGENDA_SOURCE_CLIENT` | 2 | civiccast/agenda_import/config.py:118 | yes |  |
+| `CIVICCAST_AGENDA_SOURCE_TIMEOUT_S` | 3 | civiccast/agenda_import/config.py:120 | yes |  |
 | `CIVICCAST_AGENDA_SOURCE_TOKEN` | 4 | civiccast/agenda_import/config.py:119 | yes |  |
+| `CIVICCAST_AI_PORT_PREFLIGHT` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:803 | no |  |
+| `CIVICCAST_AI_PORT_PREFLIGHT_SCRIPT` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:802 | no |  |
 | `CIVICCAST_AKAMAI_` | 1 | civiccast/stream/cdn/factory.py:18 | yes |  |
-| `CIVICCAST_AKAMAI_ACCESS_KEY_ID` | 2 | civiccast/dr/station_backup_runtime.py:71 | yes |  |
-| `CIVICCAST_AKAMAI_BUCKET` | 2 | civiccast/dr/station_backup_runtime.py:73 | yes |  |
-| `CIVICCAST_AKAMAI_PUBLIC_BASE_URL` | 2 | civiccast/dr/station_backup_runtime.py:74 | yes |  |
-| `CIVICCAST_AKAMAI_REGION` | 2 | civiccast/dr/station_backup_runtime.py:70 | yes |  |
-| `CIVICCAST_AKAMAI_SECRET_ACCESS_KEY` | 2 | civiccast/dr/station_backup_runtime.py:72 | yes |  |
-| `CIVICCAST_ALERT` | 25 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:261 | yes |  |
-| `CIVICCAST_ALERTING` | 4 | civiccast/app.py:1504 | yes |  |
-| `CIVICCAST_ALERT_CREDENTIALS_FILE` | 4 | civiccast/alerting/credentials.py:55 | yes |  |
+| `CIVICCAST_AKAMAI_ACCESS_KEY_ID` | 2 | civiccast/dr/station_backup_runtime.py:76 | yes |  |
+| `CIVICCAST_AKAMAI_BUCKET` | 2 | civiccast/dr/station_backup_runtime.py:78 | yes |  |
+| `CIVICCAST_AKAMAI_PUBLIC_BASE_URL` | 2 | civiccast/dr/station_backup_runtime.py:79 | yes |  |
+| `CIVICCAST_AKAMAI_REGION` | 2 | civiccast/dr/station_backup_runtime.py:75 | yes |  |
+| `CIVICCAST_AKAMAI_SECRET_ACCESS_KEY` | 2 | civiccast/dr/station_backup_runtime.py:77 | yes |  |
+| `CIVICCAST_ALERT` | 25 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:266 | yes |  |
+| `CIVICCAST_ALERTING` | 4 | civiccast/app.py:1513 | yes |  |
+| `CIVICCAST_ALERT_CREDENTIALS_FILE` | 4 | civiccast/alerting/credentials.py:61 | yes |  |
 | `CIVICCAST_ALLOW_DETERMINISTIC_STAFF_TOKEN` | 6 | civiccast/auth/tokens.py:73 | yes |  |
-| `CIVICCAST_ALLOW_DETERMINISTIC_SUBSCRIBE_SECRETS` | 1 | civiccast/subscribe/secrets.py:86 | yes |  |
+| `CIVICCAST_ALLOW_DETERMINISTIC_SUBSCRIBE_SECRETS` | 1 | civiccast/subscribe/secrets.py:95 | yes |  |
 | `CIVICCAST_ALLOW_DEVELOPMENT_PACK_KEY` | 5 | civiccast/apps/installer/src-tauri/src/native_packs.rs:247 | yes |  |
-| `CIVICCAST_ALLOW_EPHEMERAL_STORES` | 22 | civiccast/app.py:1899 | yes |  |
+| `CIVICCAST_ALLOW_EPHEMERAL_STORES` | 22 | civiccast/app.py:1937 | yes |  |
 | `CIVICCAST_ALLOW_FIRST_ADMIN_RESET` | 5 | civiccast/installer/router.py:1567 | yes |  |
 | `CIVICCAST_ALLOW_INSECURE_MANIFEST` | 4 | civiccast/vod/models.py:20 | yes |  |
 | `CIVICCAST_ANALYTICS_RATE_LIMIT_MAX_BUCKETS` | 1 | civiccast/app_platform/router.py:559 | yes |  |
@@ -8622,65 +8653,67 @@ A few rows are not real settings. Names ending in an underscore (for example `CI
 | `CIVICCAST_ANALYTICS_ROLLUP_LOOKBACK_DAYS` | 1 | civiccast/analytics/pg_store.py:394 | yes |  |
 | `CIVICCAST_ANALYTICS_ROLLUP_POLL_SECONDS` | 1 | civiccast/analytics/pg_store.py:393 | yes |  |
 | `CIVICCAST_ANALYTICS_ROLLUP_WORKER` | 2 | civiccast/analytics/pg_store.py:385 | yes |  |
-| `CIVICCAST_ANALYTICS_TRUSTED_PROXY_CIDRS` | 5 | civiccast/cli.py:2407 | yes |  |
+| `CIVICCAST_ANALYTICS_TRUSTED_PROXY_CIDRS` | 5 | civiccast/cli.py:2567 | yes |  |
 | `CIVICCAST_APP_BUILD_ARTIFACTS_DIR` | 1 | civiccast/app_platform/build_router.py:82 | yes |  |
 | `CIVICCAST_APP_BUILD_STORE_PATH` | 1 | civiccast/app_platform/build_store.py:122 | yes |  |
-| `CIVICCAST_APP_PLATFORM_CONFIG_PATH` | 1 | civiccast/app_platform/store.py:230 | yes |  |
-| `CIVICCAST_AUTH_ACK` | 3 | civiccast/app.py:2742 | yes |  |
+| `CIVICCAST_APP_PLATFORM_CONFIG_PATH` | 2 | civiccast/app_platform/store.py:230 | yes |  |
+| `CIVICCAST_AUTH_ACK` | 3 | civiccast/app.py:2826 | yes |  |
 | `CIVICCAST_AUTH_RATE_LIMIT` | 2 | civiccast/auth/rate_limit.py:74 | yes |  |
 | `CIVICCAST_AUTH_RATE_LIMIT_WINDOW_SECONDS` | 2 | civiccast/auth/rate_limit.py:75 | yes |  |
-| `CIVICCAST_AUTOMATION_PASS_WATCHDOG_REPEAT_SECONDS` | 1 | civiccast/egress/automation.py:273 | yes |  |
+| `CIVICCAST_AUTOMATION_PASS_WATCHDOG_REPEAT_SECONDS` | 1 | civiccast/egress/automation.py:279 | yes |  |
 | `CIVICCAST_AUTOMATION_PASS_WATCHDOG_SECONDS` | 2 | civiccast/egress/automation.py:20 | yes |  |
-| `CIVICCAST_AUTOSCHEDULE` | 4 | civiccast/app.py:1557 | yes |  |
-| `CIVICCAST_AVAILABLE_VERSION` | 3 | civiccast/installer/service.py:1483 | yes |  |
+| `CIVICCAST_AUTOSCHEDULE` | 4 | civiccast/app.py:1571 | yes |  |
+| `CIVICCAST_AVAILABLE_VERSION` | 3 | civiccast/installer/service.py:1553 | yes |  |
 | `CIVICCAST_BACKUP_DIR` | 2 | civiccast/installer/service.py:208 | yes |  |
-| `CIVICCAST_BOOTSTRAP_INSTANCE_ID` | 1 | civiccast/app.py:2607 | yes |  |
-| `CIVICCAST_BULLETIN_EXPIRY` | 3 | civiccast/app.py:1585 | yes |  |
+| `CIVICCAST_BOOTSTRAP_INSTANCE_ID` | 1 | civiccast/app.py:2691 | yes |  |
+| `CIVICCAST_BULLETIN_EXPIRY` | 3 | civiccast/app.py:1599 | yes |  |
 | `CIVICCAST_BUNNY_` | 1 | civiccast/stream/cdn/factory.py:12 | yes |  |
-| `CIVICCAST_BUNNY_ACCESS_KEY` | 4 | civiccast/dr/station_backup_runtime.py:63 | yes |  |
-| `CIVICCAST_BUNNY_CDN_HOSTNAME` | 4 | civiccast/dr/station_backup_runtime.py:64 | yes |  |
-| `CIVICCAST_BUNNY_STORAGE_ZONE` | 4 | civiccast/dr/station_backup_runtime.py:62 | yes |  |
+| `CIVICCAST_BUNNY_ACCESS_KEY` | 4 | civiccast/dr/station_backup_runtime.py:68 | yes |  |
+| `CIVICCAST_BUNNY_CDN_HOSTNAME` | 4 | civiccast/dr/station_backup_runtime.py:69 | yes |  |
+| `CIVICCAST_BUNNY_STORAGE_ZONE` | 4 | civiccast/dr/station_backup_runtime.py:67 | yes |  |
 | `CIVICCAST_CABLE_CAPTIONS_DIR` | 2 | civiccast/cable/package.py:174 | yes |  |
 | `CIVICCAST_CABLE_PACKAGE_OUTPUT_DIR` | 2 | civiccast/cable/package.py:173 | yes |  |
 | `CIVICCAST_CANDIDATE_WORKFLOW_RUN_ID` | 2 | scripts/verify-release.sh:15 | yes |  |
 | `CIVICCAST_CAPTION_AUDIO` | 2 | scripts/run_real_ai_release_proof.py:81 | yes |  |
-| `CIVICCAST_CAPTION_FEED_POLL_SECONDS` | 1 | civiccast/app.py:1759 | yes |  |
-| `CIVICCAST_CAPTION_MODEL_HASH_RECEIPT` | 1 | civiccast/native/station_runtime.py:1459 | yes |  |
-| `CIVICCAST_CAPTION_PROOF_PROCESS` | 3 | civiccast/app.py:1771 | yes |  |
-| `CIVICCAST_CAPTION_PROOF_PROCESS_CHILD` | 1 | civiccast/egress/caption_proof_process.py:91 | yes |  |
-| `CIVICCAST_CAPTION_RUNTIME` | 5 | civiccast/captions/tap_worker.py:2730 | yes |  |
-| `CIVICCAST_CAPTION_TAP` | 22 | civiccast/app.py:1598 | yes |  |
-| `CIVICCAST_CAPTION_TAP_ATOMIC` | 2 | civiccast/captions/tap_worker.py:372 | yes |  |
+| `CIVICCAST_CAPTION_FEED_POLL_SECONDS` | 2 | civiccast/app.py:1793 | yes |  |
+| `CIVICCAST_CAPTION_MODEL_HASH_RECEIPT` | 1 | civiccast/native/station_runtime.py:1481 | yes |  |
+| `CIVICCAST_CAPTION_PROOF_PROCESS` | 3 | civiccast/app.py:1809 | yes |  |
+| `CIVICCAST_CAPTION_PROOF_PROCESS_CHILD` | 1 | civiccast/egress/caption_proof_process.py:96 | yes |  |
+| `CIVICCAST_CAPTION_RUNTIME` | 5 | civiccast/captions/tap_worker.py:2776 | yes |  |
+| `CIVICCAST_CAPTION_TAP` | 24 | civiccast/app.py:1612 | yes |  |
+| `CIVICCAST_CAPTION_TAP_ATOMIC` | 2 | civiccast/captions/tap_worker.py:376 | yes |  |
 | `CIVICCAST_CAPTION_TAP_BATCH_DIAGNOSTIC` | 3 | civiccast/captions/tap_batch_diagnostic.py:23 | yes |  |
-| `CIVICCAST_CAPTION_TAP_CATCH_UP_SHED_LIMIT` | 1 | civiccast/captions/tap_worker.py:399 | yes |  |
-| `CIVICCAST_CAPTION_TAP_CATCH_UP_SHED_WINDOW_SECONDS` | 1 | civiccast/captions/tap_worker.py:407 | yes |  |
+| `CIVICCAST_CAPTION_TAP_CATCH_UP_SHED_LIMIT` | 1 | civiccast/captions/tap_worker.py:409 | yes |  |
+| `CIVICCAST_CAPTION_TAP_CATCH_UP_SHED_WINDOW_SECONDS` | 1 | civiccast/captions/tap_worker.py:417 | yes |  |
 | `CIVICCAST_CAPTION_TAP_CPU_THREADS` | 7 | civiccast/captions/runtime.py:154 | yes |  |
-| `CIVICCAST_CAPTION_TAP_DIR` | 25 | civiccast/app.py:1598 | yes |  |
-| `CIVICCAST_CAPTION_TAP_MAX_BACKLOG_SEGMENTS` | 1 | civiccast/captions/tap_worker.py:383 | yes |  |
-| `CIVICCAST_CAPTION_TAP_MAX_CHANNEL_WORKERS` | 3 | civiccast/captions/tap_worker.py:234 | yes |  |
-| `CIVICCAST_CAPTION_TAP_MAX_OVERLOAD_BACKOFF_SECONDS` | 2 | civiccast/captions/tap_worker.py:443 | yes |  |
-| `CIVICCAST_CAPTION_TAP_OVERLAP_SECONDS` | 1 | civiccast/captions/tap_worker.py:374 | yes |  |
-| `CIVICCAST_CAPTION_TAP_OVERLOAD_BACKOFF_SECONDS` | 1 | civiccast/captions/tap_worker.py:440 | yes |  |
-| `CIVICCAST_CAPTION_TAP_OVERLOAD_PERSISTENCE_SCANS` | 1 | civiccast/captions/tap_worker.py:391 | yes |  |
+| `CIVICCAST_CAPTION_TAP_DIR` | 25 | civiccast/app.py:1612 | yes |  |
+| `CIVICCAST_CAPTION_TAP_MAX_BACKLOG_SEGMENTS` | 1 | civiccast/captions/tap_worker.py:389 | yes |  |
+| `CIVICCAST_CAPTION_TAP_MAX_CHANNEL_WORKERS` | 3 | civiccast/captions/tap_worker.py:236 | yes |  |
+| `CIVICCAST_CAPTION_TAP_MAX_OVERLOAD_BACKOFF_SECONDS` | 2 | civiccast/captions/tap_worker.py:453 | yes |  |
+| `CIVICCAST_CAPTION_TAP_OVERLAP_SECONDS` | 3 | civiccast/captions/tap_worker.py:378 | yes |  |
+| `CIVICCAST_CAPTION_TAP_OVERLOAD_BACKOFF_SECONDS` | 1 | civiccast/captions/tap_worker.py:450 | yes |  |
+| `CIVICCAST_CAPTION_TAP_OVERLOAD_PERSISTENCE_SCANS` | 2 | civiccast/captions/tap_worker.py:397 | yes |  |
 | `CIVICCAST_CAPTION_TAP_PHASE_TIMING` | 3 | civiccast/captions/phase_timing.py:19 | yes |  |
-| `CIVICCAST_CAPTION_TAP_POLL_SECONDS` | 1 | civiccast/captions/tap_worker.py:376 | yes |  |
-| `CIVICCAST_CAPTION_TAP_SEGMENT_SECONDS` | 5 | civiccast/captions/tap.py:72 | yes |  |
+| `CIVICCAST_CAPTION_TAP_POLL_SECONDS` | 2 | civiccast/captions/tap_worker.py:382 | yes |  |
+| `CIVICCAST_CAPTION_TAP_RECOVERY_SCANS` | 2 | civiccast/captions/tap_worker.py:401 | no |  |
+| `CIVICCAST_CAPTION_TAP_SEGMENT_SECONDS` | 6 | civiccast/captions/tap.py:72 | yes |  |
 | `CIVICCAST_CAPTION_TIER` | 3 | civiccast/ai_models/runtime.py:134 | yes |  |
-| `CIVICCAST_CAPTION_TIER_EVENT` | 4 | civiccast/app.py:1077 | yes |  |
+| `CIVICCAST_CAPTION_TIER_EVENT` | 4 | civiccast/app.py:1086 | yes |  |
 | `CIVICCAST_CAPTION_TRUTH` | 2 | scripts/run_real_ai_release_proof.py:82 | yes |  |
-| `CIVICCAST_CDN_PROVIDER` | 17 | civiccast/cli.py:2324 | yes |  |
+| `CIVICCAST_CDN_PROVIDER` | 17 | civiccast/cli.py:2484 | yes |  |
 | `CIVICCAST_CDN_STUB_ROOT` | 3 | civiccast/stream/cdn/factory.py:22 | yes |  |
 | `CIVICCAST_CERT_ROOT` | 4 | civiccast/cli.py:917 | yes |  |
-| `CIVICCAST_CG_DEMO_FEEDS` | 8 | civiccast/cg/router.py:76 | yes |  |
+| `CIVICCAST_CG_DEMO_FEEDS` | 8 | civiccast/cg/router.py:75 | yes |  |
 | `CIVICCAST_CHANNEL_AUTOMATION` | 3 | civiccast/egress/automation.py:32 | yes |  |
-| `CIVICCAST_CHANNEL_AUTOMATION_POLL_SECONDS` | 3 | civiccast/egress/automation.py:772 | yes |  |
+| `CIVICCAST_CHANNEL_AUTOMATION_POLL_SECONDS` | 3 | civiccast/egress/automation.py:778 | yes |  |
 | `CIVICCAST_CLEANROOM_VM` | 1 | scripts/run_vm_cleanroom_release.py:131 | yes |  |
 | `CIVICCAST_COMPONENTS_BASE_URL` | 1 | civiccast/apps/installer/src-tauri/src/acquisition_catalog.rs:216 | yes |  |
-| `CIVICCAST_CONFIG_DIR` | 8 | civiccast/alerting/credentials.py:55 | yes |  |
-| `CIVICCAST_CONFORM_CACHE_GB` | 5 | civiccast/egress/preparer.py:23 | yes |  |
+| `CIVICCAST_CONFIG_DIR` | 8 | civiccast/alerting/credentials.py:61 | yes |  |
+| `CIVICCAST_CONFORM_CACHE_GB` | 10 | civiccast/egress/preparer.py:23 | yes |  |
+| `CIVICCAST_CONFORM_CACHE_RESERVE_GB` | 1 | civiccast/egress/preparer.py:578 | no |  |
 | `CIVICCAST_CONSOLE_ENTRY_POINTS` | 7 | civiccast/native/app_payload.py:62 | yes |  |
 | `CIVICCAST_CONSOLE_LAUNCHERS` | 7 | civiccast/native/app_payload.py:63 | yes |  |
-| `CIVICCAST_CONTAINED` | 6 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:355 | yes |  |
+| `CIVICCAST_CONTAINED` | 6 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:360 | yes |  |
 | `CIVICCAST_CONTRIBUTOR_MAX_UPLOAD_BYTES` | 1 | civiccast/contribute/router.py:97 | yes |  |
 | `CIVICCAST_CONTRIBUTOR_STORE_PATH` | 2 | civiccast/contribute/store.py:448 | yes |  |
 | `CIVICCAST_CONTRIBUTOR_SUBMISSION_RATE_LIMIT` | 1 | civiccast/contribute/router.py:376 | yes |  |
@@ -8689,66 +8722,67 @@ A few rows are not real settings. Names ending in an underscore (for example `CI
 | `CIVICCAST_CONTRIBUTOR_UPLOAD_MAX_AGE_HOURS` | 2 | civiccast/contribute/store.py:510 | yes |  |
 | `CIVICCAST_CONTRIBUTOR_UPLOAD_PER_IP_MAX_BYTES` | 1 | civiccast/contribute/router.py:159 | yes |  |
 | `CIVICCAST_CONTRIBUTOR_UPLOAD_RATE_LIMIT` | 1 | civiccast/contribute/router.py:316 | yes |  |
-| `CIVICCAST_CONTRIBUTOR_UPLOAD_REAP` | 1 | civiccast/app.py:1375 | yes |  |
-| `CIVICCAST_CONTRIBUTOR_UPLOAD_REAP_POLL_SECONDS` | 1 | civiccast/app.py:1363 | yes |  |
-| `CIVICCAST_CONTROL_PLANE_URL` | 2 | civiccast/native/supervisor/service.py:2057 | yes |  |
-| `CIVICCAST_CONTROL_ROOM_TSR_URL` | 5 | civiccast/app.py:3245 | yes |  |
-| `CIVICCAST_CORS_ALLOWED_ORIGINS` | 5 | civiccast/app.py:2366 | yes |  |
+| `CIVICCAST_CONTRIBUTOR_UPLOAD_REAP` | 1 | civiccast/app.py:1384 | yes |  |
+| `CIVICCAST_CONTRIBUTOR_UPLOAD_REAP_POLL_SECONDS` | 1 | civiccast/app.py:1372 | yes |  |
+| `CIVICCAST_CONTROL_PLANE_URL` | 2 | civiccast/native/supervisor/service.py:2221 | yes |  |
+| `CIVICCAST_CONTROL_ROOM_TSR_URL` | 5 | civiccast/app.py:3329 | yes |  |
+| `CIVICCAST_CORS_ALLOWED_ORIGINS` | 5 | civiccast/app.py:2413 | yes |  |
 | `CIVICCAST_COTURN_COMMAND` | 5 | civiccast/installer/contribution_install.py:24 | yes |  |
 | `CIVICCAST_CUDA_BIN_DIR` | 3 | civiccast/captions/runtime.py:60 | yes |  |
-| `CIVICCAST_DATABASE_URL` | 3 | civiccast/apps/installer/src-tauri/src/native_service_registration.rs:1821 | yes |  |
+| `CIVICCAST_DATABASE_URL` | 3 | civiccast/native/provision/__main__.py:43 | yes |  |
 | `CIVICCAST_DB_CONNECT_TIMEOUT` | 5 | civiccast/db/session.py:99 | yes |  |
 | `CIVICCAST_DISTRIBUTION` | 16 | civiccast/native/app_payload.py:64 | yes |  |
-| `CIVICCAST_EAS` | 5 | civiccast/app.py:1815 | yes |  |
-| `CIVICCAST_EAS_AUTO_SURFACE` | 2 | civiccast/app.py:1822 | yes |  |
-| `CIVICCAST_EAS_POLL_SECONDS` | 1 | civiccast/app.py:1837 | yes |  |
+| `CIVICCAST_E2E_PREVIEW_ORIGIN` | 2 | civiccast/apps/portal-operator/.claude/skills/verify/verify-portal.ps1:123 | no |  |
+| `CIVICCAST_EAS` | 5 | civiccast/app.py:1853 | yes |  |
+| `CIVICCAST_EAS_AUTO_SURFACE` | 2 | civiccast/app.py:1860 | yes |  |
+| `CIVICCAST_EAS_POLL_SECONDS` | 1 | civiccast/app.py:1875 | yes |  |
 | `CIVICCAST_EGRESS_DEGRADED_REASON` | 1 | civiccast/native/station_runtime.py:96 | yes |  |
-| `CIVICCAST_EGRESS_DRAIN_DEADLINE_SECONDS` | 2 | civiccast/app.py:655 | yes |  |
-| `CIVICCAST_EGRESS_EMBED_CAPTIONS` | 11 | civiccast/app.py:1726 | yes |  |
-| `CIVICCAST_EGRESS_ENGINE` | 16 | civiccast/cli.py:1250 | yes |  |
-| `CIVICCAST_EGRESS_PREPARATION_TIMEOUT_SECONDS` | 3 | civiccast/egress/automation.py:976 | yes |  |
-| `CIVICCAST_EGRESS_ROLLOVER_LEAD_SECONDS` | 1 | civiccast/egress/automation.py:255 | yes |  |
-| `CIVICCAST_EGRESS_SEAMLESS_RELOAD` | 11 | civiccast/egress/daemon.py:2719 | yes |  |
-| `CIVICCAST_EGRESS_WORK_DIR` | 12 | civiccast/egress/automation.py:306 | yes |  |
+| `CIVICCAST_EGRESS_DRAIN_DEADLINE_SECONDS` | 2 | civiccast/app.py:657 | yes |  |
+| `CIVICCAST_EGRESS_EMBED_CAPTIONS` | 11 | civiccast/app.py:1760 | yes |  |
+| `CIVICCAST_EGRESS_ENGINE` | 16 | civiccast/cli.py:1258 | yes |  |
+| `CIVICCAST_EGRESS_PREPARATION_TIMEOUT_SECONDS` | 3 | civiccast/egress/automation.py:988 | yes |  |
+| `CIVICCAST_EGRESS_ROLLOVER_LEAD_SECONDS` | 1 | civiccast/egress/automation.py:261 | yes |  |
+| `CIVICCAST_EGRESS_SEAMLESS_RELOAD` | 11 | civiccast/egress/daemon.py:3007 | yes |  |
+| `CIVICCAST_EGRESS_WORK_DIR` | 12 | civiccast/egress/automation.py:312 | yes |  |
 | `CIVICCAST_EMAIL_FROM` | 1 | civiccast/publish/providers.py:30 | yes |  |
 | `CIVICCAST_EMAIL_SMTP_URL` | 1 | civiccast/publish/providers.py:30 | yes |  |
-| `CIVICCAST_EVIDENCE_DIR` | 6 | civiccast/apps/portal-operator/e2e/a11y.spec.ts:20 | yes |  |
-| `CIVICCAST_EXIT_D2_APP_PAYLOAD` | 3 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:577 | yes |  |
-| `CIVICCAST_EXIT_D2_FFMPEG_RUNTIME` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:599 | yes |  |
-| `CIVICCAST_EXIT_D2_OLLAMA_RUNTIME` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:600 | yes |  |
-| `CIVICCAST_EXIT_D2_SERVER_BINARIES` | 3 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:576 | yes |  |
-| `CIVICCAST_EXIT_D3_FAULT` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:580 | yes |  |
-| `CIVICCAST_EXIT_D3_HALTED` | 4 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:578 | yes |  |
-| `CIVICCAST_EXIT_D3_REFUSED` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:579 | yes |  |
-| `CIVICCAST_EXIT_D3_REFUSED_DOWNGRADE` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:669 | yes |  |
-| `CIVICCAST_EXIT_D3_ROLLED_BACK_FLAT` | 3 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:624 | yes |  |
-| `CIVICCAST_EXIT_D3_STALE_JOURNAL` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:663 | yes |  |
-| `CIVICCAST_EXIT_D4_ACTIVATION` | 8 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:607 | yes |  |
-| `CIVICCAST_EXIT_D4_FIREWALL` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:584 | yes |  |
-| `CIVICCAST_EXIT_D4_OTHER_PRODUCT` | 4 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:705 | yes |  |
-| `CIVICCAST_EXIT_D4_PROVISION_FAILED` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:581 | yes |  |
-| `CIVICCAST_EXIT_D4_PROVISION_FAULT` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:582 | yes |  |
-| `CIVICCAST_EXIT_D4_RUNTIME_OWNERSHIP` | 4 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:653 | yes |  |
-| `CIVICCAST_EXIT_D4_SERVICE` | 4 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:583 | yes |  |
-| `CIVICCAST_EXIT_D4_SERVICE_NOT_SERVING` | 3 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:638 | yes |  |
-| `CIVICCAST_EXIT_D4_SERVICE_NOT_STARTING` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:644 | yes |  |
-| `CIVICCAST_EXIT_INSTALL_RECOVERY` | 5 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:360 | no |  |
-| `CIVICCAST_EXIT_PACK_DELIVERY` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:575 | yes |  |
-| `CIVICCAST_EXIT_UNINSTALL_BLOCKED` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:692 | yes |  |
-| `CIVICCAST_EXIT_UNINSTALL_DECLINED` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:690 | yes |  |
-| `CIVICCAST_EXIT_UNINSTALL_INCOMPLETE` | 3 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:694 | yes |  |
-| `CIVICCAST_EXIT_UNINSTALL_TRANSFER_FAILED` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:691 | yes |  |
-| `CIVICCAST_EXIT_UNINSTALL_TREES_RETAINED` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:693 | yes |  |
-| `CIVICCAST_EXIT_UPGRADE_QUIESCE` | 4 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:592 | yes |  |
+| `CIVICCAST_EVIDENCE_DIR` | 6 | civiccast/apps/portal-public/e2e/a11y.spec.ts:6 | yes |  |
+| `CIVICCAST_EXIT_D2_APP_PAYLOAD` | 3 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:584 | yes |  |
+| `CIVICCAST_EXIT_D2_FFMPEG_RUNTIME` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:606 | yes |  |
+| `CIVICCAST_EXIT_D2_OLLAMA_RUNTIME` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:607 | yes |  |
+| `CIVICCAST_EXIT_D2_SERVER_BINARIES` | 3 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:583 | yes |  |
+| `CIVICCAST_EXIT_D3_FAULT` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:587 | yes |  |
+| `CIVICCAST_EXIT_D3_HALTED` | 4 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:585 | yes |  |
+| `CIVICCAST_EXIT_D3_REFUSED` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:586 | yes |  |
+| `CIVICCAST_EXIT_D3_REFUSED_DOWNGRADE` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:676 | yes |  |
+| `CIVICCAST_EXIT_D3_ROLLED_BACK_FLAT` | 3 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:631 | yes |  |
+| `CIVICCAST_EXIT_D3_STALE_JOURNAL` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:670 | yes |  |
+| `CIVICCAST_EXIT_D4_ACTIVATION` | 8 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:614 | yes |  |
+| `CIVICCAST_EXIT_D4_FIREWALL` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:591 | yes |  |
+| `CIVICCAST_EXIT_D4_OTHER_PRODUCT` | 4 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:712 | yes |  |
+| `CIVICCAST_EXIT_D4_PROVISION_FAILED` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:588 | yes |  |
+| `CIVICCAST_EXIT_D4_PROVISION_FAULT` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:589 | yes |  |
+| `CIVICCAST_EXIT_D4_RUNTIME_OWNERSHIP` | 4 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:660 | yes |  |
+| `CIVICCAST_EXIT_D4_SERVICE` | 4 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:590 | yes |  |
+| `CIVICCAST_EXIT_D4_SERVICE_NOT_SERVING` | 3 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:645 | yes |  |
+| `CIVICCAST_EXIT_D4_SERVICE_NOT_STARTING` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:651 | yes |  |
+| `CIVICCAST_EXIT_INSTALL_RECOVERY` | 5 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:365 | yes |  |
+| `CIVICCAST_EXIT_PACK_DELIVERY` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:582 | yes |  |
+| `CIVICCAST_EXIT_UNINSTALL_BLOCKED` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:699 | yes |  |
+| `CIVICCAST_EXIT_UNINSTALL_DECLINED` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:697 | yes |  |
+| `CIVICCAST_EXIT_UNINSTALL_INCOMPLETE` | 3 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:701 | yes |  |
+| `CIVICCAST_EXIT_UNINSTALL_TRANSFER_FAILED` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:698 | yes |  |
+| `CIVICCAST_EXIT_UNINSTALL_TREES_RETAINED` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:700 | yes |  |
+| `CIVICCAST_EXIT_UPGRADE_QUIESCE` | 4 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:599 | yes |  |
 | `CIVICCAST_FAIL` | 52 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:45 | yes |  |
-| `CIVICCAST_FALLBACK_OK` | 2 | civiccast/apps/installer/src-tauri/src/main.rs:5113 | yes |  |
+| `CIVICCAST_FALLBACK_OK` | 2 | civiccast/apps/installer/src-tauri/src/main.rs:5207 | yes |  |
 | `CIVICCAST_FASTLY_` | 1 | civiccast/stream/cdn/factory.py:18 | yes |  |
-| `CIVICCAST_FASTLY_ACCESS_KEY_ID` | 2 | civiccast/dr/station_backup_runtime.py:66 | yes |  |
-| `CIVICCAST_FASTLY_BUCKET` | 2 | civiccast/dr/station_backup_runtime.py:68 | yes |  |
-| `CIVICCAST_FASTLY_PUBLIC_BASE_URL` | 2 | civiccast/dr/station_backup_runtime.py:69 | yes |  |
-| `CIVICCAST_FASTLY_REGION` | 2 | civiccast/dr/station_backup_runtime.py:65 | yes |  |
-| `CIVICCAST_FASTLY_SECRET_ACCESS_KEY` | 2 | civiccast/dr/station_backup_runtime.py:67 | yes |  |
-| `CIVICCAST_FEDERATION_CONFIG` | 1 | civiccast/federation/service.py:212 | yes |  |
+| `CIVICCAST_FASTLY_ACCESS_KEY_ID` | 2 | civiccast/dr/station_backup_runtime.py:71 | yes |  |
+| `CIVICCAST_FASTLY_BUCKET` | 2 | civiccast/dr/station_backup_runtime.py:73 | yes |  |
+| `CIVICCAST_FASTLY_PUBLIC_BASE_URL` | 2 | civiccast/dr/station_backup_runtime.py:74 | yes |  |
+| `CIVICCAST_FASTLY_REGION` | 2 | civiccast/dr/station_backup_runtime.py:70 | yes |  |
+| `CIVICCAST_FASTLY_SECRET_ACCESS_KEY` | 2 | civiccast/dr/station_backup_runtime.py:72 | yes |  |
+| `CIVICCAST_FEDERATION_CONFIG` | 1 | civiccast/federation/service.py:213 | yes |  |
 | `CIVICCAST_FFMPEG` | 2 | sandbox-lab/scripts/In-Sandbox-Report.ps1:3252 | yes |  |
 | `CIVICCAST_FINALIZATION_` | 1 | civiccast/live/finalization_worker.py:1007 | yes |  |
 | `CIVICCAST_FINALIZATION_BACKOFF_SECONDS` | 1 | civiccast/live/finalization_worker.py:138 | yes |  |
@@ -8758,206 +8792,212 @@ A few rows are not real settings. Names ending in an underscore (for example `CI
 | `CIVICCAST_FINALIZATION_RUNNING_LEASE_SECONDS` | 1 | civiccast/live/finalization_worker.py:142 | yes |  |
 | `CIVICCAST_FINALIZATION_SETTLE_SECONDS` | 1 | civiccast/live/finalization_worker.py:134 | yes |  |
 | `CIVICCAST_FINALIZATION_WORKER` | 3 | civiccast/live/finalization_worker.py:117 | yes |  |
-| `CIVICCAST_GSTREAMER_PYTHON` | 2 | civiccast/native/gstreamer_runtime.py:96 | yes |  |
-| `CIVICCAST_GSTREAMER_RUNTIME_ROOT` | 4 | civiccast/native/gstreamer_runtime.py:97 | yes |  |
+| `CIVICCAST_GLIB_SOUP_RUNTIME_ZIP` | 1 | scripts/native_glib_soup_overlay.py:68 | no |  |
+| `CIVICCAST_GSTREAMER_FFMPEG_RUNTIME_ZIP` | 1 | scripts/native_gstreamer_ffmpeg_overlay.py:66 | no |  |
+| `CIVICCAST_GSTREAMER_PYTHON` | 2 | civiccast/native/gstreamer_runtime.py:126 | yes |  |
+| `CIVICCAST_GSTREAMER_RUNTIME_ROOT` | 4 | civiccast/native/gstreamer_runtime.py:127 | yes |  |
 | `CIVICCAST_GSTREAMER_SOURCE_SEGMENT_SECONDS` | 2 | civiccast/egress/env_vars.py:15 | yes |  |
 | `CIVICCAST_GST_ALLOW_HARDWARE_DECODE` | 1 | civiccast/egress/gst/decode_policy.py:72 | yes |  |
-| `CIVICCAST_GST_FIRST_OUTPUT_TIMEOUT_S` | 2 | civiccast/egress/gst/engine.py:345 | yes |  |
-| `CIVICCAST_GST_PREROLL_TIMEOUT_S` | 4 | civiccast/egress/gst/engine.py:250 | yes |  |
-| `CIVICCAST_HLS_RELAY_BASE_PORT` | 1 | civiccast/egress/hls_relay.py:342 | yes |  |
-| `CIVICCAST_IA_ACCESS_KEY` | 5 | civiccast/archive/internet_archive.py:43 | yes |  |
+| `CIVICCAST_GST_FIRST_OUTPUT_TIMEOUT_S` | 2 | civiccast/egress/gst/engine.py:349 | yes |  |
+| `CIVICCAST_GST_PREROLL_TIMEOUT_S` | 4 | civiccast/egress/gst/engine.py:254 | yes |  |
+| `CIVICCAST_HLS_RELAY_BASE_PORT` | 1 | civiccast/egress/hls_relay.py:367 | yes |  |
+| `CIVICCAST_IA_ACCESS_KEY` | 5 | civiccast/archive/internet_archive.py:45 | yes |  |
 | `CIVICCAST_IA_ACCESS_VALUE` | 1 | civiccast/publish/providers.py:28 | yes |  |
-| `CIVICCAST_IA_COLLECTION` | 2 | civiccast/archive/internet_archive.py:63 | yes |  |
-| `CIVICCAST_IA_ITEM_PREFIX` | 2 | civiccast/archive/internet_archive.py:64 | yes |  |
-| `CIVICCAST_IA_SECRET_KEY` | 4 | civiccast/archive/internet_archive.py:44 | yes |  |
-| `CIVICCAST_IDENTITY_MIGRATION` | 1 | civiccast/native/identity_migration.py:20 | no |  |
-| `CIVICCAST_INSTALLER_BOOTSTRAP_LOG` | 1 | civiccast/installer/service.py:3499 | yes |  |
-| `CIVICCAST_INSTALL_TRANSACTION` | 3 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:400 | no |  |
-| `CIVICCAST_INTERNET_ARCHIVE_ACCESS_KEY` | 5 | civiccast/dr/station_backup_runtime.py:50 | yes |  |
-| `CIVICCAST_LAN_ONLY_STATION` | 3 | civiccast/app.py:2187 | yes |  |
+| `CIVICCAST_IA_COLLECTION` | 2 | civiccast/archive/internet_archive.py:68 | yes |  |
+| `CIVICCAST_IA_ITEM_PREFIX` | 2 | civiccast/archive/internet_archive.py:69 | yes |  |
+| `CIVICCAST_IA_SECRET_KEY` | 4 | civiccast/archive/internet_archive.py:48 | yes |  |
+| `CIVICCAST_IDENTITY_MIGRATION` | 1 | civiccast/native/identity_migration.py:20 | yes |  |
+| `CIVICCAST_INSTALLER_BOOTSTRAP_LOG` | 1 | civiccast/installer/service.py:3566 | yes |  |
+| `CIVICCAST_INSTALL_TRANSACTION` | 3 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:405 | yes |  |
+| `CIVICCAST_INTERNET_ARCHIVE_ACCESS_KEY` | 5 | civiccast/dr/station_backup_runtime.py:52 | yes |  |
+| `CIVICCAST_LAN_ONLY_STATION` | 3 | civiccast/app.py:2225 | yes |  |
 | `CIVICCAST_LIVE_CAPTION_ENGINE` | 2 | civiccast/ai_models/runtime.py:167 | yes |  |
 | `CIVICCAST_LIVE_HLS_ROOT` | 9 | civiccast/egress/headend.py:67 | yes |  |
 | `CIVICCAST_LIVE_MANIFEST_BASE_URL` | 5 | civiccast/live/finalization_worker.py:123 | yes |  |
 | `CIVICCAST_LIVE_SOURCE_PROBE_TIMEOUT_SECONDS` | 4 | civiccast/live/source_probe.py:35 | yes |  |
 | `CIVICCAST_LIVE_SOURCE_READINESS_TTL_SECONDS` | 1 | civiccast/live/readiness.py:78 | yes |  |
 | `CIVICCAST_LIVE_SURGE_BUFFER_SECONDS` | 3 | civiccast/live/surge_service.py:137 | yes |  |
-| `CIVICCAST_LIVE_SURGE_THRESHOLD` | 7 | civiccast/app.py:2415 | yes |  |
+| `CIVICCAST_LIVE_SURGE_THRESHOLD` | 7 | civiccast/app.py:2465 | yes |  |
 | `CIVICCAST_LOCAL_MEDIA_BASE_URL` | 8 | civiccast/cable/channel.py:40 | yes |  |
-| `CIVICCAST_MANAGED_STORAGE_DIR` | 6 | civiccast/installer/service.py:206 | yes |  |
+| `CIVICCAST_MANAGED_STORAGE_DIR` | 7 | civiccast/dr/station_backup_runtime.py:184 | yes |  |
 | `CIVICCAST_MEDIAMTX_COMMAND` | 2 | civiccast/installer/contribution_install.py:150 | yes |  |
 | `CIVICCAST_MEDIA_INTEGRITY_POLL_SECONDS` | 2 | civiccast/schedule/media_integrity_worker.py:100 | yes |  |
 | `CIVICCAST_MEDIA_INTEGRITY_WORKER` | 2 | civiccast/schedule/media_integrity_worker.py:90 | yes |  |
-| `CIVICCAST_MEDIA_LIFECYCLE_POLL_SECONDS` | 2 | civiccast/schedule/media_lifecycle_worker.py:436 | yes |  |
-| `CIVICCAST_MEDIA_LIFECYCLE_TRANSCODE_SEEDING_ENABLED` | 2 | civiccast/schedule/media_lifecycle_worker.py:387 | yes |  |
-| `CIVICCAST_MEDIA_LIFECYCLE_WORKER` | 2 | civiccast/schedule/media_lifecycle_worker.py:426 | yes |  |
-| `CIVICCAST_MEDIA_LIFECYCLE_WORKER_DRY_RUN` | 3 | civiccast/app.py:1267 | yes |  |
-| `CIVICCAST_MEDIA_STORAGE_BUDGET_BYTES` | 2 | civiccast/schedule/media_lifecycle_router.py:929 | yes |  |
-| `CIVICCAST_MISSING_MEDIA_HORIZON_DAYS` | 2 | civiccast/schedule/media_lifecycle_worker.py:458 | yes |  |
-| `CIVICCAST_MSVC_INSTALLATION_PATH` | 5 | scripts/build_native_app_payload.py:1750 | yes |  |
-| `CIVICCAST_MSVC_RUNTIME_DLL` | 2 | scripts/build_native_app_payload.py:1747 | yes |  |
+| `CIVICCAST_MEDIA_LIFECYCLE_POLL_SECONDS` | 2 | civiccast/schedule/media_lifecycle_worker.py:437 | yes |  |
+| `CIVICCAST_MEDIA_LIFECYCLE_TRANSCODE_SEEDING_ENABLED` | 2 | civiccast/schedule/media_lifecycle_worker.py:388 | yes |  |
+| `CIVICCAST_MEDIA_LIFECYCLE_WORKER` | 2 | civiccast/schedule/media_lifecycle_worker.py:427 | yes |  |
+| `CIVICCAST_MEDIA_LIFECYCLE_WORKER_DRY_RUN` | 3 | civiccast/app.py:1276 | yes |  |
+| `CIVICCAST_MEDIA_STORAGE_BUDGET_BYTES` | 2 | civiccast/schedule/media_lifecycle_router.py:933 | yes |  |
+| `CIVICCAST_MISSING_MEDIA_HORIZON_DAYS` | 2 | civiccast/schedule/media_lifecycle_worker.py:459 | yes |  |
+| `CIVICCAST_MSVC_INSTALLATION_PATH` | 5 | scripts/build_native_app_payload.py:1783 | yes |  |
+| `CIVICCAST_MSVC_RUNTIME_DLL` | 2 | scripts/build_native_app_payload.py:1780 | yes |  |
 | `CIVICCAST_NAS_ARCHIVE_PATH` | 11 | civiccast/archive/local_nas.py:6 | yes |  |
 | `CIVICCAST_NAS_TARGET` | 1 | civiccast/publish/providers.py:32 | yes |  |
-| `CIVICCAST_NATIVE_REPORTED_VERSION` | 4 | civiccast/app.py:2204 | yes |  |
+| `CIVICCAST_NATIVE_REPORTED_VERSION` | 4 | civiccast/app.py:2242 | yes |  |
 | `CIVICCAST_NATIVE_ROOT` | 2 | scripts/verify_beta10_live_hls_media.py:359 | yes |  |
-| `CIVICCAST_NATIVE_STATION` | 14 | civiccast/app.py:940 | yes |  |
-| `CIVICCAST_NATIVE_STATION_MANIFEST` | 3 | civiccast/installer/service.py:6078 | yes |  |
+| `CIVICCAST_NATIVE_STATION` | 14 | civiccast/app.py:949 | yes |  |
+| `CIVICCAST_NATIVE_STATION_MANIFEST` | 3 | civiccast/installer/service.py:6145 | yes |  |
 | `CIVICCAST_NATIVE_STATION_ROOT` | 4 | civiccast/ai_models/runtime.py:141 | yes |  |
 | `CIVICCAST_NDI_FFMPEG` | 6 | civiccast/egress/ndi_relay.py:8 | yes |  |
 | `CIVICCAST_NDI_RELAY` | 2 | civiccast/egress/ndi_relay.py:62 | yes |  |
-| `CIVICCAST_NDI_RUNTIME_DIR` | 1 | civiccast/installer/service.py:6296 | yes |  |
+| `CIVICCAST_NDI_RUNTIME_DIR` | 1 | civiccast/installer/service.py:6363 | yes |  |
 | `CIVICCAST_NDI_SENDER` | 1 | civiccast/cable/ndi.py:119 | yes |  |
 | `CIVICCAST_NETWORK_PROBE_TIMEOUT_SECONDS` | 2 | civiccast/live/network_probe.py:57 | yes |  |
-| `CIVICCAST_NETWORK_SETTINGS_PATH` | 3 | civiccast/dr/station_backup_runtime.py:89 | no |  |
-| `CIVICCAST_NOTICE` | 4 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:290 | yes |  |
-| `CIVICCAST_NOTIFICATION_DELIVERY_LEASE_SECONDS` | 1 | civiccast/subscribe/outcome_store.py:90 | no |  |
-| `CIVICCAST_OBS_WEBSOCKET_PASSWORD` | 1 | civiccast/dr/station_backup_runtime.py:75 | no |  |
-| `CIVICCAST_OFFLINE_CAPTION_BACKOFF_SECONDS` | 1 | civiccast/captions/vod_job.py:410 | yes |  |
-| `CIVICCAST_OFFLINE_CAPTION_CHUNK_SECONDS` | 1 | civiccast/captions/vod_job.py:416 | yes |  |
-| `CIVICCAST_OFFLINE_CAPTION_JOB` | 4 | civiccast/captions/settings.py:45 | yes |  |
-| `CIVICCAST_OFFLINE_CAPTION_MAX_ATTEMPTS` | 1 | civiccast/captions/vod_job.py:413 | yes |  |
-| `CIVICCAST_OFFLINE_CAPTION_POLL_SECONDS` | 1 | civiccast/captions/vod_job.py:407 | yes |  |
-| `CIVICCAST_OFFLINE_CAPTION_SPANISH` | 3 | civiccast/captions/settings.py:52 | yes |  |
-| `CIVICCAST_OK` | 7 | civiccast/apps/installer/src-tauri/src/main.rs:794 | yes |  |
+| `CIVICCAST_NETWORK_SETTINGS_PATH` | 3 | civiccast/dr/station_backup_runtime.py:94 | yes |  |
+| `CIVICCAST_NOTICE` | 5 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:295 | yes |  |
+| `CIVICCAST_NOTIFICATION_DELIVERY_LEASE_SECONDS` | 1 | civiccast/subscribe/outcome_store.py:90 | yes |  |
+| `CIVICCAST_OBS_WEBSOCKET_PASSWORD` | 1 | civiccast/dr/station_backup_runtime.py:80 | yes |  |
+| `CIVICCAST_OFFLINE_CAPTION_BACKOFF_SECONDS` | 1 | civiccast/captions/vod_job.py:428 | yes |  |
+| `CIVICCAST_OFFLINE_CAPTION_CHUNK_SECONDS` | 1 | civiccast/captions/vod_job.py:434 | yes |  |
+| `CIVICCAST_OFFLINE_CAPTION_JOB` | 4 | civiccast/captions/settings.py:48 | yes |  |
+| `CIVICCAST_OFFLINE_CAPTION_MAX_ATTEMPTS` | 1 | civiccast/captions/vod_job.py:431 | yes |  |
+| `CIVICCAST_OFFLINE_CAPTION_POLL_SECONDS` | 1 | civiccast/captions/vod_job.py:425 | yes |  |
+| `CIVICCAST_OFFLINE_CAPTION_SPANISH` | 3 | civiccast/captions/settings.py:55 | yes |  |
+| `CIVICCAST_OK` | 7 | civiccast/apps/installer/src-tauri/src/main.rs:869 | yes |  |
 | `CIVICCAST_OLLAMA_BASE_URL` | 1 | civiccast/alerting/self_test.py:250 | yes |  |
 | `CIVICCAST_OLLAMA_READY` | 2 | scripts/run_real_ai_release_proof.py:145 | yes |  |
 | `CIVICCAST_OLLAMA_REGISTRY_BASE_URL` | 1 | civiccast/apps/installer/src-tauri/src/acquisition_catalog.rs:253 | yes |  |
-| `CIVICCAST_OPERATOR_CONSOLE_DIST` | 7 | civiccast/app.py:2786 | yes |  |
-| `CIVICCAST_OPERATOR_CONSOLE_URL` | 3 | civiccast/installer/service.py:6030 | yes |  |
+| `CIVICCAST_OPENSSL_RUNTIME_ZIP` | 1 | scripts/native_openssl_overlay.py:62 | no |  |
+| `CIVICCAST_OPERATOR_CONSOLE_DIST` | 7 | civiccast/app.py:2870 | yes |  |
+| `CIVICCAST_OPERATOR_CONSOLE_URL` | 3 | civiccast/installer/service.py:6097 | yes |  |
 | `CIVICCAST_PACK_PUBLIC_KEY_BASE64` | 2 | civiccast/apps/installer/src-tauri/src/native_packs.rs:244 | yes |  |
 | `CIVICCAST_PACK_SIGNING_KEY_ID` | 2 | civiccast/apps/installer/src-tauri/src/native_packs.rs:242 | yes |  |
-| `CIVICCAST_PAYLOAD_REPLACED` | 3 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:344 | yes |  |
+| `CIVICCAST_PAYLOAD_REPLACED` | 3 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:349 | yes |  |
 | `CIVICCAST_PLAYBACK_POLICY_STATE_PATH` | 2 | civiccast/playback_policy/store.py:160 | yes |  |
-| `CIVICCAST_PLAYWRIGHT_EXECUTABLE` | 3 | civiccast/apps/installer/playwright.config.ts:6 | yes |  |
-| `CIVICCAST_PODCAST_MEDIA_DIR` | 1 | civiccast/podcast/service.py:44 | no |  |
-| `CIVICCAST_PORTAL_BASE` | 2 | civiccast/vod/router.py:25 | yes |  |
-| `CIVICCAST_PORTAL_TOKEN` | 2 | civiccast/installer/service.py:623 | yes |  |
-| `CIVICCAST_POSTCLEAR_ARMED` | 4 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:740 | yes |  |
-| `CIVICCAST_PREFLIGHT_SCRIPT` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:746 | no |  |
-| `CIVICCAST_PREPARED_PLAN_DIR_BUDGET_GB` | 1 | civiccast/egress/preparer.py:241 | yes |  |
+| `CIVICCAST_PLAYWRIGHT_EXECUTABLE` | 8 | civiccast/apps/installer/playwright.config.ts:6 | yes |  |
+| `CIVICCAST_PODCAST_MEDIA_DIR` | 1 | civiccast/podcast/service.py:44 | yes |  |
+| `CIVICCAST_PORTAL_TOKEN` | 2 | civiccast/installer/service.py:667 | yes |  |
+| `CIVICCAST_POSTCLEAR_ARMED` | 4 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:747 | yes |  |
+| `CIVICCAST_PREFLIGHT_SCRIPT` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:753 | yes |  |
+| `CIVICCAST_PREPARED_PLAN_DIR_BUDGET_GB` | 1 | civiccast/egress/preparer.py:301 | yes |  |
 | `CIVICCAST_PROGRAM_LOG_HORIZON_HOURS` | 1 | civiccast/programlog/materializer.py:74 | yes |  |
 | `CIVICCAST_PROGRAM_LOG_POLL_SECONDS` | 1 | civiccast/programlog/materializer.py:73 | yes |  |
 | `CIVICCAST_PROGRAM_LOG_WORKER` | 3 | civiccast/programlog/materializer.py:15 | yes |  |
 | `CIVICCAST_PROVIDER_` | 6 | civiccast/agenda_import/config.py:8 | yes |  |
 | `CIVICCAST_PROVIDER_API_KEY` | 2 | civiccast/cli.py:964 | yes |  |
-| `CIVICCAST_PROVIDER_CREDENTIALS_FILE` | 1 | civiccast/installer/service.py:4704 | yes |  |
+| `CIVICCAST_PROVIDER_CREDENTIALS_FILE` | 1 | civiccast/installer/service.py:4771 | yes |  |
 | `CIVICCAST_PROVIDER_INTERNET_ARCHIVE` | 11 | civiccast/archive/internet_archive.py:6 | yes |  |
 | `CIVICCAST_PROVIDER_LOCAL_NAS` | 4 | civiccast/archive/local_nas.py:17 | yes |  |
 | `CIVICCAST_PROVIDER_MAIL` | 4 | civiccast/paywall/router.py:274 | yes |  |
-| `CIVICCAST_PROVIDER_PROOFS_FILE` | 1 | civiccast/installer/service.py:4711 | yes |  |
-| `CIVICCAST_PROVIDER_WEBHOOK` | 3 | civiccast/app.py:1287 | yes |  |
+| `CIVICCAST_PROVIDER_PROOFS_FILE` | 1 | civiccast/installer/service.py:4778 | yes |  |
+| `CIVICCAST_PROVIDER_WEBHOOK` | 3 | civiccast/app.py:1296 | yes |  |
 | `CIVICCAST_PROVIDER_YOUTUBE` | 5 | civiccast/platform/providers.py:11 | yes |  |
 | `CIVICCAST_PUBLIC_ANALYTICS_ALLOWED_ORIGINS` | 4 | civiccast/app_platform/router.py:569 | yes |  |
 | `CIVICCAST_PUBLIC_ANALYTICS_KEY` | 5 | civiccast/analytics/models.py:152 | yes |  |
 | `CIVICCAST_PUBLIC_ANALYTICS_RATE_LIMIT_PER_MINUTE` | 1 | civiccast/app_platform/router.py:542 | yes |  |
 | `CIVICCAST_PUBLIC_BASE_URL` | 12 | civiccast/activitypub/config.py:59 | yes |  |
-| `CIVICCAST_PUBLIC_PORTAL_DIST` | 11 | civiccast/app.py:2777 | yes |  |
+| `CIVICCAST_PUBLIC_PORTAL_DIST` | 12 | civiccast/app.py:2861 | yes |  |
 | `CIVICCAST_R2_` | 2 | civiccast/load/real_edge_ramp.py:24 | yes |  |
-| `CIVICCAST_R2_ACCESS_KEY_ID` | 6 | civiccast/dr/station_backup_runtime.py:58 | yes |  |
-| `CIVICCAST_R2_ACCOUNT_ID` | 6 | civiccast/dr/station_backup_runtime.py:57 | yes |  |
-| `CIVICCAST_R2_BUCKET` | 6 | civiccast/dr/station_backup_runtime.py:60 | yes |  |
-| `CIVICCAST_R2_PUBLIC_BASE_URL` | 6 | civiccast/dr/station_backup_runtime.py:61 | yes |  |
-| `CIVICCAST_R2_SECRET_ACCESS_KEY` | 6 | civiccast/dr/station_backup_runtime.py:59 | yes |  |
+| `CIVICCAST_R2_ACCESS_KEY_ID` | 6 | civiccast/dr/station_backup_runtime.py:63 | yes |  |
+| `CIVICCAST_R2_ACCOUNT_ID` | 6 | civiccast/dr/station_backup_runtime.py:62 | yes |  |
+| `CIVICCAST_R2_BUCKET` | 6 | civiccast/dr/station_backup_runtime.py:65 | yes |  |
+| `CIVICCAST_R2_PUBLIC_BASE_URL` | 6 | civiccast/dr/station_backup_runtime.py:66 | yes |  |
+| `CIVICCAST_R2_SECRET_ACCESS_KEY` | 6 | civiccast/dr/station_backup_runtime.py:64 | yes |  |
 | `CIVICCAST_REAL_BOUNDARY_TOKEN_FILE` | 1 | civiccast/apps/portal-operator/e2e/real-boundary-smoke.spec.ts:160 | yes |  |
-| `CIVICCAST_RECORDING_DRAIN_DEADLINE_SECONDS` | 2 | civiccast/app.py:687 | yes |  |
+| `CIVICCAST_RECORDING_DRAIN_DEADLINE_SECONDS` | 2 | civiccast/app.py:689 | yes |  |
 | `CIVICCAST_RECORDING_INPUT_PRESETS_JSON` | 1 | civiccast/recording/input_presets.py:19 | yes |  |
 | `CIVICCAST_RELEASE_ENGINEERING` | 1 | civiccast/installer/router.py:1023 | yes |  |
 | `CIVICCAST_RELEASE_RUN_ID` | 1 | scripts/verify-release.sh:11 | yes |  |
-| `CIVICCAST_RELOAD_COMMIT_TIMEOUT_S` | 2 | civiccast/egress/gst/engine.py:800 | yes |  |
-| `CIVICCAST_RELOAD_TIMEOUT_S` | 1 | civiccast/egress/gst/worker.py:724 | yes |  |
-| `CIVICCAST_REMOTE_CONTRIBUTION` | 8 | civiccast/app.py:1509 | yes |  |
+| `CIVICCAST_RELOAD_COMMIT_TIMEOUT_S` | 2 | civiccast/egress/gst/engine.py:945 | yes |  |
+| `CIVICCAST_RELOAD_TIMEOUT_S` | 1 | civiccast/egress/gst/worker.py:740 | yes |  |
+| `CIVICCAST_REMOTE_CONTRIBUTION` | 8 | civiccast/app.py:1518 | yes |  |
 | `CIVICCAST_REMOTE_CONTRIBUTION_HOME` | 3 | civiccast/installer/contribution_install.py:53 | yes |  |
-| `CIVICCAST_REMOTE_CONTRIBUTION_MEDIAMTX_URL` | 4 | civiccast/app.py:3277 | yes |  |
+| `CIVICCAST_REMOTE_CONTRIBUTION_MEDIAMTX_URL` | 4 | civiccast/app.py:3361 | yes |  |
 | `CIVICCAST_REMOTE_CONTRIBUTION_POLL` | 2 | civiccast/live/contribution/coprocess.py:88 | yes |  |
-| `CIVICCAST_REMOTE_CONTRIBUTION_RTSP_URL` | 1 | civiccast/app.py:3279 | yes |  |
-| `CIVICCAST_REMOTE_CONTRIBUTION_SRT_URL` | 1 | civiccast/app.py:3282 | yes |  |
-| `CIVICCAST_REMOTE_CONTRIBUTION_VDO_URL` | 4 | civiccast/app.py:3304 | yes |  |
+| `CIVICCAST_REMOTE_CONTRIBUTION_RTSP_URL` | 1 | civiccast/app.py:3363 | yes |  |
+| `CIVICCAST_REMOTE_CONTRIBUTION_SRT_URL` | 1 | civiccast/app.py:3366 | yes |  |
+| `CIVICCAST_REMOTE_CONTRIBUTION_VDO_URL` | 4 | civiccast/app.py:3388 | yes |  |
 | `CIVICCAST_REPORTING_WORK_DIR` | 2 | civiccast/reporting/asrun_outbox.py:139 | yes |  |
-| `CIVICCAST_REQUIRE_FCC_ACK` | 9 | civiccast/app.py:3428 | yes |  |
+| `CIVICCAST_REQUIRE_FCC_ACK` | 9 | civiccast/app.py:3546 | yes |  |
 | `CIVICCAST_RESIDENT_PORTAL_URL` | 6 | civiccast/installer/service.py:209 | yes |  |
 | `CIVICCAST_RETAINED_WHEEL_PATH` | 11 | civiccast/native/app_payload.py:65 | yes |  |
 | `CIVICCAST_RETENTION_POLL_SECONDS` | 2 | civiccast/schedule/retention_worker.py:114 | yes |  |
 | `CIVICCAST_RETENTION_WORKER` | 2 | civiccast/schedule/retention_worker.py:104 | yes |  |
-| `CIVICCAST_ROLLBACK_ARTIFACT_PATH` | 1 | civiccast/installer/service.py:1510 | yes |  |
+| `CIVICCAST_ROLLBACK_ARTIFACT_PATH` | 1 | civiccast/installer/service.py:1580 | yes |  |
 | `CIVICCAST_ROOT_KEY` | 15 | civiccast/apps/installer/src-tauri/src/native_service_registration.rs:191 | yes |  |
 | `CIVICCAST_RUNTIME_ARTIFACT_MIRROR` | 2 | scripts/provision_native_runtime_dependencies.py:43 | yes |  |
-| `CIVICCAST_RUNTIME_BUILD_ID` | 1 | civiccast/app.py:2610 | yes |  |
-| `CIVICCAST_RUN_POSTGRES_TESTS` | 2 | civiccast/dr/report.py:22 | yes |  |
-| `CIVICCAST_SCHEDULED_RECORDING` | 2 | civiccast/recording/runtime.py:69 | yes |  |
-| `CIVICCAST_SCHEDULED_RECORDING_CAPTURE_SUBDIR` | 1 | civiccast/recording/runtime.py:79 | yes |  |
-| `CIVICCAST_SCHEDULED_RECORDING_HORIZON_SECONDS` | 1 | civiccast/recording/runtime.py:76 | yes |  |
-| `CIVICCAST_SCHEDULED_RECORDING_POLL_SECONDS` | 1 | civiccast/recording/runtime.py:74 | yes |  |
-| `CIVICCAST_SCHEDULE_LOOP` | 2 | civiccast/egress/source_plan.py:178 | yes |  |
-| `CIVICCAST_SDI_FFMPEG` | 8 | civiccast/egress/router.py:1092 | yes |  |
+| `CIVICCAST_RUNTIME_BUILD_ID` | 1 | civiccast/app.py:2694 | yes |  |
+| `CIVICCAST_RUN_POSTGRES_TESTS` | 3 | civiccast/dr/report.py:22 | yes |  |
+| `CIVICCAST_SCHEDULED_RECORDING` | 2 | civiccast/recording/runtime.py:75 | yes |  |
+| `CIVICCAST_SCHEDULED_RECORDING_CAPTURE_SUBDIR` | 1 | civiccast/recording/runtime.py:85 | yes |  |
+| `CIVICCAST_SCHEDULED_RECORDING_HORIZON_SECONDS` | 1 | civiccast/recording/runtime.py:82 | yes |  |
+| `CIVICCAST_SCHEDULED_RECORDING_POLL_SECONDS` | 1 | civiccast/recording/runtime.py:80 | yes |  |
+| `CIVICCAST_SCHEDULE_LOOP` | 3 | civiccast/egress/source_plan.py:179 | yes |  |
+| `CIVICCAST_SDI_FFMPEG` | 8 | civiccast/egress/router.py:1374 | yes |  |
 | `CIVICCAST_SDI_RELAY` | 2 | civiccast/egress/sdi_relay.py:70 | yes |  |
+| `CIVICCAST_SECURITY_LIBRARIES_ZIP` | 1 | scripts/native_security_overlay.py:80 | no |  |
 | `CIVICCAST_SELF_HOSTED_RTX` | 1 | scripts/run_real_ai_release_proof.py:73 | yes |  |
-| `CIVICCAST_SETUP_NONCE` | 1 | civiccast/installer/service.py:6018 | yes |  |
-| `CIVICCAST_SMTP_FROM` | 3 | civiccast/dr/station_backup_runtime.py:36 | yes |  |
-| `CIVICCAST_SMTP_HOST` | 3 | civiccast/dr/station_backup_runtime.py:35 | yes |  |
-| `CIVICCAST_SMTP_PASSWORD` | 3 | civiccast/dr/station_backup_runtime.py:39 | yes |  |
-| `CIVICCAST_SMTP_PORT` | 3 | civiccast/dr/station_backup_runtime.py:37 | yes |  |
-| `CIVICCAST_SMTP_STARTTLS` | 2 | civiccast/dr/station_backup_runtime.py:40 | yes |  |
-| `CIVICCAST_SMTP_USERNAME` | 3 | civiccast/dr/station_backup_runtime.py:38 | yes |  |
+| `CIVICCAST_SETUP_NONCE` | 1 | civiccast/installer/service.py:6085 | yes |  |
+| `CIVICCAST_SMTP_FROM` | 3 | civiccast/dr/station_backup_runtime.py:38 | yes |  |
+| `CIVICCAST_SMTP_HOST` | 3 | civiccast/dr/station_backup_runtime.py:37 | yes |  |
+| `CIVICCAST_SMTP_PASSWORD` | 3 | civiccast/dr/station_backup_runtime.py:41 | yes |  |
+| `CIVICCAST_SMTP_PORT` | 3 | civiccast/dr/station_backup_runtime.py:39 | yes |  |
+| `CIVICCAST_SMTP_STARTTLS` | 2 | civiccast/dr/station_backup_runtime.py:42 | yes |  |
+| `CIVICCAST_SMTP_USERNAME` | 3 | civiccast/dr/station_backup_runtime.py:40 | yes |  |
 | `CIVICCAST_SOAK_BASE_URL` | 3 | civiccast/load/live_soak.py:76 | yes |  |
 | `CIVICCAST_SOAK_COMMIT` | 2 | civiccast/load/live_soak.py:598 | yes |  |
 | `CIVICCAST_SOAK_ROOT` | 3 | civiccast/load/live_soak.py:75 | yes |  |
 | `CIVICCAST_SOAK_THRESHOLD` | 3 | civiccast/load/live_soak.py:77 | yes |  |
+| `CIVICCAST_SOURCE_OUTPUT` | 2 | civiccast/egress/daemon.py:4531 | no |  |
 | `CIVICCAST_STAFF_` | 1 | civiccast/installer/wizard.py:20 | yes |  |
 | `CIVICCAST_STAFF_TOKEN` | 3 | scripts/generate-openapi-artifacts.py:319 | yes |  |
-| `CIVICCAST_STAFF_TOKENS` | 18 | civiccast/cli.py:2073 | yes |  |
+| `CIVICCAST_STAFF_TOKENS` | 18 | civiccast/cli.py:2173 | yes |  |
 | `CIVICCAST_STAFF_TOKENS_FALLBACK_WITH_DB` | 5 | civiccast/auth/tokens.py:171 | yes |  |
-| `CIVICCAST_STALL_TIMEOUT_S` | 7 | civiccast/egress/daemon.py:187 | yes |  |
-| `CIVICCAST_STARTUP_HOOK_TIMEOUT_SECONDS` | 1 | civiccast/app.py:670 | yes |  |
-| `CIVICCAST_STATION_BACKUPS` | 3 | civiccast/installer/station_state.py:422 | yes |  |
-| `CIVICCAST_STATION_ID` | 14 | civiccast/app.py:3447 | yes |  |
-| `CIVICCAST_STATION_MEDIA_LIBRARY` | 3 | civiccast/installer/station_state.py:421 | yes |  |
-| `CIVICCAST_STATION_NAME` | 2 | civiccast/installer/station_state.py:400 | yes |  |
-| `CIVICCAST_STATION_RECORDINGS` | 3 | civiccast/installer/station_state.py:422 | yes |  |
-| `CIVICCAST_STATION_STATE_PATH` | 11 | civiccast/dr/station_backup_runtime.py:107 | yes |  |
-| `CIVICCAST_STATION_STORAGE_ROOT` | 2 | civiccast/installer/station_state.py:1472 | yes |  |
-| `CIVICCAST_STATION_TZ` | 5 | civiccast/app.py:1032 | yes |  |
-| `CIVICCAST_STEP` | 110 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:105 | yes |  |
-| `CIVICCAST_SUBSCRIBER_WEBHOOK_SECRET` | 7 | civiccast/dr/station_backup_runtime.py:45 | yes |  |
-| `CIVICCAST_SUBSCRIBE_ACCEPT_V08_LEGACY_SECRETS` | 1 | civiccast/subscribe/secrets.py:171 | yes |  |
-| `CIVICCAST_SUBSCRIBE_ENCRYPTION_KEY` | 3 | civiccast/dr/station_backup_runtime.py:42 | yes |  |
-| `CIVICCAST_SUBSCRIBE_LEGACY_ENCRYPTION_KEYS` | 2 | civiccast/dr/station_backup_runtime.py:44 | yes |  |
-| `CIVICCAST_SUBSCRIBE_LEGACY_TOKEN_SECRETS` | 2 | civiccast/dr/station_backup_runtime.py:43 | yes |  |
+| `CIVICCAST_STALL_TIMEOUT_S` | 7 | civiccast/egress/daemon.py:195 | yes |  |
+| `CIVICCAST_STARTUP_HOOK_TIMEOUT_SECONDS` | 1 | civiccast/app.py:672 | yes |  |
+| `CIVICCAST_STATION_BACKUPS` | 3 | civiccast/installer/station_state.py:438 | yes |  |
+| `CIVICCAST_STATION_ID` | 14 | civiccast/app.py:3565 | yes |  |
+| `CIVICCAST_STATION_MEDIA_LIBRARY` | 3 | civiccast/installer/station_state.py:437 | yes |  |
+| `CIVICCAST_STATION_NAME` | 2 | civiccast/installer/station_state.py:416 | yes |  |
+| `CIVICCAST_STATION_RECORDINGS` | 3 | civiccast/installer/station_state.py:438 | yes |  |
+| `CIVICCAST_STATION_STATE_PATH` | 11 | civiccast/dr/station_backup_runtime.py:149 | yes |  |
+| `CIVICCAST_STATION_STORAGE_ROOT` | 2 | civiccast/installer/station_state.py:1518 | yes |  |
+| `CIVICCAST_STATION_TZ` | 5 | civiccast/app.py:1041 | yes |  |
+| `CIVICCAST_STEP` | 115 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:105 | yes |  |
+| `CIVICCAST_SUBSCRIBER_WEBHOOK_SECRET` | 7 | civiccast/dr/station_backup_runtime.py:47 | yes |  |
+| `CIVICCAST_SUBSCRIBE_ACCEPT_V08_LEGACY_SECRETS` | 1 | civiccast/subscribe/secrets.py:181 | yes |  |
+| `CIVICCAST_SUBSCRIBE_ENCRYPTION_KEY` | 3 | civiccast/dr/station_backup_runtime.py:44 | yes |  |
+| `CIVICCAST_SUBSCRIBE_LEGACY_ENCRYPTION_KEYS` | 2 | civiccast/dr/station_backup_runtime.py:46 | yes |  |
+| `CIVICCAST_SUBSCRIBE_LEGACY_TOKEN_SECRETS` | 2 | civiccast/dr/station_backup_runtime.py:45 | yes |  |
 | `CIVICCAST_SUBSCRIBE_RATE_LIMIT` | 1 | civiccast/subscribe/router.py:129 | yes |  |
 | `CIVICCAST_SUBSCRIBE_RATE_LIMIT_WINDOW_SECONDS` | 1 | civiccast/subscribe/router.py:130 | yes |  |
-| `CIVICCAST_SUBSCRIBE_SECRETS_FILE` | 3 | civiccast/dr/station_backup_runtime.py:88 | yes |  |
-| `CIVICCAST_SUBSCRIBE_TOKEN_SECRET` | 3 | civiccast/dr/station_backup_runtime.py:41 | yes |  |
+| `CIVICCAST_SUBSCRIBE_SECRETS_FILE` | 3 | civiccast/dr/station_backup_runtime.py:93 | yes |  |
+| `CIVICCAST_SUBSCRIBE_TOKEN_SECRET` | 3 | civiccast/dr/station_backup_runtime.py:43 | yes |  |
 | `CIVICCAST_SUMMARY_JOB` | 2 | civiccast/summary/job.py:282 | yes |  |
 | `CIVICCAST_SUMMARY_JOB_BACKOFF_SECONDS` | 1 | civiccast/summary/job.py:295 | yes |  |
 | `CIVICCAST_SUMMARY_JOB_MAX_ATTEMPTS` | 1 | civiccast/summary/job.py:298 | yes |  |
 | `CIVICCAST_SUMMARY_JOB_POLL_SECONDS` | 1 | civiccast/summary/job.py:292 | yes |  |
-| `CIVICCAST_SUPERVISED` | 10 | civiccast/app.py:443 | yes |  |
-| `CIVICCAST_SUPERVISED_ENV_VAR` | 5 | civiccast/app.py:438 | yes |  |
-| `CIVICCAST_SUPERVISOR_MODE` | 5 | civiccast/app.py:719 | yes |  |
-| `CIVICCAST_SUPERVISOR_MODE_CONTRACT` | 7 | civiccast/app.py:620 | yes |  |
-| `CIVICCAST_SUPERVISOR_STOP_WATCHDOG_SECONDS` | 1 | civiccast/native/supervisor/service.py:1070 | yes |  |
-| `CIVICCAST_SUPPORT_BUNDLE_DIR` | 2 | civiccast/installer/service.py:5136 | yes |  |
+| `CIVICCAST_SUPERVISED` | 10 | civiccast/app.py:445 | yes |  |
+| `CIVICCAST_SUPERVISED_ENV_VAR` | 5 | civiccast/app.py:440 | yes |  |
+| `CIVICCAST_SUPERVISOR_MODE` | 5 | civiccast/app.py:721 | yes |  |
+| `CIVICCAST_SUPERVISOR_MODE_CONTRACT` | 7 | civiccast/app.py:622 | yes |  |
+| `CIVICCAST_SUPERVISOR_STOP_WATCHDOG_SECONDS` | 1 | civiccast/native/supervisor/service.py:1128 | yes |  |
+| `CIVICCAST_SUPPORT_BUNDLE_DIR` | 2 | civiccast/installer/service.py:5203 | yes |  |
+| `CIVICCAST_TARGET_DATABASE_URL` | 3 | civiccast/dr/station_backup_cli.py:54 | yes |  |
 | `CIVICCAST_TEARDOWN_EXIT` | 18 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:136 | yes |  |
-| `CIVICCAST_TESTER_AVAILABLE_VERSION` | 1 | civiccast/installer/service.py:1484 | yes |  |
-| `CIVICCAST_TESTER_OPS_STATE_PATH` | 4 | civiccast/installer/service.py:4652 | yes |  |
-| `CIVICCAST_TRANSACTION_ARMED` | 5 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:357 | no |  |
-| `CIVICCAST_TRANSACTION_BEGIN` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:388 | no |  |
-| `CIVICCAST_TRANSACTION_CALL` | 6 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:362 | no |  |
-| `CIVICCAST_TRANSACTION_CALLBACKS` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:431 | no |  |
-| `CIVICCAST_TRANSACTION_COMMIT` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:419 | no |  |
-| `CIVICCAST_TRANSACTION_RECOVER_PENDING` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:377 | no |  |
-| `CIVICCAST_TRANSACTION_RESTORE` | 4 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:410 | no |  |
-| `CIVICCAST_TRANSACTION_RESULT` | 8 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:358 | no |  |
-| `CIVICCAST_TRANSACTION_SCRIPT` | 3 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:359 | no |  |
-| `CIVICCAST_TRANSACTION_SNAPSHOT` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:403 | no |  |
+| `CIVICCAST_TESSERACT_CMD` | 1 | civiccast/agenda_import/primegov.py:386 | yes |  |
+| `CIVICCAST_TESTER_AVAILABLE_VERSION` | 1 | civiccast/installer/service.py:1554 | yes |  |
+| `CIVICCAST_TESTER_OPS_STATE_PATH` | 4 | civiccast/installer/service.py:4719 | yes |  |
+| `CIVICCAST_TRANSACTION_ARMED` | 5 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:362 | yes |  |
+| `CIVICCAST_TRANSACTION_BEGIN` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:393 | yes |  |
+| `CIVICCAST_TRANSACTION_CALL` | 6 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:367 | yes |  |
+| `CIVICCAST_TRANSACTION_CALLBACKS` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:438 | yes |  |
+| `CIVICCAST_TRANSACTION_COMMIT` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:426 | yes |  |
+| `CIVICCAST_TRANSACTION_RECOVER_PENDING` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:382 | yes |  |
+| `CIVICCAST_TRANSACTION_RESTORE` | 4 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:417 | yes |  |
+| `CIVICCAST_TRANSACTION_RESULT` | 8 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:363 | yes |  |
+| `CIVICCAST_TRANSACTION_SCRIPT` | 3 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:364 | yes |  |
+| `CIVICCAST_TRANSACTION_SNAPSHOT` | 2 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:408 | yes |  |
 | `CIVICCAST_TRANSCODE_FORMATS` | 3 | civiccast/schedule/media_lifecycle_models.py:137 | yes |  |
-| `CIVICCAST_TRANSCODE_OUTPUT_ROOT` | 1 | civiccast/schedule/media_lifecycle_worker.py:474 | yes |  |
+| `CIVICCAST_TRANSCODE_OUTPUT_ROOT` | 1 | civiccast/schedule/media_lifecycle_worker.py:475 | yes |  |
 | `CIVICCAST_TRUSTED_ANALYTICS_RATE_LIMIT_PER_MINUTE` | 1 | civiccast/app_platform/router.py:540 | yes |  |
-| `CIVICCAST_TRUSTED_HOSTS` | 3 | civiccast/subscribe/router.py:321 | no |  |
+| `CIVICCAST_TRUSTED_HOSTS` | 3 | civiccast/subscribe/router.py:321 | yes |  |
 | `CIVICCAST_TRUSTED_PROXY_CIDRS` | 5 | civiccast/common/trusted_proxy.py:22 | yes |  |
-| `CIVICCAST_TRUSTED_PROXY_CIDRS_EXACT` | 5 | civiccast/common/trusted_proxy.py:25 | no |  |
+| `CIVICCAST_TRUSTED_PROXY_CIDRS_EXACT` | 5 | civiccast/common/trusted_proxy.py:25 | yes |  |
 | `CIVICCAST_TRUST_PRIVATE_PROXIES` | 5 | civiccast/common/trusted_proxy.py:36 | yes |  |
-| `CIVICCAST_TSA_ENABLE` | 3 | civiccast/dr/station_backup_runtime.py:78 | yes |  |
-| `CIVICCAST_TSA_POLICY_OID` | 2 | civiccast/dr/station_backup_runtime.py:77 | yes |  |
-| `CIVICCAST_TSA_URL` | 7 | civiccast/dr/station_backup_runtime.py:76 | yes |  |
+| `CIVICCAST_TSA_ENABLE` | 3 | civiccast/dr/station_backup_runtime.py:83 | yes |  |
+| `CIVICCAST_TSA_POLICY_OID` | 2 | civiccast/dr/station_backup_runtime.py:82 | yes |  |
+| `CIVICCAST_TSA_URL` | 7 | civiccast/dr/station_backup_runtime.py:81 | yes |  |
 | `CIVICCAST_TSDUCK_HOME` | 3 | civiccast/egress/compliance.py:53 | yes |  |
 | `CIVICCAST_TSDUCK_NETWORK_TESTS` | 1 | civiccast/installer/tsduck_install.py:73 | yes |  |
 | `CIVICCAST_TSDUCK_PATH` | 18 | civiccast/egress/compliance.py:49 | yes |  |
@@ -8966,14 +9006,14 @@ A few rows are not real settings. Names ending in an underscore (for example `CI
 | `CIVICCAST_TS_RELAY_BASE_PORT` | 1 | civiccast/egress/ts_relay.py:51 | yes |  |
 | `CIVICCAST_TURN_HOST` | 5 | civiccast/installer/contribution_install.py:22 | yes |  |
 | `CIVICCAST_TURN_PORT` | 6 | civiccast/installer/contribution_install.py:22 | yes |  |
-| `CIVICCAST_UPLOAD_DIR` | 49 | civiccast/app.py:3711 | yes |  |
+| `CIVICCAST_UPLOAD_DIR` | 51 | civiccast/app.py:3873 | yes |  |
 | `CIVICCAST_UPLOAD_MAX_BYTES` | 4 | civiccast/schedule/media_lifecycle_router.py:532 | yes |  |
-| `CIVICCAST_UV_EXE` | 4 | scripts/build_native_app_payload.py:960 | yes |  |
+| `CIVICCAST_UV_EXE` | 4 | scripts/build_native_app_payload.py:993 | yes |  |
 | `CIVICCAST_VDO_COMMAND` | 2 | civiccast/installer/contribution_install.py:145 | yes |  |
-| `CIVICCAST_VERAPDF_ARTIFACT_DIR` | 1 | civiccast/records/pdfa.py:690 | yes |  |
+| `CIVICCAST_VERAPDF_ARTIFACT_DIR` | 1 | civiccast/records/pdfa.py:696 | yes |  |
 | `CIVICCAST_VERSION` | 43 | civiccast/_native_version.py:22 | yes |  |
-| `CIVICCAST_VERSION_PREFLIGHT` | 3 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:747 | no |  |
-| `CIVICCAST_VOD_PACKAGE_DIR` | 4 | civiccast/captions/vod_job.py:711 | yes |  |
+| `CIVICCAST_VERSION_PREFLIGHT` | 3 | civiccast/apps/installer/src-tauri/nsis-hooks-bootstrap.nsh:754 | yes |  |
+| `CIVICCAST_VOD_PACKAGE_DIR` | 4 | civiccast/captions/vod_job.py:743 | yes |  |
 | `CIVICCAST_WATCH_FOLDER_MAX_CONCURRENT_FOLDERS` | 2 | civiccast/schedule/watch_folder_worker.py:250 | yes |  |
 | `CIVICCAST_WATCH_FOLDER_POLL_SECONDS` | 2 | civiccast/schedule/watch_folder_worker.py:240 | yes |  |
 | `CIVICCAST_WATCH_FOLDER_WORKER` | 2 | civiccast/schedule/watch_folder_worker.py:230 | yes |  |
@@ -8985,20 +9025,20 @@ A few rows are not real settings. Names ending in an underscore (for example `CI
 | `CIVICCAST_WEBHOOK_TIMEOUT_SECONDS` | 3 | civiccast/subscribe/webhook.py:97 | yes |  |
 | `CIVICCAST_WHISPER_BEAM_SIZE` | 5 | civiccast/captions/runtime.py:374 | yes |  |
 | `CIVICCAST_WHISPER_COMPUTE_TYPE` | 6 | civiccast/captions/runtime.py:709 | yes |  |
-| `CIVICCAST_WHISPER_CPP_EXE` | 2 | civiccast/captions/tap_worker.py:2805 | yes |  |
-| `CIVICCAST_WHISPER_CPP_MODEL_PATH` | 2 | civiccast/captions/tap_worker.py:2806 | yes |  |
+| `CIVICCAST_WHISPER_CPP_EXE` | 2 | civiccast/captions/tap_worker.py:2851 | yes |  |
+| `CIVICCAST_WHISPER_CPP_MODEL_PATH` | 2 | civiccast/captions/tap_worker.py:2852 | yes |  |
 | `CIVICCAST_WHISPER_CPU_THREADS` | 17 | civiccast/captions/runtime.py:118 | yes |  |
 | `CIVICCAST_WHISPER_DEVICE` | 9 | civiccast/captions/runtime.py:52 | yes |  |
-| `CIVICCAST_WHISPER_FALLBACK_TIMEOUT_SECONDS` | 1 | civiccast/captions/whistle.py:68 | yes |  |
+| `CIVICCAST_WHISPER_FALLBACK_TIMEOUT_SECONDS` | 1 | civiccast/captions/whistle.py:91 | yes |  |
 | `CIVICCAST_WHISPER_MODEL_PATH` | 6 | civiccast/ai_models/runtime.py:135 | yes |  |
 | `CIVICCAST_WHISPER_NUM_WORKERS` | 4 | civiccast/captions/runtime.py:775 | yes |  |
 | `CIVICCAST_WHISTLE_CHANNELS` | 1 | civiccast/ai_models/runtime.py:208 | yes |  |
 | `CIVICCAST_WHISTLE_ROOT` | 2 | civiccast/ai_models/runtime.py:173 | yes |  |
-| `CIVICCAST_YOUTUBE_CLIENT_ID` | 6 | civiccast/dr/station_backup_runtime.py:53 | yes |  |
-| `CIVICCAST_YOUTUBE_CLIENT_SECRET` | 9 | civiccast/dr/station_backup_runtime.py:54 | yes |  |
+| `CIVICCAST_YOUTUBE_CLIENT_ID` | 6 | civiccast/dr/station_backup_runtime.py:58 | yes |  |
+| `CIVICCAST_YOUTUBE_CLIENT_SECRET` | 9 | civiccast/dr/station_backup_runtime.py:59 | yes |  |
 | `CIVICCAST_YOUTUBE_MEDIA_ROOT` | 3 | civiccast/syndicate/youtube.py:15 | yes |  |
-| `CIVICCAST_YOUTUBE_PRIVACY` | 3 | civiccast/dr/station_backup_runtime.py:56 | yes |  |
-| `CIVICCAST_YOUTUBE_REFRESH_TOKEN` | 5 | civiccast/dr/station_backup_runtime.py:55 | yes |  |
+| `CIVICCAST_YOUTUBE_PRIVACY` | 3 | civiccast/dr/station_backup_runtime.py:61 | yes |  |
+| `CIVICCAST_YOUTUBE_REFRESH_TOKEN` | 5 | civiccast/dr/station_backup_runtime.py:60 | yes |  |
 | `CIVICCAST_YOUTUBE_REFRESH_VALUE` | 1 | civiccast/publish/providers.py:29 | yes |  |
 
 <!-- SOURCES: inventory/generated/env-vars.md; civiccast/egress/env_vars.py:1-118 (resolver rules); civiccast/app.py:1673-1677 (one-C caption proof names, defaults 30 and 15); civiccast/egress/gst/engine.py:656,3337-3345; civiccast/egress/gst/reload_policy.py:75; civiccast/egress/preparer.py:92,296-370 (300 s, CONFORM_CACHE 60); civiccast/egress/source_plan.py:75,126-170 (1800 s); civiccast/egress/automation.py:265-275 (watchdog 30/60); civiccast/egress/hls_relay.py:251-256,328-347; civiccast/egress/ts_relay.py:28-54,117; civiccast/auth/rate_limit.py:66-76; civiccast/live/readiness.py:78-84 and inventory/screens/live.md; civiccast/native/supervisor/service.py:483 (env = os.environ + spec.env); civiccast/native/supervisor/children.py:272-300,541-547,680-684; civiccast/native/station_runtime.py:766,794,1340-1443; civiccast/native/supervisor/service_env.py (DATABASE_URL); egress/env_vars.py:8-10 and station_runtime.py:1345-1349 (service registry Environment REG_MULTI_SZ; no writer found in installer sources); docs/USER-MANUAL.md:1048-1054 (one-C caption proof names confirmed) -->
@@ -9575,7 +9615,7 @@ Do this once before the first public meeting, and again after any reinstall.
 **Configuration**
 
 - [ ] Station Profile: station name, time zone, default channel, public web address and the three storage folders look right and have space.
-- [ ] Station Profile: decide the **Show live captions on air** switch (on by default). Turning it off stops recognition on the next tap-worker scan and removes caption routing when each channel next starts. Turning it on resumes recognition on the next scan; stop and start each channel before expecting captions in its video. Whistle is the native CPU primary; NVIDIA/CUDA is optional Whisper acceleration.
+- [ ] Station Profile: decide the **Show live captions on air** switch (on by default). Turning it off stops recognition on the next tap-worker scan and removes caption routing when each channel next starts. Turning it on resumes recognition on the next scan; click **Apply captions now** on each channel's **Channels** screen (or stop and start the channel) before expecting captions in its video. Whistle is the native CPU primary; NVIDIA/CUDA is optional Whisper acceleration.
 - [ ] AI Models: the caption, summary and translation models are the ones you intend. Remember that a local change takes effect the moment the choice changes.
 - [ ] First Setup: **Verify backup** succeeded for your backup folder; this only checks storage. On **Backup and restore**, configure an encrypted station archive, select media roots and retention, create and verify a backup, and retain its passphrase separately ([G.7](#g-drill)).
 - [ ] Readiness: no required row is red; read every row in "Required before broadcast" (First admin, Recovery kit, Durable records storage, Backup, Camera or meeting source, Local recording, Resident portal, Station policy).

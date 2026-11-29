@@ -1,23 +1,55 @@
 # CivicCast
 
-
-## Published Townlight shared importer
-
-[Townlight Windows 1.8.1.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.8.1.1)
-ships the shared reader inside Townlight Runtime. The [full import guide](https://townlight.github.io/manuals/meeting-imports.html)
-lists all 31 supported source families, 34 source/format pairs, required saved-response formats,
-module handoffs, the CLI/Python/native HTTP contracts, and source-specific limits.
-Configure the existing opt-in adapter with a Python executable containing that runtime;
-selecting a source alone does not provision a separate server or standalone library.
-
-CivicCast can consume the selected shared connector and retain structured items in its existing AgendaStore. Responses containing only metadata, PDF links or player links do not become a structured agenda automatically. See [source setup](docs/ops/agenda-import-runbook.md#townlight-shared-source).
-
-
 CivicCast brings station scheduling, channel playout, meeting recording, caption
 review, sourced summaries, and resident publication into one native Windows
 system. Staff use one operator console; residents watch through a separate
 portal. Optional cloud services may charge their own usage fees, while CivicCast
 has no per-minute software fee.
+
+## What CivicCast does
+
+Each item below is a screen in the operator console or the resident portal.
+Staff see only the screens their role allows. There are five staff roles:
+setup admin, meeting operator, records clerk, publish operator and support admin.
+
+- **Run the channels.** Recurring schedules, **Auto-schedule** rules, a
+  **Program Guide** and **EPG Export**. Each channel plays out around the clock
+  and falls back to a slate if a source fails.
+- **Go live.** The **Live** screen takes a meeting to air. **Remote
+  Contribution** brings guests on air from a browser. The **Control Room**
+  drives existing OBS, vMix or ATEM switchers.
+- **Put graphics on air.** **CG Board** shows community bulletins between
+  programmes. **CG Designer** builds on-air graphics. The **Channels** screen
+  holds the lower-third banner and the station logo.
+- **Cable output.** Each channel can send an H.264 video and AC-3 audio cable
+  feed with live closed captions. **Cable Commissioning** walks you through
+  the headend setup.
+- **Captions.** Live captions run on the station PC. Recorded captions get a
+  human review before they attach. Recorded translations are available in
+  Spanish, Chinese (Simplified), Tagalog/Filipino, Vietnamese and Arabic, with
+  configured models.
+- **Agendas and records.** **Agendas** imports from Legistar, PrimeGov,
+  CivicClerk, JavaScript-rendered portals (such as CivicPlus and Granicus) and
+  the Townlight shared importer. Agenda items become
+  chapters on the watch page. AI draft summaries cite the transcript and need
+  human approval. Retention settings and legal holds are in **Media
+  Lifecycle Settings**.
+- **Publish.** The resident portal is the default destination. Archive copies,
+  YouTube, podcast episodes with RSS, and subscriber notices are opt-in.
+  The portal has live viewing, searchable recordings, a schedule per channel
+  and a live captions page for each channel.
+- **Station business.** **Underwriting** (spots, flights and airing
+  affidavits), **Reports** (schedule against actual airings), **Analytics**
+  and an optional **Subscription paywall**.
+- **Emergency Alerts.** The station displays CAP/IPAWS alerts on its channels.
+  It is not an FCC EAS relay; see the scope note below.
+- **Keep the station safe.** **Backup and restore**, **Readiness**, **Alerts**,
+  **Network access** and **Staff accounts**. **Import station** brings shows
+  and schedules over from Cablecast.
+- **Other stations and Federation.** **Other stations** shows the published
+  programmes and channels of other CivicCast stations. **Federation**
+  (ActivityPub, off by default) lets Mastodon and similar services follow the
+  station and see each new published meeting.
 
 ## Current published package
 
@@ -117,7 +149,7 @@ identities are recorded in
 
 ## Install and run
 
-Download the signed RC9 station with the Windows helper. It obtains the installer, runtime packs and required station models, verifies them, and installs without separately installed development tools. Use Windows 11 x64, a Windows administrator account, and a machine with at least **32 GB of RAM**. A processor with integrated graphics is enough; no separate graphics card is required. A 16 GB machine is below the supported minimum. Allow about **100 GB free** when preparation and installation share a drive (including roughly **22 GB of model downloads**), plus recording space. Keep the complete kit for offline installation:
+Download the signed rc.9 station with the Windows helper. It obtains the installer, runtime packs and required station models, verifies them, and installs without separately installed development tools. Use Windows 11 x64, a Windows administrator account, and a machine with at least **32 GB of RAM**. A processor with integrated graphics is enough; no separate graphics card is required. A 16 GB machine is below the supported minimum. Allow about **100 GB free** when preparation and installation share a drive (including roughly **22 GB of model downloads**), plus recording space. Keep the complete kit for offline installation:
 
 ```powershell
 $installerScript = Join-Path $env:TEMP 'CivicCast-Install-RC9.ps1'
@@ -132,14 +164,14 @@ names the step in progress. If a download is interrupted, rerun the same command
 
 See [Install CivicCast on Windows](INSTALL-WINDOWS.md) for first setup, existing installations, offline copies and password recovery. Open **CivicCast Operator Console** after setup finishes.
 
-The [source manual](docs/USER-MANUAL.md) describes the current controls. The published RC9 manual ([PDF](https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.9/USER-MANUAL.pdf), [Word](https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.9/USER-MANUAL.docx)) covers that package's operation, installation and architecture. The RC9 manual was built before publish, so it still says the published release is rc.8. Online manual revisions reach installed copies with a replacement application package. Additional guides: [Admin](docs/admin-guide.md), [Meeting Operator](docs/meeting-operator-guide.md), [Records Clerk](docs/records-clerk-guide.md) and [Tester Start Here](docs/tester/START-HERE.md).
+The [source manual](docs/USER-MANUAL.md) describes the current controls. The published rc.9 manual ([PDF](https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.9/USER-MANUAL.pdf), [Word](https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.9/USER-MANUAL.docx)) covers that package's operation, installation and architecture. The rc.9 manual was built before publish, so it still says the published release is rc.8. Online manual revisions reach installed copies with a replacement application package. Additional guides: [Admin](docs/admin-guide.md), [Meeting Operator](docs/meeting-operator-guide.md), [Records Clerk](docs/records-clerk-guide.md) and [Tester Start Here](docs/tester/START-HERE.md).
 
 ### Developer — run from source, contribute
 
 Source contributors can inspect the [station operations record](docs/ops/station-operations-goal.md),
 [Sprint 2](docs/ops/sprint2-unattended.md), and
 [Sprint 3](docs/ops/sprint3-output-completion.md) for the implementation scope
-and focused evidence behind Beta 16. Use the current published RC9
+and focused evidence behind Beta 16. Use the current published rc.9
 release page for installation.
 
 ```bash
@@ -204,10 +236,10 @@ boundaries and security boundaries.
 ## The broader 3.0 spec and roadmap
 
 The [3.0 Master Spec](docs/spec/3.0/civiccast-3.0-station-in-a-box-MASTER.md)
-describes CivicCast's full intended station-in-a-box scope — well beyond
-what this release has proven in the field — including 24/7 multi-channel
-playout, underwriting/spot trafficking, franchise reporting, and native OTT
-apps. The [Roadmap Status Manifest](docs/spec/3.0/ROADMAP.status.yaml) is a
+describes CivicCast's full intended station-in-a-box scope. This release has
+screens for much of it, such as multi-channel playout, underwriting and
+reports, and source for native viewer apps. Field proof for those parts is
+still limited; the release notes list what was checked. The [Roadmap Status Manifest](docs/spec/3.0/ROADMAP.status.yaml) is a
 repo-verified, fail-closed manifest that checks each spec item's claimed
 status against evidence that actually exists on disk; treat "Built" there
 as "the code and its tests exist," not as a field-proven claim for this
@@ -218,9 +250,21 @@ host report is separately scoped historical runtime evidence.
 Proprietary-appliance capabilities are **out of scope** for V1 by explicit
 decision, documented in
 [RECONCILIATION.md](docs/spec/3.0/RECONCILIATION.md): multi-site
-federation, SCTE-35 dynamic ad-insertion, and FCC EAS **certification**
+federation (planned for V2; the **Federation** screen in this release only
+announces published meetings), SCTE-35 dynamic ad-insertion, and FCC EAS **certification**
 (mandatory Part 11 relay is the cable operator's headend device — CivicCast
 displays CAP/IPAWS and never claims "EAS-compliant").
+
+## Agenda import with the Townlight shared importer
+
+[Townlight Windows 1.8.1.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.8.1.1)
+ships the shared reader inside Townlight Runtime. The [full import guide](https://townlight.github.io/manuals/meeting-imports.html)
+lists all 31 supported source families, 34 source/format pairs, required saved-response formats,
+module handoffs, the CLI/Python/native HTTP contracts, and source-specific limits.
+Configure the existing opt-in adapter with a Python executable containing that runtime;
+selecting a source alone does not provision a separate server or standalone library.
+
+CivicCast can consume the selected shared connector and retain structured items in its existing AgendaStore. Responses containing only metadata, PDF links or player links do not become a structured agenda automatically. See [source setup](docs/ops/agenda-import-runbook.md#townlight-shared-source).
 
 ## Documentation
 

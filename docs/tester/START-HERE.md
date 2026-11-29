@@ -32,13 +32,12 @@ Use the complete kit from the [v1.0.0-rc.9 release page](https://github.com/scot
    name it, create the first administrator, and save the recovery kit. Open
    **System Health** and confirm the station and configured services report
    their current state.
-5. **Run the assigned feature checks.** Since Beta 20 the package has recovery station-state
-   replacement ACL repair that preserves private-key protection, dependency
-   security corrections, bounded relay log retention and efficient draining,
-   and CG text wrapping/reduction; long text may render small, so preview at
-   the intended resolution. Check the feature paths relevant to this station
-   and record what you actually observed, including any incomplete or blocked
-   step.
+5. **Run the assigned feature checks.** For rc.9, check the cable output on
+   each channel you use, live captions on air, and the station logo on the
+   **Channels** screen. The [rc.9 release notes](../releases/v1.0.0-rc.9-release-notes.md)
+   list what changed and the known issues. Check the feature paths relevant to
+   this station and record what you actually observed, including any
+   incomplete or blocked step.
 6. **Send useful evidence.** Record the candidate version, package hash, station,
    date and time, steps, results, and relevant logs. Create a redacted
    [support bundle](support-bundle-instructions.md) when requested. Exclude passwords,
@@ -62,7 +61,7 @@ manual](https://github.com/scottconverse/civiccast/blob/main/docs/USER-MANUAL.md
 
 The previous `v1.0.0-beta.15` release has [package-specific verification](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.15-verification.md). Its R9 field findings and follow-up work are listed in the
 [Beta 17 deferred backlog](https://github.com/scottconverse/civiccast/blob/main/docs/ops/beta17-deferred.md). Those observations do not
-establish Beta 20 runtime behavior.
+establish current runtime behavior.
 
 Historical Beta11 evidence is separate from current package checks. A Beta11
 host ran Public, Government, and Education together for 72 hours, with 99.78%
@@ -71,8 +70,8 @@ live caption-input coverage and 216 healthy scheduled checkpoints. See the
 
 The current release verification record is
 [`v1.0.0-rc.9-verification.md`](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.9-verification.md). Older
-Beta10 and earlier verification records describe their specific packages and do
-not establish Beta 20 results. Current native Windows source is in
+verification records describe their specific packages and do
+not establish rc.9 results. Current native Windows source is in
 [civiccast](https://github.com/scottconverse/civiccast) (formerly `civiccast-native`). The
 retired WSL2 product line and its `rc` releases belong to a separate repository
 and are not current tester instructions.
