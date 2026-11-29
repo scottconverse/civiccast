@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-## [1.0.0-rc.10] - unpublished
+## [1.0.0-rc.10] - 2026-11-29
 
 Release candidate **v1.0.0-rc.10** (unpublished candidate). The program is the same as rc.9; this candidate ships the refreshed manual and in-app Help.
 
