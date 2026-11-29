@@ -21,7 +21,7 @@ schema_version: 1
 repository: scottconverse/civiccast
 
 # The tag that public surfaces may present as the current install target.
-current: v1.0.0-rc.9
+current: v1.0.0-rc.10
 # Live tags matching these regexes predate this manifest and are exempt from
 # per-entry listing (they remain visible on GitHub as history). Anything else
 # unlisted is drift.
@@ -37,8 +37,13 @@ historical_unlisted_patterns:
   - '^v4\.0\.0-rc\.'
 
 entries:
-  - tag: v1.0.0-rc.9
+  - tag: v1.0.0-rc.10
     status: current
+    notes: >-
+      Published by publish_beta_candidate.py, artifact source e0319254f423f787a70e48a73f8badc01c23952d, tag target e0319254f423f787a70e48a73f8badc01c23952d, build run 46235579390. Owner decision (Scott, 2026-11-28): published without the physical-host consumer receipt; installer hash, version, signature and manual checks passed; station evidence is a short four-station check of cable, captions and real video. The program is the same as rc.9; rc.10 ships the refreshed manual and in-app Help. See docs/releases/v1.0.0-rc.10-verification.md. Gate A not run.
+  - tag: v1.0.0-rc.9
+    status: superseded
+    superseded_by: v1.0.0-rc.10
     notes: >-
       Published by publish_beta_candidate.py, artifact source 559f28a4f7b6bf7e83106e647df4c07d808d3f5e, tag target 559f28a4f7b6bf7e83106e647df4c07d808d3f5e, build run 46172249755. Owner decision (Scott, 2026-11-28): published without the physical-host consumer receipt; installer hash, version, signature and manual checks passed; station evidence is a short four-station check of cable, captions and real video. See docs/releases/v1.0.0-rc.9-verification.md. Gate A not run.
   - tag: v1.0.0-rc.8

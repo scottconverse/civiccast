@@ -10,14 +10,14 @@
 > are historical Beta 10 audit records; the linked Beta 11 inventory is a dated
 > source audit, not the current defect list.
 
-## Current release: RC9
+## Current release: RC10
 
-v1.0.0-rc.9 is the current published native Windows package, published
-2026-11-28. It stops the cable output crashing on a future-dated closing frame,
-prefers the Media Foundation H.264 encoder, lets the stall watchdog see a cable
-feed with audio but no video, adds the station logo control, and carries the
+v1.0.0-rc.10 is the current published native Windows package, published
+2026-11-29. Its program is the same as rc.9; it ships the refreshed manual and in-app Help. rc.9 stopped the cable output crashing on a future-dated closing frame,
+preferred the Media Foundation H.264 encoder, let the stall watchdog see a cable
+feed with audio but no video, and added the station logo control; rc.10 carries these and the
 rc.8 fixes forward. The minimum machine is 32 GB of RAM.
-Its signed package and scoped checks are in the [RC9 record](docs/releases/v1.0.0-rc.9-verification.md); the [RC9 release notes](docs/releases/v1.0.0-rc.9-release-notes.md) list known issues. RC8, RC7, RC6, RC5, Beta 20 and Beta 19 remain historical.
+Its signed package and scoped checks are in the [RC10 record](docs/releases/v1.0.0-rc.10-verification.md); the [RC10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md) list known issues. RC9, RC8, RC7, RC6, RC5, Beta 20 and Beta 19 remain historical.
 
 ## Historical Beta 17 release
 
