@@ -4,7 +4,7 @@ This chapter walks through Windows setup, first run, first setup in the operator
 
 ## Before you start
 
-The published RC9 package is `v1.0.0-rc.9`. Use the install page’s explicit `-Tag v1.0.0-rc.9 -Version 1.0.0-rc.9` command, its setup and its manual together; a later source checkout does not change the frozen release assets.
+This edition's package is `v1.0.0-rc.10`. Use the install page’s explicit `-Tag v1.0.0-rc.10 -Version 1.0.0-rc.10` command, its setup and its manual together; a later source checkout does not change the frozen release assets.
 
 - For a first install, use the release-matched helper linked in [Install CivicCast on Windows](https://github.com/scottconverse/civiccast/blob/main/INSTALL-WINDOWS.md). Its `-Install` option verifies the release assets, reuses matching published model packs where specified, assembles the complete kit, then runs setup with `/S`.
 - You checked the installer's hash and signature ([Chapter 9](#ch-planning), "Download and verify what you need").
@@ -523,7 +523,7 @@ Because the database password is deleted from the registry, the surviving databa
 
 ## Package status and verification
 
-This chapter describes the published v1.0.0-rc.9 edition. Install only a package on the [releases page](https://github.com/scottconverse/civiccast/releases), and follow its bundled Help and the version-specific verification record for that package. The [Beta 20 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md) and the [Beta 18 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) remain historical. A historical Beta 15 field report found the installed `CivicCast Native.exe` unsigned while the outer setup was signed; that observation does not establish another package's status.
+This chapter describes the v1.0.0-rc.10 edition. Install only a package on the [releases page](https://github.com/scottconverse/civiccast/releases), and follow its bundled Help and the version-specific verification record for that package. The [Beta 20 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md) and the [Beta 18 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) remain historical. A historical Beta 15 field report found the installed `CivicCast Native.exe` unsigned while the outer setup was signed; that observation does not establish another package's status.
 
 ## Related
 
