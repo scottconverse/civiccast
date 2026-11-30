@@ -13,7 +13,7 @@ Use the complete kit from the [v1.0.0-rc.10 release page](https://github.com/sco
 
 ## Install, open, and check
 
-1. **Confirm package identity.** Use the published v1.0.0-rc.10 release and compare its installer with the verification record before testing. The published release holds the downloader `download_windows_release_artifacts.ps1`, `setup.exe`, `SHA256SUMS.txt`, the five `native-*.ccpack` runtime packs, and the `station-models` parts; the downloader assembles them into the `packs\` and `station\` folders below. `setup.exe` SHA-256 is `fd5b9e118b414ed009ed22391c59bbf15ca2f8bddb72af3b70d4a9d889dd168a`.
+1. **Confirm package identity.** Use the published v1.0.0-rc.10 release and compare its installer with the verification record before testing. The published release holds the downloader `download_windows_release_artifacts.ps1`, `setup.exe`, `SHA256SUMS.txt`, the five `native-*.ccpack` runtime packs, and the `station-models` parts; the downloader assembles them into the `packs\` and `station\` folders below. `setup.exe` SHA-256 is `8654f616ab34713216a3c392d071188dffcad6e96350cee2dce7bc4ff68deda4`.
 2. **Prepare the complete kit.** Run the [Windows install guide](https://github.com/scottconverse/civiccast/blob/main/INSTALL-WINDOWS.md) download command, which fetches every part and verifies hashes and the signature; keep `setup.exe`, `packs\`, and `station\`
    together. Compare its manifest, installer hash, and signature with the active
    handoff using [Windows release trust](https://github.com/scottconverse/civiccast/blob/main/docs/install/windows-release-trust.md).

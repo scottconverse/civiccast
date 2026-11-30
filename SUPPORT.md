@@ -28,36 +28,10 @@ community-driven; there is no commercial support contract or SLA.
 The source manual describes current station operation, scheduling,
 output and recorded-caption settings. For an installed station, use the Help
 bundled with its release or the matching manual assets from that release page.
-RC10 is published as a release candidate ([release notes](docs/releases/v1.0.0-rc.10-release-notes.md)). Its known issues are listed there. Source changes after publication do not update an installed station.
+rc.10 is published as a release candidate ([release notes](docs/releases/v1.0.0-rc.10-release-notes.md)). Its known issues are listed there. Source changes after publication do not update an installed station.
+For every failure, preserve the installer log and support bundle.
 
-## Retired WSL2 Support History
-
-The old WSL2 product line was a different product with its own version numbers (its `rc13` to `rc18` are not newer than this native rc.10). The following paragraph records that line only. It is not
-installation or support guidance for the native product in this repository.
-
-`v1.0.0-rc13` was withdrawn after a genuine clean-host bootstrap failure;
-`v1.0.0-rc18` was the most recently published release on that retired line.
-The full clean-host product walkthrough was last completed against rc17's
-exact bytes on 2026-07-20 and passed -- install with no restarts, first admin
-and recovery kit, backup and scoped database restore, private rehearsal and
-packaging, the publish privacy gate, resident playback, and unaided
-cold-reboot recovery. Captions were not exercised in that pass. (The
-verification record for that run is not present in this repository -- it
-belongs to the separate, private `scottconverse/civiccast-wsl-legacy` repository.)
-Preserve the installer log and support bundle for every failure.
-
-Supported early-adopter paths are documented self-hosted deployment profiles,
-with Windows running CivicCast as a native Windows service (no WSL, no
-Ubuntu). Operator or beta-test installs require durable storage. The native
-installer provisions the bundled local PostgreSQL service and saves its
-connection URL for the supervisor; a `DATABASE_URL` service-environment value
-overrides that URL. The Setup screen prepares the database schema before the
-first admin and recovery kit are created. Standalone app use can prepare a
-local SQLite database when no database URL is configured; this is not the
-native Windows service default. In-memory stores are for tests and explicitly
-enabled throwaway development.
-
-## Native Windows Beta
+## Native Windows release candidate
 
 The native Windows runtime ([ADR 0021](docs/adr/0021-native-windows-runtime.md))
 is a public pre-release. The current published package is `v1.0.0-rc.10`, available
@@ -68,7 +42,7 @@ Package and installation claims must name the exact published version; source
 changes do not update an installed station. The
 [rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md)
 contain package-specific results and boundaries. There is no dedicated,
-SLA-backed support intake for the native beta.
+SLA-backed support intake for the native release candidate.
 
 If you are working on, evaluating, or running the native line:
 
@@ -83,17 +57,18 @@ If you are working on, evaluating, or running the native line:
   have a native-specific path, so context has to be spelled out by hand.
 - Do not treat anything reported against the native line as a supported,
   SLA'd, or fully field-proven path. The same "community-driven, no SLA"
-  posture above applies. The Beta 15 verification record
-  ([`docs/releases/v1.0.0-beta.15-verification.md`](docs/releases/v1.0.0-beta.15-verification.md))
-  states what was and was not proven. Historical Beta 12 evidence remains in its
-  [verification record](docs/releases/v1.0.0-beta.12-verification.md). Superseded Beta 11 and Beta 10
-  records, including the Beta 11 host caption report, remain version-scoped
-  historical evidence. The superseded Beta 7
-  verification records are
-  [`docs/releases/v1.0.0-beta.10-verification.md`](docs/releases/v1.0.0-beta.10-verification.md)
-  and
-  [`docs/releases/v1.0.0-beta.7-verification.md`](docs/releases/v1.0.0-beta.7-verification.md);
-  these are engineering records, not a support commitment.
+  posture above applies.
+
+Supported early-adopter paths are documented self-hosted deployment profiles,
+with Windows running CivicCast as a native Windows service (no WSL, no
+Ubuntu). Operator or beta-test installs require durable storage. The native
+installer provisions the bundled local PostgreSQL service and saves its
+connection URL for the supervisor; a `DATABASE_URL` service-environment value
+overrides that URL. The Setup screen prepares the database schema before the
+first admin and recovery kit are created. Standalone app use can prepare a
+local SQLite database when no database URL is configured; this is not the
+native Windows service default. In-memory stores are for tests and explicitly
+enabled throwaway development.
 
 The release verification record is an evidence boundary for its named package,
 not a service-level agreement or complete field-qualification report. Support
@@ -124,8 +99,42 @@ Use the bug-report and feature-request issue templates at
 [docs/adoption/support-intake.md](docs/adoption/support-intake.md) when deciding
 which logs or support-bundle details are safe to share publicly.
 
+## History
+
+These records are kept as history. They are not current support guidance.
+
+### Beta evidence
+
+The Beta 15 verification record
+([`docs/releases/v1.0.0-beta.15-verification.md`](docs/releases/v1.0.0-beta.15-verification.md))
+states what was and was not proven. Historical Beta 12 evidence remains in its
+[verification record](docs/releases/v1.0.0-beta.12-verification.md). Superseded Beta 11 and Beta 10
+records, including the Beta 11 host caption report, remain version-scoped
+historical evidence. The superseded Beta 7
+verification records are
+[`docs/releases/v1.0.0-beta.10-verification.md`](docs/releases/v1.0.0-beta.10-verification.md)
+and
+[`docs/releases/v1.0.0-beta.7-verification.md`](docs/releases/v1.0.0-beta.7-verification.md);
+these are engineering records, not a support commitment.
+
 The October 13 Beta 15 R9 field evaluation recorded several unresolved output,
 signing, and caption-range observations. The report does not establish all
 causes or complete every workflow. The owner deferred follow-up until after
 Beta 16 release; the [Beta 17 backlog](docs/ops/beta17-deferred.md) preserves
 the evidence status and avoids treating incomplete checks as confirmed bugs.
+
+### Retired WSL2 Support History
+
+The old WSL2 product line was a different product with its own version numbers (its `rc13` to `rc18` are not newer than this native rc.10). The following paragraph records that line only. It is not
+installation or support guidance for the native product in this repository.
+
+`v1.0.0-rc13` was withdrawn after a genuine clean-host bootstrap failure;
+`v1.0.0-rc18` was the most recently published release on that retired line.
+The full clean-host product walkthrough was last completed against rc17's
+exact bytes on 2026-07-20 and passed -- install with no restarts, first admin
+and recovery kit, backup and scoped database restore, private rehearsal and
+packaging, the publish privacy gate, resident playback, and unaided
+cold-reboot recovery. Captions were not exercised in that pass. (The
+verification record for that run is not present in this repository -- it
+belongs to the separate, private `scottconverse/civiccast-wsl-legacy` repository.)
+Preserve the installer log and support bundle for every failure.

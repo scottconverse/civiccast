@@ -11,7 +11,7 @@
 and use that release's `SHA256SUMS.txt`, installer signature and station/pack
 manifests to verify the bytes you receive. The [RC10 release
 notes](../releases/v1.0.0-rc.10-release-notes.md) identify the exact signed
-package (`setup.exe` SHA-256 `fd5b9e118b414ed009ed22391c59bbf15ca2f8bddb72af3b70d4a9d889dd168a`,
+package (`setup.exe` SHA-256 `8654f616ab34713216a3c392d071188dffcad6e96350cee2dce7bc4ff68deda4`,
 Authenticode Valid, signer `CN=Scott Converse`), its verification and its
 known issues. Earlier installation results remain
 in their own verification records.
