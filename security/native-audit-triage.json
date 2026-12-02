@@ -1,6 +1,64 @@
 {
   "not_affected": [
     {
+      "package": "cpython",
+      "version": "3.12.16",
+      "id": "CVE-2026-107784",
+      "reviewed": "2026-12-01",
+      "review_by": "2026-12-31",
+      "reason": "The vulnerability is in the tarfile 'tar'/'data' extraction filters (drive-relative names such as 'C:foo'). Shipped product code never imports or calls tarfile; the only tarfile use is in build-time scripts that either validate each member path and reject symlinks themselves or run extractall(filter='data') on SHA-256-pinned upstream source archives, so no attacker-controlled archive reaches the vulnerable filters in the shipped product. The one extractall under civiccast/ operates on a zipfile, not tarfile.",
+      "evidence": [
+        "scripts/build_native_python_runtime.py",
+        "scripts/build_native_pyav_wheel.py",
+        "scripts/build_native_glib_soup.py",
+        "scripts/build_native_openssl.py",
+        "https://github.com/python/cpython/issues/161323"
+      ]
+    },
+    {
+      "package": "cpython",
+      "version": "3.12.16",
+      "id": "CVE-2026-103995",
+      "reviewed": "2026-12-01",
+      "review_by": "2026-12-31",
+      "reason": "The shipped CPython 3.12.16 stdlib is not the stock vulnerable copy. The build replaces python312.zip's http/client.py with a pinned backport of upstream fix commit 2eb2af805c156ca52b316bb4ced5e0ab3971d0ae, validated against HTTP_CLIENT_SOURCE_SHA256 and PATCHED_STDLIB_SHA256; the shipped chunk parser rejects non-hex/negative sizes via _is_legal_chunk_size and _is_legal_content_length. The scanner matches the 3.12.16 version conservatively; the actual shipped stdlib already contains the parser fix.",
+      "evidence": [
+        "civiccast/native/python_runtime.py",
+        "scripts/build_native_app_payload.py",
+        "scripts/resources/cpython-3.12.16-http-client-security1.py.txt",
+        "tests/native/test_python_runtime_provenance.py",
+        "https://github.com/python/cpython/commit/2eb2af805c156ca52b316bb4ced5e0ab3971d0ae"
+      ]
+    },
+    {
+      "package": "cpython-libexpat",
+      "version": "2.10.0",
+      "id": "CVE-2026-134703",
+      "reviewed": "2026-12-01",
+      "review_by": "2026-12-31",
+      "reason": "Reachable only in XML_UNICODE (UTF-16 internal char type) builds parsing non-native byte order UTF-16 input, per the vendor and the fixed DEFINE_UTF16_TO_UTF16 path (upstream commit 702389c8). CPython's pyexpat builds expat as a narrow UTF-8 library: PCbuild/pyexpat.vcxproj defines only XML_STATIC, and CPython's Modules/expat/expat_config.h defines XML_NS/XML_DTD/XML_GE/XML_CONTEXT_BYTES but never XML_UNICODE, so the parser never selects the vulnerable UTF16-to-UTF16 (XML_Char) conversion path.",
+      "evidence": [
+        "https://raw.githubusercontent.com/python/cpython/v3.12.16/PCbuild/pyexpat.vcxproj",
+        "https://raw.githubusercontent.com/python/cpython/v3.12.16/Modules/expat/expat_config.h",
+        "https://github.com/libexpat/libexpat/commit/702389c818cb402f2423fa998fa11907d621959f",
+        "docs/ops/evidence/rc1-native-security/expat-applicability.json"
+      ]
+    },
+    {
+      "package": "gstreamer-libexpat",
+      "version": "2.10.0",
+      "id": "CVE-2026-134703",
+      "reviewed": "2026-12-01",
+      "review_by": "2026-12-31",
+      "reason": "Reachable only in XML_UNICODE (UTF-16 internal char type) builds parsing non-native byte order UTF-16 input, per the vendor and the fixed DEFINE_UTF16_TO_UTF16 path (upstream commit 702389c8). The shipped gstreamer libexpat.dll is built with -DEXPAT_CHAR_TYPE=char, which (unlike ushort) does not add -DXML_UNICODE, so the parser never selects the vulnerable UTF16-to-UTF16 (XML_Char) conversion path. The sole native consumer, fontconfig, creates a fresh UTF-8 XML_ParserCreate parser.",
+      "evidence": [
+        "scripts/build_native_security_libraries.py",
+        "https://raw.githubusercontent.com/fontconfig/fontconfig/2.16.1/src/fcxml.c",
+        "https://github.com/libexpat/libexpat/commit/702389c818cb402f2423fa998fa11907d621959f",
+        "docs/ops/evidence/rc1-native-security/expat-applicability.json"
+      ]
+    },
+    {
       "package": "gstreamer",
       "version": "1.28.5",
       "id": "CVE-2026-12891",

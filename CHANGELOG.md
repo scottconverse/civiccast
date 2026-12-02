@@ -6,6 +6,7 @@ Unpublished candidate **v1.0.0-rc.11**.
 
 - **Open live monitor** on **Channels** opens a separate view of the station feeds, with independent mute, volume from 0 to 10, and captions below each video.
 - The operator manual explains the monitor and refreshes the staff API role matrix and release history.
+- The security scan is clean again for rc.11. The `ws` override in the TSR control sidecar moves to 8.23.0, the operator console pins `react-router` 8.5.1, and `npm audit fix` refreshes `cross-spawn`, `minimatch` and `ws` in both portals. The four native findings the 2026-12-01 scanner reported (CPython `tarfile` and `http.client`, and the libexpat UTF-16 issue in both shipped Expat copies) are recorded per ID in `security/native-audit-triage.json` — the shipped CPython already carries the `http.client` backport, and neither Expat copy is an XML_UNICODE build.
 
 ## [1.0.0-rc.10] - 2026-11-29
 
