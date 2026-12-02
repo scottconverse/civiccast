@@ -97,7 +97,7 @@ read [Channel Egress Operator And Tester Runbook](ops/channel-egress-runbook.md)
 
 ### View all channels
 
-In the unpublished v1.0.0-rc.11 candidate, choose **Channels → Open live monitor**.
+Choose **Channels → Open live monitor**.
 The separate tab shows all configured channels together. Leave it on a second
 display while you work in the operator console. Each channel starts muted and
 has its own mute button, 0–10 volume slider, and caption switch. Captions appear

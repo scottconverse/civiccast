@@ -1,19 +1,19 @@
-> **Current release:** the current public download is v1.0.0-rc.10. For an
+> **Current release:** the current public download is v1.0.0-rc.11. For an
 > operator run, use its matching packaged manual and built-in Help to install,
 > set up and run Public, Education and Government from the normal UI. Use
 > [the operator quick start](https://github.com/scottconverse/civiccast/blob/main/docs/QUICKSTART-OPERATOR.md) as the entry point.
 > Do not substitute API calls or environment edits for an operator task that
 > the manual says is available in the UI. The Beta20 instructions below are historical.
 
-# Tester quickstart (v1.0.0-rc.10)
+# Tester quickstart (v1.0.0-rc.11)
 
 The minimum machine is 32 GB of RAM.
 
-Use the complete kit from the [v1.0.0-rc.10 release page](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.10). Check the [RC10 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-verification.md) for the exact signed installer and scoped results. Earlier Beta 20 instructions are kept as history below.
+Use the complete kit from the [v1.0.0-rc.11 release page](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.11). Check the [RC11 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.11-verification.md) for the exact signed installer and scoped results. Earlier Beta 20 instructions are kept as history below.
 
 ## Install, open, and check
 
-1. **Confirm package identity.** Use the published v1.0.0-rc.10 release and compare its installer with the verification record before testing. The published release holds the downloader `download_windows_release_artifacts.ps1`, `setup.exe`, `SHA256SUMS.txt`, the five `native-*.ccpack` runtime packs, and the `station-models` parts; the downloader assembles them into the `packs\` and `station\` folders below. `setup.exe` SHA-256 is `8654f616ab34713216a3c392d071188dffcad6e96350cee2dce7bc4ff68deda4`.
+1. **Confirm package identity.** Use the published v1.0.0-rc.11 release and compare its installer with the verification record before testing. The published release holds the downloader `download_windows_release_artifacts.ps1`, `setup.exe`, `SHA256SUMS.txt`, the five `native-*.ccpack` runtime packs, and the `station-models` parts; the downloader assembles them into the `packs\` and `station\` folders below. `setup.exe` SHA-256 is `2f55663b000f8c69367fc03402b341a496ab017e5df385d18f817667327de1a6`.
 2. **Prepare the complete kit.** Run the [Windows install guide](https://github.com/scottconverse/civiccast/blob/main/INSTALL-WINDOWS.md) download command, which fetches every part and verifies hashes and the signature; keep `setup.exe`, `packs\`, and `station\`
    together. Compare its manifest, installer hash, and signature with the active
    handoff using [Windows release trust](https://github.com/scottconverse/civiccast/blob/main/docs/install/windows-release-trust.md).
@@ -32,9 +32,9 @@ Use the complete kit from the [v1.0.0-rc.10 release page](https://github.com/sco
    name it, create the first administrator, and save the recovery kit. Open
    **System Health** and confirm the station and configured services report
    their current state.
-5. **Run the assigned feature checks.** For rc.10 (same program as rc.9), check the cable output on
+5. **Run the assigned feature checks.** For rc.11, check the cable output on
    each channel you use, live captions on air, and the station logo on the
-   **Channels** screen. The [rc.10 release notes](../releases/v1.0.0-rc.10-release-notes.md)
+   **Channels** screen, and the new **Open live monitor** view. The [rc.11 release notes](../releases/v1.0.0-rc.11-release-notes.md)
    list what changed and the known issues. Check the feature paths relevant to
    this station and record what you actually observed, including any
    incomplete or blocked step.
@@ -69,9 +69,9 @@ live caption-input coverage and 216 healthy scheduled checkpoints. See the
 [72-hour host report](https://github.com/scottconverse/civiccast/blob/main/docs/ops/beta11-host-caption-performance-72-hour-2026-10-11.md).
 
 The current release verification record is
-[`v1.0.0-rc.10-verification.md`](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-verification.md). Older
+[`v1.0.0-rc.11-verification.md`](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.11-verification.md). Older
 verification records describe their specific packages and do
-not establish rc.10 results. Current native Windows source is in
+not establish rc.11 results. Current native Windows source is in
 [civiccast](https://github.com/scottconverse/civiccast) (formerly `civiccast-native`). The
 retired WSL2 product line and its `rc` releases belong to a separate repository
 and are not current tester instructions.

@@ -4,7 +4,7 @@ This chapter walks through Windows setup, first run, first setup in the operator
 
 ## Before you start
 
-Use the installer and Help for the same version. For a published package, follow the matching link from [Install CivicCast on Windows](https://github.com/scottconverse/civiccast/blob/main/INSTALL-WINDOWS.md). The candidate described here needs its own signed kit and verification record.
+Use the installer and Help for the same version. For a published package, follow the matching link from [Install CivicCast on Windows](https://github.com/scottconverse/civiccast/blob/main/INSTALL-WINDOWS.md). The release described here needs its own signed kit and verification record.
 
 - For a first install, use the release-matched helper linked in [Install CivicCast on Windows](https://github.com/scottconverse/civiccast/blob/main/INSTALL-WINDOWS.md). Its `-Install` option verifies the release assets, reuses matching published model packs where specified, assembles the complete kit, then runs setup with `/S`.
 - You checked the installer's hash and signature ([Chapter 9](#ch-planning), "Download and verify what you need").

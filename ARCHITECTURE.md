@@ -2,11 +2,11 @@
 
 CivicCast combines native Windows playout, local AI captions, station backup,
 staff administration, and resident publication in one installation. This
-architecture describes current source as of the published RC10 release. Later source changes do not replace RC10's signed assets; its known issues are in the release notes.
+architecture describes current source as of the published RC11 release. Later source changes do not replace RC11's signed assets; its known issues are in the release notes.
 
-The current published download is signed `v1.0.0-rc.10` ([release
-page](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.10)).
-The [rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md)
+The current published download is signed `v1.0.0-rc.11` ([release
+page](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.11)).
+The [rc.11 release notes](docs/releases/v1.0.0-rc.11-release-notes.md)
 identify exact package provenance, verification and known issues.
 
 This document orients engineers and integrators to the current CivicCast
@@ -267,7 +267,7 @@ supersedes ADR 0001's NATS JetStream choice).
 
 ## Current Source Contracts
 
-These describe current source behavior and test coverage. The [rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md) identify the signed artifacts and scoped verification:
+These describe current source behavior and test coverage. The [rc.11 release notes](docs/releases/v1.0.0-rc.11-release-notes.md) identify the signed artifacts and scoped verification:
 
 Sprint 6 source adds trusted-station catalog browsing and central channel controls
 through `civiccast.federation`. Administrators provision separate public/staff HTTPS
@@ -297,8 +297,8 @@ TownLight: Station, to 2.0; see the
 
 ## Release evidence and history
 
-RC10 is the published download. Its package-specific checks are in the
-[rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md), which identify exact
+RC11 is the published download. Its package-specific checks are in the
+[rc.11 release notes](docs/releases/v1.0.0-rc.11-release-notes.md), which identify exact
 package provenance, verification and known issues. The previous release's
 [RC8 release notes](docs/releases/v1.0.0-rc.8-release-notes.md),
 [RC7 release notes](docs/releases/v1.0.0-rc.7-release-notes.md),

@@ -51,32 +51,25 @@ setup admin, meeting operator, records clerk, publish operator and support admin
   (ActivityPub, off by default) lets Mastodon and similar services follow the
   station and see each new published meeting.
 
-## Unpublished source candidate
-
-`v1.0.0-rc.11` is an unpublished candidate and is not available as a public
-release. It adds a Live Monitor for station operators. It opens from
-**Channels** and shows the feeds together with independent audio and captions.
-The public download below remains the signed rc.10 package. See the
-[rc.11 candidate verification record](docs/releases/v1.0.0-rc.11-verification.md).
-
 ## Current published package
 
-[`v1.0.0-rc.10`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.10)
-is the current published native Windows release candidate (published November 29, 2026).
-Its source tag and the signed artifacts are commit `e0319254`; the build run was
-46235579390. The signed `setup.exe` has SHA-256
-`8654f616ab34713216a3c392d071188dffcad6e96350cee2dce7bc4ff68deda4`
-and a valid Authenticode signature. Its program is the same as rc.9; it ships the
-refreshed manual and in-app Help: **Apply captions now**, live captions on by
-default, and regenerated API, command-line and settings references. The
-[rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md) identify the package and its known issues; the
-[rc.10 verification record](docs/releases/v1.0.0-rc.10-verification.md) lists the checks behind it.
-It replaces [`v1.0.0-rc.9`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.9)
-(November 28, 2026), whose release notes and verification record are kept as history.
+[`v1.0.0-rc.11`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.11)
+is the current published native Windows release candidate (published December 2, 2026).
+Its source tag and the signed artifacts are commit `d3070419`; the build run was
+46824535988. The signed `setup.exe` has SHA-256
+`2f55663b000f8c69367fc03402b341a496ab017e5df385d18f817667327de1a6`
+and a valid Authenticode signature. It adds an **Open live monitor** on
+**Channels**, which opens a separate view of the station feeds with independent
+mute, volume and captions. It also refreshes the operator manual and clears the
+security scan. The
+[rc.11 release notes](docs/releases/v1.0.0-rc.11-release-notes.md) identify the package and its known issues; the
+[rc.11 verification record](docs/releases/v1.0.0-rc.11-verification.md) lists the checks behind it.
+It replaces [`v1.0.0-rc.10`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.10)
+(November 29, 2026), whose release notes and verification record are kept as history.
 Windows 11 is the verified platform. Source changes after publication do not
 update an installed station.
 
-What rc.9 and rc.10 changed, in plain words:
+What rc.9 to rc.11 changed, in plain words:
 
 - **The cable output no longer crashes** when a stream ends with a future-dated
   closing frame. The cable output stream now guards against it.
@@ -91,26 +84,34 @@ What rc.9 and rc.10 changed, in plain words:
   [rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md).
 - **rc.10 itself only refreshed the manual and in-app Help.** The other items
   above are rc.9 program changes, which rc.10 carries unchanged.
+- **The new Live Monitor shows all the feeds together.** **Channels → Open live
+  monitor** opens a separate view of every configured channel, with independent
+  mute, volume from 0 to 10 and captions below each video (rc.11).
+- **The rc.11 security scan is clean**, apart from the open advisories listed in
+  its release notes.
 
 The smallest supported machine is still **32 GB of RAM**. A processor with
 integrated graphics is enough; no separate graphics card is required. A 16 GB
 machine is **below the minimum and is not a supported configuration**.
 
-Four development stations (two NVIDIA, two AMD integrated graphics) were
-upgraded to this exact build for short cable, caption and video checks. The 5060 Ti
-and Beelink later each completed a [24-hour three-channel soak](docs/evidence/rc10-soak-2026-12-01/SOAK-REPORT.md)
-on clean installs of the signed release. No Intel integrated-graphics station was tested. The
-[rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md)
-list the full results and the open OpenSSL advisory.
+This exact rc.11 build was installed as an in-place update from rc.10 on one
+development station (64 GB, AMD integrated graphics) and checked for health,
+three real channels, captions, cable output and the Live Monitor. That is a
+short check, not a soak. Earlier, the 5060 Ti and Beelink each completed a
+[24-hour three-channel soak](docs/evidence/rc10-soak-2026-12-01/SOAK-REPORT.md)
+on clean installs of the signed rc.10 release. No Intel integrated-graphics
+station was tested. The
+[rc.11 release notes](docs/releases/v1.0.0-rc.11-release-notes.md)
+list the full results and the open advisories.
 
 ## Install and run
 
-Download the signed rc.10 station with the Windows helper. It obtains the installer, runtime packs and required station models, verifies them, and installs without separately installed development tools. Use Windows 11 x64, a Windows administrator account, and a machine with at least **32 GB of RAM**. A processor with integrated graphics is enough; no separate graphics card is required. A 16 GB machine is below the supported minimum. Allow about **100 GB free** when preparation and installation share a drive (including roughly **22 GB of model downloads**), plus recording space. Keep the complete kit for offline installation:
+Download the signed rc.11 station with the Windows helper. It obtains the installer, runtime packs and required station models, verifies them, and installs without separately installed development tools. Use Windows 11 x64, a Windows administrator account, and a machine with at least **32 GB of RAM**. A processor with integrated graphics is enough; no separate graphics card is required. A 16 GB machine is below the supported minimum. Allow about **100 GB free** when preparation and installation share a drive (including roughly **22 GB of model downloads**), plus recording space. Keep the complete kit for offline installation:
 
 ```powershell
-$installerScript = Join-Path $env:TEMP 'CivicCast-Install-RC10.ps1'
-Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.10/download_windows_release_artifacts.ps1' -OutFile $installerScript
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File $installerScript -Tag v1.0.0-rc.10 -Version 1.0.0-rc.10 -Install -Destination "$env:USERPROFILE\Downloads\CivicCast-RC10"
+$installerScript = Join-Path $env:TEMP 'CivicCast-Install-RC11.ps1'
+Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.11/download_windows_release_artifacts.ps1' -OutFile $installerScript
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $installerScript -Tag v1.0.0-rc.11 -Version 1.0.0-rc.11 -Install -Destination "$env:USERPROFILE\Downloads\CivicCast-RC11"
 ```
 
 Keep the PowerShell window open until it reports **Done**. During silent setup,
@@ -120,7 +121,7 @@ names the step in progress. If a download is interrupted, rerun the same command
 
 See [Install CivicCast on Windows](INSTALL-WINDOWS.md) for first setup, existing installations, offline copies and password recovery. Open **CivicCast Operator Console** after setup finishes.
 
-The [source manual](docs/USER-MANUAL.md) describes the current controls. The published rc.10 manual ([PDF](https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.10/USER-MANUAL.pdf), [Word](https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.10/USER-MANUAL.docx)) covers that package's operation, installation and architecture. Online manual revisions reach installed copies with a replacement application package. Additional guides: [Admin](docs/admin-guide.md), [Meeting Operator](docs/meeting-operator-guide.md), [Records Clerk](docs/records-clerk-guide.md) and [Tester Start Here](docs/tester/START-HERE.md).
+The [source manual](docs/USER-MANUAL.md) describes the current controls. The published rc.11 manual ([PDF](https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.11/USER-MANUAL.pdf), [Word](https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.11/USER-MANUAL.docx)) covers that package's operation, installation and architecture. Online manual revisions reach installed copies with a replacement application package. Additional guides: [Admin](docs/admin-guide.md), [Meeting Operator](docs/meeting-operator-guide.md), [Records Clerk](docs/records-clerk-guide.md) and [Tester Start Here](docs/tester/START-HERE.md).
 
 ### Developer — run from source, contribute
 
@@ -128,7 +129,7 @@ Source contributors can inspect the [station operations record](docs/ops/station
 [Sprint 2](docs/ops/sprint2-unattended.md), and
 [Sprint 3](docs/ops/sprint3-output-completion.md) for the implementation scope
 and focused evidence behind Beta 16 (historical; see Release history). For
-installation, use the current published rc.10 release page.
+installation, use the current published rc.11 release page.
 
 ```bash
 # One-time: install uv, then sync the workspace.
@@ -208,7 +209,7 @@ still limited; the release notes list what was checked. The [Roadmap Status Mani
 repo-verified, fail-closed manifest that checks each spec item's claimed
 status against evidence that actually exists on disk; treat "Built" there
 as "the code and its tests exist," not as a field-proven claim for this
-release. The [rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md)
+release. The [rc.11 release notes](docs/releases/v1.0.0-rc.11-release-notes.md)
 describe the current published package boundary, verification and known issues, and the Beta 11
 host report is separately scoped historical runtime evidence.
 
@@ -252,6 +253,15 @@ Conventional Commits are required.
 
 Older packages and evidence, newest first. They are kept as history; for a new
 station, install the current published package above.
+
+### rc.10
+
+[`v1.0.0-rc.10`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.10)
+was the published native Windows pre-release from November 29, 2026 until rc.11
+replaced it. It carried the same program as rc.9 and shipped the refreshed manual
+and in-app Help; the 5060 Ti and Beelink later completed a 24-hour three-channel
+soak on that signed release. Its [release notes](docs/releases/v1.0.0-rc.10-release-notes.md)
+and [verification record](docs/releases/v1.0.0-rc.10-verification.md) are kept as history.
 
 ### rc.9
 
