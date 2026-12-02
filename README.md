@@ -51,6 +51,10 @@ setup admin, meeting operator, records clerk, publish operator and support admin
   (ActivityPub, off by default) lets Mastodon and similar services follow the
   station and see each new published meeting.
 
+## Unpublished source candidate
+
+Unpublished candidate **v1.0.0-rc.11** adds a Live Monitor for station operators. It opens from **Channels** and shows the feeds together with independent audio and captions. The public download below remains the signed rc.10 package. See the [rc.11 candidate verification record](docs/releases/v1.0.0-rc.11-verification.md).
+
 ## Current published package
 
 [`v1.0.0-rc.10`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.10)

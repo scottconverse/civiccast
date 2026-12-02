@@ -1,6 +1,6 @@
 ---
 title: CivicCast User Manual
-subtitle: For station staff, volunteers and city IT staff - v1.0.0-rc.10 (native Windows line)
+subtitle: For station staff, volunteers and city IT staff - v1.0.0-rc.11 (native Windows line)
 author: The CivicCast Authors
 date: 2026-11-28
 urlcolor: blue
@@ -56,13 +56,13 @@ The manual was written from the product's own code and from a screen-by-screen i
 
 ## Edition and package evidence
 
-This manual describes the 1.0.0-rc.10 edition. The manual bundled with a release describes that release; source documentation can describe newer controls. For publication, download, installation, and acceptance status, use the matching release page and the version-specific verification record; do not infer status from this manual.
+This manual describes the 1.0.0-rc.11 edition. The manual bundled with a release describes that release; source documentation can describe newer controls. For publication, download, installation, and acceptance status, use the matching release page and the version-specific verification record; do not infer status from this manual.
 
 The October 17 documentation correction reconciles operating instructions and
 refreshes the CLI, API and settings references. Existing installed Help may still
 contain the older wording until its application package is updated.
 
-This rc.10 edition brings the manual and the in-app Help up to date with the program: it describes **Apply captions now** on the **Channels** screen, states that live captions are on by default, and refreshes the API, command-line and settings references. The program changes are the same as rc.9: the station logo controls described in the operator chapter, a cable output that no longer crashes on a future-dated closing frame, the Media Foundation H.264 encoder preferred, and a stall watchdog that sees a cable feed with audio but no video. Like RC8, it keeps a channel from staying dark when a content reload overruns its preparation window, and stops the audio timestamps stepping backwards on an immediate finite source reload. Like RC7, it turns live captions on by default for a new station, shows the station's own time on the on-air clock, keeps a power cut from breaking caption scans, and stops a slate channel from making `/health` say `degraded`. Like RC6, it puts AC-3 sound and a constant bit rate on a cable output while the web output stays AAC. Like RC5, it keeps live captions ahead of programme preparation on a busy station and refuses XML documents at media intake. Like RC4, it retains RC1 agenda setup, offline English OCR and managed agenda recovery, and updates first-install permissions, caption diagnostics, second-level durations, resident guide visibility and operator error guidance. It also covers: remote guests in channel output, bulletin-board live video and audio, native viewer improvements, and the publication, import and underwriting work shipped in Beta 17 and 18. The manual also covers staff accounts, station backup and restore, network access, the restricted service account, station-local scheduling, worker recovery, broadcast outputs and recorded captions. The [Beta 18 package record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) remains historical. For publication, download, installation, and acceptance status, use the matching release page and the version-specific verification record for the package you use.
+This edition adds **Open live monitor** on **Channels**. The monitor shows station feeds together with independent mute, volume, and captions. See [Chapter 4](#ch-running-meeting).
 
 Check the [releases page](https://github.com/scottconverse/civiccast/releases) for available downloads. For an installed package, use its matching Help and verification record. A **historical observation** describes behavior or evidence from the named earlier release. A **Known issue (version)** names the version in which the behavior was checked; the label alone does not say whether it remains true now. Historical host measurements remain distinct from installation checks of any package.
 
@@ -202,7 +202,7 @@ These are the words used most in Part I. Each is explained again where it first 
 
 ### Source edition and release evidence
 
-This manual describes the 1.0.0-rc.10 edition. Use the download and installation instructions in [Chapter 10](#ch-installing) with a package on the [releases page](https://github.com/scottconverse/civiccast/releases), and follow the version-specific verification record for that package. The [Beta 18 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) remains historical. Keep each historical result with its named release. For publication, download, installation, and acceptance status, use the matching release page and verification record; do not infer status from this manual.
+This manual describes the 1.0.0-rc.11 edition. Use the download and installation instructions in [Chapter 10](#ch-installing) with a package on the [releases page](https://github.com/scottconverse/civiccast/releases), and follow the version-specific verification record for that package. The [Beta 18 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) remains historical. Keep each historical result with its named release. For publication, download, installation, and acceptance status, use the matching release page and verification record; do not infer status from this manual.
 
 **Historical Beta 11 operating result:** one CivicCast host ran Public, Government, and Education channels together for 72 hours and recorded **99.78% live caption-input coverage**. This remains a Beta 11 host measurement; it does not establish performance of the current package. See the [72-hour host performance report](https://github.com/scottconverse/civiccast/blob/main/docs/ops/beta11-host-caption-performance-72-hour-2026-10-11.md) for the channel totals and method.
 
@@ -296,7 +296,7 @@ The **Sign out** button appears only after the console has confirmed who you are
 
 #### The top bar
 
-The top bar runs across the whole screen. From the left it shows the **C** logo, the word **CivicCast** and the installed version number, for example `v1.0.0-rc.10`. On a wide screen the middle shows a pill reading **No live meeting broadcast** and a clock reading "Local &lt;time&gt; / Next No events scheduled". On the right are a theme button (**Switch to dark theme**), a round badge with your initials, and **Sign out**.
+The top bar runs across the whole screen. From the left it shows the **C** logo, the word **CivicCast** and the installed version number, for example `v1.0.0-rc.11`. On a wide screen the middle shows a pill reading **No live meeting broadcast** and a clock reading "Local &lt;time&gt; / Next No events scheduled". On the right are a theme button (**Switch to dark theme**), a round badge with your initials, and **Sign out**.
 
 Hover over the round badge to see your name and your roles, in the form "&lt;your display name&gt; / &lt;your role names&gt;". Setup admins can also review account role assignments in **Staff accounts**.
 
@@ -1310,6 +1310,8 @@ If it fails, the panel shows the reason (or "Finalization failed."). Fix the cau
 > **Known issue (beta.11):** the saving step looks for a recording file named after the session in the recording location (for example `council-live-room.mp4`). Nothing on this screen creates that file, and in testing we could not confirm which part of CivicCast does. If the panel stays on **Waiting** or fails, ask your IT person to check that the recording location is receiving the meeting recording. By default CivicCast gives up waiting for the file 30 minutes after **End Live Stream**, and the panel then reads "No recording file was found for this session (expected ...)". While CivicCast is still retrying by itself the tag reads "Retrying". **Retry finalization** appears only after CivicCast has given up. It is shown to every role, but only a Meeting operator can use it.
 
 ### Channel confidence at a glance
+
+On **Channels**, select **Open live monitor** to open a separate browser page showing the station's channels together. Move it to a second screen if needed. Each channel has its own mute button, volume from 0 to 10, and captions switch. Audio starts muted. Captions appear below each video. They are the latest live text and may not be precisely synchronized with the video; they are not the official record. The controls affect only this browser tab. The monitor reads the same streams and captions available to viewers and can stay open separately from your signed-in operator console.
 
 Open **Channels** to see every channel's current output state, source/program label, measured audio loudness and caption proof in the lineup cards. Readings refresh every 30 seconds. Samples older than two minutes are marked **Stale**; a missing measurement or failed request says **Not measured**, **Not verified** or **Unavailable**, rather than healthy. A program label with **last observed** is historical. Caption **Verified on** requires a recent passing decode-back proof; measured LUFS alone is not a loudness-compliance claim. Select a card for existing output controls, detailed proof and recovery information.
 
@@ -3104,7 +3106,7 @@ If you have the Support admin role, you can also make a *support bundle*. This i
 
 ### Report a beta issue
 
-CivicCast is a release candidate (v1.0.0-rc.10). Check the [releases page](https://github.com/scottconverse/civiccast/releases) for available downloads and use the verification record that matches the installed package. Support is community-driven, with no contract and no guaranteed response time. Problems that stop broadcasting or installation, lose data or expose a secret are handled first.
+CivicCast is a release candidate (v1.0.0-rc.11). Check the [releases page](https://github.com/scottconverse/civiccast/releases) for available downloads and use the verification record that matches the installed package. Support is community-driven, with no contract and no guaranteed response time. Problems that stop broadcasting or installation, lose data or expose a secret are handled first.
 
 1. In the operator console, click **Report a beta issue** at the bottom of the sidebar. It opens this **Report a beta issue** section in the Manual.
 2. If you have a free GitHub account, open a new issue on the project's issue page: <https://github.com/scottconverse/civiccast/issues>.
@@ -3341,7 +3343,7 @@ Windows accounts matter in one more place: the first-run window remembers that i
 
 #### What is on the release page
 
-This manual describes the 1.0.0-rc.10 edition. Use the [releases page](https://github.com/scottconverse/civiccast/releases) and the version-specific verification record for the package you use to confirm publication, download, installation, and acceptance status. Run the release-matched helper to obtain the installer, runtime packs and signed station-model resources together. The [Beta 18 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) remains historical.
+This manual describes the 1.0.0-rc.11 edition. Use the [releases page](https://github.com/scottconverse/civiccast/releases) and the version-specific verification record for the package you use to confirm publication, download, installation, and acceptance status. Run the release-matched helper to obtain the installer, runtime packs and signed station-model resources together. The [Beta 18 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) remains historical.
 
 The complete offline kit contains the installer, its verification metadata, runtime packs, and signed station index/model packs. The exact file list comes from the matching release manifest; the Chapter 10 tree shows the working layout rather than every download or checksum file. The release helper uses `station-models.json` and every matching `station-models.zip.*` part, verifies the set and prepares the folders before setup. Raw model downloads or unsigned substitutes are not activation packs.
 
@@ -3376,7 +3378,7 @@ Windows may show a blue **Windows protected your PC** screen. That screen is abo
 
 #### Pre-install checklist
 
-- [ ] I know this is a release candidate (v1.0.0-rc.10) and who in the city has accepted that.
+- [ ] I know this is a release candidate (v1.0.0-rc.11) and who in the city has accepted that.
 - [ ] For a first install, I have prepared the matching kit with `scripts\download_windows_release_artifacts.ps1 -Install`; the helper verifies and assembles runtime and signed station resources before setup runs. The R9 asset set failed activation because required station packs were missing.
 - [ ] I checked the installer's SHA-256 against two sources and its signature shows `Valid` for the expected signer.
 - [ ] The computer is 64-bit Windows, dedicated to CivicCast, and not running the older WSL-based CivicCast.
@@ -3422,7 +3424,7 @@ This chapter walks through Windows setup, first run, first setup in the operator
 
 ### Before you start
 
-This edition's package is `v1.0.0-rc.10`. Use the install page’s explicit `-Tag v1.0.0-rc.10 -Version 1.0.0-rc.10` command, its setup and its manual together; a later source checkout does not change the frozen release assets.
+Use the installer and Help for the same version. For a published package, follow the matching link from [Install CivicCast on Windows](https://github.com/scottconverse/civiccast/blob/main/INSTALL-WINDOWS.md). The candidate described here needs its own signed kit and verification record.
 
 - For a first install, use the release-matched helper linked in [Install CivicCast on Windows](https://github.com/scottconverse/civiccast/blob/main/INSTALL-WINDOWS.md). Its `-Install` option verifies the release assets, reuses matching published model packs where specified, assembles the complete kit, then runs setup with `/S`.
 - You checked the installer's hash and signature ([Chapter 9](#ch-planning), "Download and verify what you need").
@@ -3922,7 +3924,7 @@ Because the database password is deleted from the registry, the surviving databa
 
 ### Package status and verification
 
-This chapter describes the v1.0.0-rc.10 edition. Install only a package on the [releases page](https://github.com/scottconverse/civiccast/releases), and follow its bundled Help and the version-specific verification record for that package. The [Beta 20 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md) and the [Beta 18 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) remain historical. A historical Beta 15 field report found the installed `CivicCast Native.exe` unsigned while the outer setup was signed; that observation does not establish another package's status.
+This chapter describes the v1.0.0-rc.11 edition. Install only a package on the [releases page](https://github.com/scottconverse/civiccast/releases), and follow its bundled Help and the version-specific verification record for that package. The [Beta 20 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md) and the [Beta 18 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) remain historical. A historical Beta 15 field report found the installed `CivicCast Native.exe` unsigned while the outer setup was signed; that observation does not establish another package's status.
 
 ### Related
 
@@ -4654,7 +4656,7 @@ For all other variables, the appendix of settings ([Appendix: settings](#app-set
 
 ### Package status
 
-These instructions describe the v1.0.0-rc.10 edition. Use the release page and the Help and verification record that match the package on the station. The [rc.10 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-verification.md) identifies this package's scoped checks; the [Beta 20 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md) remains historical.
+These instructions describe the v1.0.0-rc.11 edition. Use the release page and the Help and verification record that match the package on the station. The [rc.10 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-verification.md) records the prior published rc.10 package's scoped checks; the [Beta 20 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md) remains historical.
 
 ### Related
 
@@ -5071,7 +5073,7 @@ Hardware sizing (CPU, memory, number of channels) is in [Chapter 9](#ch-planning
 
 ### Package status and verification
 
-This chapter describes the v1.0.0-rc.10 edition. For package results, use the [rc.10 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-verification.md). The [Beta 20 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md), [Beta 18 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) and [Beta 15 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.15-verification.md) remain historical. Historical host measurements retain their Beta 11 or C16 run identity.
+This chapter describes the v1.0.0-rc.11 edition. For results, use the verification record that matches the installed package. The [rc.10 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-verification.md) is for rc.10. The [Beta 20 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md), [Beta 18 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) and [Beta 15 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.15-verification.md) remain historical. Historical host measurements retain their Beta 11 or C16 run identity.
 
 ### Related
 
@@ -5377,7 +5379,7 @@ The entries below summarize the whole-repository audit dated 2026-10-02 (`audit-
 
 ### Package status and verification
 
-This chapter describes the v1.0.0-rc.10 edition. Use the [rc.10 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-verification.md) for package checks; the [Beta 20 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md) and [Beta 18 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) remain historical. A historical Beta 15 field report found the installed `CivicCast Native.exe` unsigned while the outer setup was signed; this does not establish the status of another package. See the [deferred field follow-up](https://github.com/scottconverse/civiccast/blob/main/docs/ops/beta17-deferred.md).
+This chapter describes the v1.0.0-rc.11 edition. Use the verification record that matches the installed package. The [rc.10 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-verification.md) is for rc.10; the [Beta 20 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md) and [Beta 18 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) remain historical. A historical Beta 15 field report found the installed `CivicCast Native.exe` unsigned while the outer setup was signed; this does not establish the status of another package. See the [deferred field follow-up](https://github.com/scottconverse/civiccast/blob/main/docs/ops/beta17-deferred.md).
 
 #### Report a security problem
 
@@ -5815,7 +5817,7 @@ If nothing here matches, do the following in order. First, run `curl.exe http://
 
 ### Package status and verification
 
-This chapter describes the v1.0.0-rc.10 edition. For package-specific results, use the [rc.10 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-verification.md). The [Beta 20 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md), [Beta 18 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) and [Beta 15 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.15-verification.md) remain historical.
+This chapter describes the v1.0.0-rc.11 edition. For package-specific results, use the verification record that matches the installed package. The [rc.10 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-verification.md) is for rc.10. The [Beta 20 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md), [Beta 18 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) and [Beta 15 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.15-verification.md) remain historical.
 
 ### Related
 
@@ -6286,7 +6288,7 @@ Other things worth reading with a token: `GET /api/staff/runtime-safe-to-air`, `
 
 ### Package status and verification
 
-This chapter describes the v1.0.0-rc.10 edition. Use the [rc.10 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-verification.md) for that package's scoped checks; the [Beta 20 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md) and [Beta 18 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) remain historical. Commission each external service and headend for the station's actual configuration.
+This chapter describes the v1.0.0-rc.11 edition. Use the verification record that matches the installed package. The [rc.10 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-verification.md) is for rc.10; the [Beta 20 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md) and [Beta 18 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) remain historical. Commission each external service and headend for the station's actual configuration.
 
 ### Related
 
@@ -9529,64 +9531,67 @@ The table summarizes the task permissions described in this manual. Read "any si
 
 ### Role by API area
 
-This role-by-area matrix is a Beta 11 source snapshot and has not been regenerated for the current edition. For each area it lists routes with a role requirement and which roles may call them; a dash means none in that snapshot. Routes with no role requirement are reads, plus `POST /api/staff/auth/sign-out`; any valid token may use them. Areas that have no role-gated route (`auth`, `first-run`, `release`, `doctor`) are not listed.
+The current source registers 473 staff route and HTTP method combinations. The table counts the 395 combinations with a declared product-role dependency. A dash means the role does not satisfy a declared role check in that area. More than one role can satisfy the same operation.
 
-How this was made: the application was loaded and each route's role requirement was read from the Beta 11 source. These counts are historical reference, not a current-package authorization measurement. For a current request, rely on the live server's authorization response and the generated API reference in [Appendix B](#app-api).
+S = Setup admin, M = Meeting operator, R = Records clerk, P = Publish operator, A = Support admin.
 
-| Area | Gated routes | S | M | R | P | A |
+| Area | Gated route methods | S | M | R | P | A |
 | --- | --- | --- | --- | --- | --- | --- |
 | `activitypub` | 5 | 1 | - | - | 4 | 4 |
-| `agenda` | 1 | - | 1 | 1 | - | - |
-| `agenda-sources` | 2 | - | 2 | 2 | - | - |
-| `agendas` | 11 | - | 11 | 11 | - | - |
+| `agenda` | 7 | - | 7 | 7 | - | - |
+| `agenda-meetings` | 1 | - | 1 | 1 | - | - |
+| `agenda-sources` | 4 | 2 | 3 | 3 | - | 1 |
+| `agendas` | 12 | - | 12 | 12 | - | - |
 | `ai-models` | 8 | 8 | 4 | - | - | - |
 | `alert-channels` | 4 | 4 | - | - | - | 1 |
 | `alert-events` | 2 | 2 | 2 | - | - | 2 |
 | `alert-rules` | 2 | 2 | - | - | - | 1 |
 | `analytics` | 5 | 1 | 1 | 1 | 5 | 5 |
 | `app` | 8 | 8 | - | - | 7 | - |
-| `assets` | 12 | 5 | 8 | 7 | 5 | 7 |
+| `assets` | 13 | 5 | 9 | 8 | 5 | 8 |
 | `audio-tracks` | 3 | 3 | 1 | - | - | 1 |
+| `auth` | 6 | 6 | - | - | - | - |
 | `auto-schedule` | 17 | 17 | - | - | 17 | 7 |
+| `backups` | 7 | 7 | - | - | - | 7 |
 | `cable` | 9 | 9 | 4 | 4 | 4 | 6 |
-| `captions` | 6 | - | - | 6 | - | 2 |
-| `cg` | 18 | 18 | - | - | 18 | 6 |
+| `captions` | 10 | 2 | 1 | 8 | - | 3 |
+| `cg` | 21 | 21 | - | - | 21 | 7 |
 | `contribute` | 5 | - | 5 | - | 5 | 4 |
-| `contribution` | 15 | 1 | 12 | - | - | 6 |
-| `control-room` | 21 | 15 | 11 | - | - | 9 |
+| `contribution` | 16 | 4 | 13 | - | - | 6 |
+| `control-room` | 23 | 17 | 13 | - | - | 11 |
 | `custom-fields` | 5 | 5 | 2 | 2 | - | - |
 | `eas` | 9 | 9 | 6 | - | - | 4 |
-| `egress` | 15 | 14 | 8 | - | - | 5 |
+| `egress` | 20 | 19 | 13 | - | - | 7 |
 | `epg` | 6 | 6 | - | - | 6 | - |
 | `facility` | 2 | - | 2 | - | - | 2 |
+| `federation` | 4 | 4 | 4 | - | 3 | 3 |
 | `installer` | 33 | 29 | 1 | - | 2 | 18 |
 | `live` | 12 | 6 | 7 | - | - | - |
 | `media-lifecycle` | 14 | 9 | 5 | 5 | 8 | 5 |
 | `migrate` | 4 | 4 | - | - | - | - |
+| `network` | 2 | 2 | - | - | - | 1 |
 | `paywall` | 6 | 6 | - | - | - | - |
 | `playback-policy` | 2 | - | - | - | 2 | 2 |
 | `playout` | 5 | 5 | - | - | 5 | 2 |
 | `podcast` | 1 | - | - | - | 1 | 1 |
 | `producer-ops` | 21 | - | 21 | - | 21 | 21 |
 | `programlog` | 4 | - | 4 | - | - | 4 |
-| `publish` | 2 | - | - | - | 2 | - |
+| `publish` | 3 | - | - | - | 3 | - |
 | `recording` | 9 | 9 | 9 | - | - | 4 |
-| `records` | 1 | - | - | 1 | - | - |
+| `records` | 4 | - | - | 4 | - | - |
 | `reports` | 4 | - | - | - | - | 4 |
 | `runtime-safe-to-air` | 1 | 1 | 1 | 1 | 1 | 1 |
 | `schedule` | 4 | 4 | - | - | 4 | 2 |
 | `self-tests` | 2 | 2 | - | - | - | 2 |
-| `station` | 2 | 2 | 1 | - | - | 1 |
+| `station` | 3 | 3 | 2 | - | 1 | 2 |
 | `station-box-profile` | 2 | 2 | 2 | - | - | 2 |
 | `stream` | 1 | - | 1 | - | - | 1 |
 | `subscribe` | 1 | - | - | - | 1 | 1 |
-| `summaries` | 5 | - | - | 5 | - | 3 |
+| `summaries` | 8 | - | - | 8 | - | 3 |
 | `system-resources` | 1 | 1 | - | - | - | 1 |
 | `underwriting` | 14 | 12 | - | - | 12 | 2 |
 
-> **Note:** Alerts, Reports and a few areas were not tested here beyond reading the role requirement. This table says who the server lets in, not whether the screen works for them. "Role-gated" does not include checks written inside a route's own code.
-
-<!-- SOURCES: inventory/screens/_shell-navigation-and-roles.md sections 1-6; civiccast/apps/portal-operator/src/components/shell/Sidebar.tsx:88-205 (menu visibility; current source has 42 entries); civiccast/auth/roles.py:14-100; civiccast/auth/models.py; civiccast/installer/station_state.py:795-811; civiccast/cli.py:2065-2090; role-by-API tables computed by loading civiccast.app.create_app() and reading every route's require_any_role dependency (495 route-method pairs; 421 under /api/staff; 342 gated, 79 not gated; the 79 are 78 GET reads and POST /api/staff/auth/sign-out); key-task table from the same scan; inventory section 6 (visible but forbidden) -->
+The counts come from the registered FastAPI route dependencies. Staff authentication and other checks, such as station readiness or access to a particular record, still apply. The table does not exercise the routes. See [Appendix B](#app-api) and the server's authorization response for a specific operation.
 
 ## Appendix G: Checklists {#app-checklists}
 
@@ -10438,7 +10443,7 @@ LGPL means you receive the right to use and replace the library, and CivicCast s
 
 | Component | Version / source record | License (as the project records it) | What it does here |
 | --- | --- | --- | --- |
-| CivicCast program and web portals | 1.0.0-rc.10 release; source may contain later fixes | Apache-2.0 | The station itself; use each installed package's matching component records. |
+| CivicCast program and web portals | 1.0.0-rc.11 source edition; use the version from the installed package | Apache-2.0 | The station itself; use each installed package's matching component records. |
 | GStreamer libraries and plugins | 1.28 series | LGPL-2.1-or-later for the libraries and almost all plugins; the Rust-based plugins (`hlssink3`, closed captions) are MPL-2.0 | The playout engine. |
 | Cisco OpenH264 | in the closure | BSD-2-Clause | H.264 video encoding. Its patent position is a separate question that the license text does not answer. |
 | VisualOn AAC encoder | in the closure | Apache-2.0 for the encoder library; the GStreamer plugin that wraps it is LGPL-2.1-or-later | AAC audio encoding. |
@@ -10497,11 +10502,12 @@ The installer is signed with an Authenticode signature (publisher Scott Converse
 
 The native Windows release history and the source edition covered by this manual, newest first. The project's release-truth file and GitHub release page establish package publication state. "Superseded" means a newer release replaced it; it does not mean it was bad.
 
-> **Note:** This manual describes the 1.0.0-rc.10 edition. The [rc.10 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-release-notes.md) identify this package; the [RC9 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.9-release-notes.md), the [RC8 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.8-release-notes.md), the [RC7 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.7-release-notes.md), the [RC6 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.6-release-notes.md), the [RC5 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.5-release-notes.md), the [Beta 20 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md) and the [Beta 18 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) remain historical. A 72-hour Beta 11 host run recorded **99.78% live caption-input coverage** across three channels; see the [host report](https://github.com/scottconverse/civiccast/blob/main/docs/ops/beta11-host-caption-performance-72-hour-2026-10-11.md). The earlier 48-hour window remains in its dated report.
+> **Note:** This manual describes the 1.0.0-rc.11 edition. The [rc.10 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-release-notes.md) identify the published rc.10 package; the [RC9 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.9-release-notes.md), the [RC8 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.8-release-notes.md), the [RC7 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.7-release-notes.md), the [RC6 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.6-release-notes.md), the [RC5 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.5-release-notes.md), the [Beta 20 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md) and the [Beta 18 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) remain historical. A 72-hour Beta 11 host run recorded **99.78% live caption-input coverage** across three channels; see the [host report](https://github.com/scottconverse/civiccast/blob/main/docs/ops/beta11-host-caption-performance-72-hour-2026-10-11.md). The earlier 48-hour window remains in its dated report.
 
 | Release | Date | Status | What it was |
 | --- | --- | --- | --- |
-| **v1.0.0-rc.10** | — | The release this manual edition ships with; scoped checks in the [rc.10 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-verification.md) | The same program as rc.9, with the manual and in-app Help brought up to date: **Apply captions now**, live captions on by default, and refreshed API, command-line and settings references. |
+| **v1.0.0-rc.11** | Pending | Source candidate | Live Monitor adds a separate view for station feeds and independent audio and caption controls. |
+| **v1.0.0-rc.10** | 2026-11-29 | Published release; scoped checks in the [rc.10 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-verification.md) | The same program as rc.9, with the manual and in-app Help brought up to date: **Apply captions now**, live captions on by default, and refreshed API, command-line and settings references. |
 | **v1.0.0-rc.9** | 2026-11-28 | Superseded by rc.10; scoped checks in the [RC9 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.9-verification.md) | The cable output no longer crashes on a future-dated closing frame, automatic H.264 encoding prefers the Media Foundation encoder, the stall watchdog sees a cable feed with audio but no video, and an operator can put a station logo on air. Minimum machine is 32 GB of RAM. A release candidate, not a 48-hour soak. |
 | **v1.0.0-rc.8** | 2026-11-23 | Superseded by rc.9; scoped checks in the [RC8 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.8-verification.md) | A channel no longer stays dark when a content reload overruns its preparation window, and audio timestamps no longer step backwards on an immediate finite source reload. Minimum machine is 32 GB of RAM. A release candidate, not a 48-hour soak. |
 | **v1.0.0-rc.7** | 2026-11-19 | Superseded by rc.8; scoped checks in the [RC7 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.7-verification.md) | Live captions on by default for a new station, the station's own time on the on-air clock, a power cut no longer breaking caption scans, and a slate channel no longer making `/health` say `degraded`. |

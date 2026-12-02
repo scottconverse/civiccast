@@ -697,64 +697,67 @@ The table summarizes the task permissions described in this manual. Read "any si
 
 ## Role by API area
 
-This role-by-area matrix is a Beta 11 source snapshot and has not been regenerated for the current edition. For each area it lists routes with a role requirement and which roles may call them; a dash means none in that snapshot. Routes with no role requirement are reads, plus `POST /api/staff/auth/sign-out`; any valid token may use them. Areas that have no role-gated route (`auth`, `first-run`, `release`, `doctor`) are not listed.
+The current source registers 473 staff route and HTTP method combinations. The table counts the 395 combinations with a declared product-role dependency. A dash means the role does not satisfy a declared role check in that area. More than one role can satisfy the same operation.
 
-How this was made: the application was loaded and each route's role requirement was read from the Beta 11 source. These counts are historical reference, not a current-package authorization measurement. For a current request, rely on the live server's authorization response and the generated API reference in [Appendix B](#app-api).
+S = Setup admin, M = Meeting operator, R = Records clerk, P = Publish operator, A = Support admin.
 
-| Area | Gated routes | S | M | R | P | A |
+| Area | Gated route methods | S | M | R | P | A |
 | --- | --- | --- | --- | --- | --- | --- |
 | `activitypub` | 5 | 1 | - | - | 4 | 4 |
-| `agenda` | 1 | - | 1 | 1 | - | - |
-| `agenda-sources` | 2 | - | 2 | 2 | - | - |
-| `agendas` | 11 | - | 11 | 11 | - | - |
+| `agenda` | 7 | - | 7 | 7 | - | - |
+| `agenda-meetings` | 1 | - | 1 | 1 | - | - |
+| `agenda-sources` | 4 | 2 | 3 | 3 | - | 1 |
+| `agendas` | 12 | - | 12 | 12 | - | - |
 | `ai-models` | 8 | 8 | 4 | - | - | - |
 | `alert-channels` | 4 | 4 | - | - | - | 1 |
 | `alert-events` | 2 | 2 | 2 | - | - | 2 |
 | `alert-rules` | 2 | 2 | - | - | - | 1 |
 | `analytics` | 5 | 1 | 1 | 1 | 5 | 5 |
 | `app` | 8 | 8 | - | - | 7 | - |
-| `assets` | 12 | 5 | 8 | 7 | 5 | 7 |
+| `assets` | 13 | 5 | 9 | 8 | 5 | 8 |
 | `audio-tracks` | 3 | 3 | 1 | - | - | 1 |
+| `auth` | 6 | 6 | - | - | - | - |
 | `auto-schedule` | 17 | 17 | - | - | 17 | 7 |
+| `backups` | 7 | 7 | - | - | - | 7 |
 | `cable` | 9 | 9 | 4 | 4 | 4 | 6 |
-| `captions` | 6 | - | - | 6 | - | 2 |
-| `cg` | 18 | 18 | - | - | 18 | 6 |
+| `captions` | 10 | 2 | 1 | 8 | - | 3 |
+| `cg` | 21 | 21 | - | - | 21 | 7 |
 | `contribute` | 5 | - | 5 | - | 5 | 4 |
-| `contribution` | 15 | 1 | 12 | - | - | 6 |
-| `control-room` | 21 | 15 | 11 | - | - | 9 |
+| `contribution` | 16 | 4 | 13 | - | - | 6 |
+| `control-room` | 23 | 17 | 13 | - | - | 11 |
 | `custom-fields` | 5 | 5 | 2 | 2 | - | - |
 | `eas` | 9 | 9 | 6 | - | - | 4 |
-| `egress` | 15 | 14 | 8 | - | - | 5 |
+| `egress` | 20 | 19 | 13 | - | - | 7 |
 | `epg` | 6 | 6 | - | - | 6 | - |
 | `facility` | 2 | - | 2 | - | - | 2 |
+| `federation` | 4 | 4 | 4 | - | 3 | 3 |
 | `installer` | 33 | 29 | 1 | - | 2 | 18 |
 | `live` | 12 | 6 | 7 | - | - | - |
 | `media-lifecycle` | 14 | 9 | 5 | 5 | 8 | 5 |
 | `migrate` | 4 | 4 | - | - | - | - |
+| `network` | 2 | 2 | - | - | - | 1 |
 | `paywall` | 6 | 6 | - | - | - | - |
 | `playback-policy` | 2 | - | - | - | 2 | 2 |
 | `playout` | 5 | 5 | - | - | 5 | 2 |
 | `podcast` | 1 | - | - | - | 1 | 1 |
 | `producer-ops` | 21 | - | 21 | - | 21 | 21 |
 | `programlog` | 4 | - | 4 | - | - | 4 |
-| `publish` | 2 | - | - | - | 2 | - |
+| `publish` | 3 | - | - | - | 3 | - |
 | `recording` | 9 | 9 | 9 | - | - | 4 |
-| `records` | 1 | - | - | 1 | - | - |
+| `records` | 4 | - | - | 4 | - | - |
 | `reports` | 4 | - | - | - | - | 4 |
 | `runtime-safe-to-air` | 1 | 1 | 1 | 1 | 1 | 1 |
 | `schedule` | 4 | 4 | - | - | 4 | 2 |
 | `self-tests` | 2 | 2 | - | - | - | 2 |
-| `station` | 2 | 2 | 1 | - | - | 1 |
+| `station` | 3 | 3 | 2 | - | 1 | 2 |
 | `station-box-profile` | 2 | 2 | 2 | - | - | 2 |
 | `stream` | 1 | - | 1 | - | - | 1 |
 | `subscribe` | 1 | - | - | - | 1 | 1 |
-| `summaries` | 5 | - | - | 5 | - | 3 |
+| `summaries` | 8 | - | - | 8 | - | 3 |
 | `system-resources` | 1 | 1 | - | - | - | 1 |
 | `underwriting` | 14 | 12 | - | - | 12 | 2 |
 
-> **Note:** Alerts, Reports and a few areas were not tested here beyond reading the role requirement. This table says who the server lets in, not whether the screen works for them. "Role-gated" does not include checks written inside a route's own code.
-
-<!-- SOURCES: inventory/screens/_shell-navigation-and-roles.md sections 1-6; civiccast/apps/portal-operator/src/components/shell/Sidebar.tsx:88-205 (menu visibility; current source has 42 entries); civiccast/auth/roles.py:14-100; civiccast/auth/models.py; civiccast/installer/station_state.py:795-811; civiccast/cli.py:2065-2090; role-by-API tables computed by loading civiccast.app.create_app() and reading every route's require_any_role dependency (495 route-method pairs; 421 under /api/staff; 342 gated, 79 not gated; the 79 are 78 GET reads and POST /api/staff/auth/sign-out); key-task table from the same scan; inventory section 6 (visible but forbidden) -->
+The counts come from the registered FastAPI route dependencies. Staff authentication and other checks, such as station readiness or access to a particular record, still apply. The table does not exercise the routes. See [Appendix B](#app-api) and the server's authorization response for a specific operation.
 
 # Appendix G: Checklists {#app-checklists}
 
@@ -1540,7 +1543,7 @@ LGPL means you receive the right to use and replace the library, and CivicCast s
 
 | Component | Version / source record | License (as the project records it) | What it does here |
 | --- | --- | --- | --- |
-| CivicCast program and web portals | 1.0.0-rc.10 release; source may contain later fixes | Apache-2.0 | The station itself; use each installed package's matching component records. |
+| CivicCast program and web portals | 1.0.0-rc.11 source edition; use the version from the installed package | Apache-2.0 | The station itself; use each installed package's matching component records. |
 | GStreamer libraries and plugins | 1.28 series | LGPL-2.1-or-later for the libraries and almost all plugins; the Rust-based plugins (`hlssink3`, closed captions) are MPL-2.0 | The playout engine. |
 | Cisco OpenH264 | in the closure | BSD-2-Clause | H.264 video encoding. Its patent position is a separate question that the license text does not answer. |
 | VisualOn AAC encoder | in the closure | Apache-2.0 for the encoder library; the GStreamer plugin that wraps it is LGPL-2.1-or-later | AAC audio encoding. |
@@ -1599,11 +1602,12 @@ The installer is signed with an Authenticode signature (publisher Scott Converse
 
 The native Windows release history and the source edition covered by this manual, newest first. The project's release-truth file and GitHub release page establish package publication state. "Superseded" means a newer release replaced it; it does not mean it was bad.
 
-> **Note:** This manual describes the 1.0.0-rc.10 edition. The [rc.10 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-release-notes.md) identify this package; the [RC9 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.9-release-notes.md), the [RC8 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.8-release-notes.md), the [RC7 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.7-release-notes.md), the [RC6 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.6-release-notes.md), the [RC5 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.5-release-notes.md), the [Beta 20 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md) and the [Beta 18 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) remain historical. A 72-hour Beta 11 host run recorded **99.78% live caption-input coverage** across three channels; see the [host report](https://github.com/scottconverse/civiccast/blob/main/docs/ops/beta11-host-caption-performance-72-hour-2026-10-11.md). The earlier 48-hour window remains in its dated report.
+> **Note:** This manual describes the 1.0.0-rc.11 edition. The [rc.10 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-release-notes.md) identify the published rc.10 package; the [RC9 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.9-release-notes.md), the [RC8 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.8-release-notes.md), the [RC7 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.7-release-notes.md), the [RC6 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.6-release-notes.md), the [RC5 release notes](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.5-release-notes.md), the [Beta 20 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md) and the [Beta 18 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) remain historical. A 72-hour Beta 11 host run recorded **99.78% live caption-input coverage** across three channels; see the [host report](https://github.com/scottconverse/civiccast/blob/main/docs/ops/beta11-host-caption-performance-72-hour-2026-10-11.md). The earlier 48-hour window remains in its dated report.
 
 | Release | Date | Status | What it was |
 | --- | --- | --- | --- |
-| **v1.0.0-rc.10** | — | The release this manual edition ships with; scoped checks in the [rc.10 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-verification.md) | The same program as rc.9, with the manual and in-app Help brought up to date: **Apply captions now**, live captions on by default, and refreshed API, command-line and settings references. |
+| **v1.0.0-rc.11** | Pending | Source candidate | Live Monitor adds a separate view for station feeds and independent audio and caption controls. |
+| **v1.0.0-rc.10** | 2026-11-29 | Published release; scoped checks in the [rc.10 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-verification.md) | The same program as rc.9, with the manual and in-app Help brought up to date: **Apply captions now**, live captions on by default, and refreshed API, command-line and settings references. |
 | **v1.0.0-rc.9** | 2026-11-28 | Superseded by rc.10; scoped checks in the [RC9 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.9-verification.md) | The cable output no longer crashes on a future-dated closing frame, automatic H.264 encoding prefers the Media Foundation encoder, the stall watchdog sees a cable feed with audio but no video, and an operator can put a station logo on air. Minimum machine is 32 GB of RAM. A release candidate, not a 48-hour soak. |
 | **v1.0.0-rc.8** | 2026-11-23 | Superseded by rc.9; scoped checks in the [RC8 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.8-verification.md) | A channel no longer stays dark when a content reload overruns its preparation window, and audio timestamps no longer step backwards on an immediate finite source reload. Minimum machine is 32 GB of RAM. A release candidate, not a 48-hour soak. |
 | **v1.0.0-rc.7** | 2026-11-19 | Superseded by rc.8; scoped checks in the [RC7 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.7-verification.md) | Live captions on by default for a new station, the station's own time on the on-air clock, a power cut no longer breaking caption scans, and a slate channel no longer making `/health` say `degraded`. |

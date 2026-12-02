@@ -38,6 +38,7 @@ const AutoScheduleScreen = lazy(() => import('./screens/AutoScheduleScreen').the
 const CgBoardScreen = lazy(() => import('./screens/CgBoardScreen').then((module) => ({ default: module.CgBoardScreen })))
 const CgBoardDesignerScreen = lazy(() => import('./screens/CgBoardDesignerScreen').then((module) => ({ default: module.CgBoardDesignerScreen })))
 const ChannelOpsScreen = lazy(() => import('./screens/ChannelOpsScreen').then((module) => ({ default: module.ChannelOpsScreen })))
+const LiveMonitorScreen = lazy(() => import('./screens/LiveMonitorScreen').then((module) => ({ default: module.LiveMonitorScreen })))
 const ContributeScreen = lazy(() => import('./screens/ContributeScreen').then((module) => ({ default: module.ContributeScreen })))
 const ControlRoomScreen = lazy(() => import('./screens/ControlRoomScreen').then((module) => ({ default: module.ControlRoomScreen })))
 const ControlRoomSetupScreen = lazy(() => import('./screens/ControlRoomSetupScreen').then((module) => ({ default: module.ControlRoomSetupScreen })))
@@ -291,6 +292,10 @@ function AppContent() {
     identityQuery.error instanceof ApiError && identityQuery.error.status === 401
   if (missingStaffSession && !isPublicRoute(location.pathname)) {
     return <Navigate to="/setup" replace state={{ returnTo: location.pathname }} />
+  }
+
+  if (canonicalRoutePath(location.pathname) === '/live-monitor') {
+    return <Suspense fallback={<p role="status">Loading live monitor…</p>}><LiveMonitorScreen /></Suspense>
   }
 
   if (canonicalRoutePath(location.pathname) === '/login') {
