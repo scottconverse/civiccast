@@ -169,6 +169,61 @@ def test_native_candidate_mode_asset_names_match_the_publisher() -> None:
     assert "[string]$sidecar.sha256 -ne $sums[$NativeSetupName]" in source
 
 
+def test_ollama_pack_entry_length_is_bounded_not_pinned() -> None:
+    """The Ollama pack is rebuilt per release, so its exact length cannot be a
+    constant. A per-release literal here rejected the rc.10 and rc.11 packs
+    (2249822891 bytes) for anyone downloading into an empty folder.
+    """
+    source = DOWNLOADER.read_text(encoding="utf-8")
+
+    assert "2249822889" not in source
+    assert "$script:MaxPackEntryBytes = 4294967296" in source
+    assert "Assert-OllamaZipEntry -Entries $zip.Entries -ExpectedName $name" in source
+
+
+def test_ollama_zip_entry_check_accepts_current_pack_length(tmp_path: Path) -> None:
+    """Run the real entry check against the length the rc.11 pack has."""
+    powershell = shutil.which("powershell")
+    if not powershell:
+        pytest.skip("Windows PowerShell is required for the Windows downloader")
+    definitions = DOWNLOADER.read_text(encoding="utf-8").split(
+        "New-Item -ItemType Directory -Force -Path $Destination | Out-Null", 1
+    )[0]
+    runner = tmp_path / "entry.ps1"
+    runner.write_text(
+        definitions + "\n$name = 'native-ollama-runtime.ccpack'\n"
+        "function Entry($n, $len) { [pscustomobject]@{FullName=$n; Length=$len} }\n"
+        "Assert-OllamaZipEntry -Entries @(Entry $name 2249822891) -ExpectedName $name\n"
+        "Assert-OllamaZipEntry -Entries @(Entry $name 4294967296) -ExpectedName $name\n"
+        "Write-Output 'accepted'\n"
+        "$cases = @(\n"
+        "  @{label='zero'; entries=@(Entry $name 0)},\n"
+        "  @{label='over-bound'; entries=@(Entry $name 4294967297)},\n"
+        "  @{label='wrong-name'; entries=@(Entry 'other.ccpack' 2249822891)},\n"
+        "  @{label='two-entries'; entries=@(Entry $name 10, Entry $name 10)}\n"
+        ")\n"
+        "foreach ($case in $cases) {\n"
+        "  try { Assert-OllamaZipEntry -Entries $case.entries -ExpectedName $name; Write-Output ('FAIL ' + $case.label) }\n"
+        "  catch { Write-Output ('OK ' + $case.label) }\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    result = subprocess.run(
+        [powershell, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(runner)],
+        text=True,
+        capture_output=True,
+        timeout=30,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "accepted" in result.stdout, result.stdout + result.stderr
+    assert "OK zero" in result.stdout
+    assert "OK over-bound" in result.stdout
+    assert "OK wrong-name" in result.stdout
+    assert "OK two-entries" in result.stdout
+    assert "FAIL" not in result.stdout
+
+
 @pytest.mark.parametrize(
     "scenario",
     ["complete", "complete-reuse", "legacy-models", "traversal", "conflict", "index-mismatch"],
