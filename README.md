@@ -53,7 +53,11 @@ setup admin, meeting operator, records clerk, publish operator and support admin
 
 ## Unpublished source candidate
 
-Unpublished candidate **v1.0.0-rc.11** adds a Live Monitor for station operators. It opens from **Channels** and shows the feeds together with independent audio and captions. The public download below remains the signed rc.10 package. See the [rc.11 candidate verification record](docs/releases/v1.0.0-rc.11-verification.md).
+`v1.0.0-rc.11` is an unpublished candidate and is not available as a public
+release. It adds a Live Monitor for station operators. It opens from
+**Channels** and shows the feeds together with independent audio and captions.
+The public download below remains the signed rc.10 package. See the
+[rc.11 candidate verification record](docs/releases/v1.0.0-rc.11-verification.md).
 
 ## Current published package
 

@@ -62,7 +62,7 @@ The October 17 documentation correction reconciles operating instructions and
 refreshes the CLI, API and settings references. Existing installed Help may still
 contain the older wording until its application package is updated.
 
-This edition adds **Open live monitor** on **Channels**. The monitor shows station feeds together with independent mute, volume, and captions. See [Chapter 4](#ch-running-meeting).
+This edition adds **Open live monitor** on **Channels**. The monitor shows station feeds together with independent mute, volume, and captions. See [Chapter 4](#ch-running-meeting). The [rc.11 candidate package record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.11-verification.md) records the checks for this candidate.
 
 Check the [releases page](https://github.com/scottconverse/civiccast/releases) for available downloads. For an installed package, use its matching Help and verification record. A **historical observation** describes behavior or evidence from the named earlier release. A **Known issue (version)** names the version in which the behavior was checked; the label alone does not say whether it remains true now. Historical host measurements remain distinct from installation checks of any package.
 
