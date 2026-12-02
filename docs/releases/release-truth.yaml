@@ -40,7 +40,7 @@ entries:
   - tag: v1.0.0-rc.11
     status: current
     notes: >-
-      Published by publish_beta_candidate.py, artifact source d307041967a12defe3b1874323f001ef7f3c6f6b, tag target d307041967a12defe3b1874323f001ef7f3c6f6b, build run 46824535988. The publisher's formal physical-host consumer receipt was not produced; installer hash, version, signature and manual checks passed; this exact signed installer was installed on one station (in-place update from rc.10) and checked for health, three real channels, captions, cable output and the live monitor. See docs/releases/v1.0.0-rc.11-verification.md. Gate A not run.
+      Published by publish_beta_candidate.py, artifact source d307041967a12defe3b1874323f001ef7f3c6f6b, tag target d307041967a12defe3b1874323f001ef7f3c6f6b, build run 46824535988. On December 2, 2026 the download helper asset and `SHA256SUMS.txt` were replaced; the helper now comes from main commit 29819d5cb5a25f47c37ccf5be2161d1ebbe4f0af (pull request 416); no other asset changed. The publisher's formal physical-host consumer receipt was not produced; installer hash, version, signature and manual checks passed; this exact signed installer was installed on one station (in-place update from rc.10) and checked for health, three real channels, captions, cable output and the live monitor. See docs/releases/v1.0.0-rc.11-verification.md. Gate A not run.
   - tag: v1.0.0-rc.10
     status: superseded
     superseded_by: v1.0.0-rc.11
