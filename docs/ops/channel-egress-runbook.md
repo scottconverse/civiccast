@@ -221,6 +221,10 @@ or clear evidence and must not call it EAS proof.
 
 ## Running Three Channels On One Box
 
+The unpublished v1.0.0-rc.11 candidate adds a browser view for all configured
+channels. See [View all channels](../meeting-operator-guide.md#view-all-channels).
+Use the receiver checks below to verify cable or other outgoing feeds.
+
 The cable-automation lane (CA-1..CA-4) runs multiple channels from the app
 itself — no CLI worker needed. Posture for a three-channel station:
 

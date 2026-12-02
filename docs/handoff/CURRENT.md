@@ -2,7 +2,7 @@
 
 ## Checked December 1, 2026
 
-- The 5060 Ti and Beelink run clean installs of the signed v1.0.0-rc.10 build. Both were healthy with three real video feeds at the December 1 check. The 5060 Ti completed its 24-hour measured soak at 19:16 Mountain. Beelink's 24-hour all-channel window ends at 20:32 Mountain.
+- The 5060 Ti and Beelink run clean installs of the signed v1.0.0-rc.10 build. Both were healthy with three real video feeds at the December 1 check. The 5060 Ti completed its 24-hour measured soak at 19:16 Mountain and the Beelink at 20:32. See the [rc.10 soak report](../evidence/rc10-soak-2026-12-01/SOAK-REPORT.md).
 - Both PCs have a separate Live Monitor test page connected to their own rc.10 station. The candidate includes the monitor in the operator console. Neither installed station has the candidate build.
 - Other station status was not checked in this run. Machine, storage, runner and ticket details farther down are retained as historical context.
 

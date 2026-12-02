@@ -92,10 +92,10 @@ The smallest supported machine is still **32 GB of RAM**. A processor with
 integrated graphics is enough; no separate graphics card is required. A 16 GB
 machine is **below the minimum and is not a supported configuration**.
 
-This is a **release candidate, not a 48-hour soak**. Four development stations
-(two NVIDIA, two AMD integrated graphics) were upgraded to this exact build and
-checked for cable output, captions and real video on all three channels. That was
-a short check. No Intel integrated-graphics station was tested. The
+Four development stations (two NVIDIA, two AMD integrated graphics) were
+upgraded to this exact build for short cable, caption and video checks. The 5060 Ti
+and Beelink later each completed a [24-hour three-channel soak](docs/evidence/rc10-soak-2026-12-01/SOAK-REPORT.md)
+on clean installs of the signed release. No Intel integrated-graphics station was tested. The
 [rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md)
 list the full results and the open OpenSSL advisory.
 
