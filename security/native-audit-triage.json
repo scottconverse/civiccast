@@ -8211,16 +8211,16 @@
       "package": "cpython-openssl",
       "version": "3.5.9",
       "id": "CVE-2026-107494",
-      "reviewed": "2026-11-22",
+      "reviewed": "2026-12-02",
       "review_by": "2026-12-22",
-      "reason": "Not reachable on the shipped bytes. Zero `OSSL_QUIC*` imports or strings in `_ssl.pyd`, `_hashlib.pyd` or any of the 500 PEs in the kit, and Python 3.12's `ssl` module exposes no QUIC API. Static evidence only.",
+      "reason": "CVE-2026-107494 is a QUIC stack bug: the stack queues a RETIRE_CONNECTION_ID frame also for retransmitted NEW_CONNECTION_ID frames, so a malicious remote QUIC peer can queue an unlimited number of them and exhaust memory. The advisory does not limit the affected role to client or server: the bug needs a QUIC connection with a malicious remote QUIC peer. No shipped component opens or accepts a QUIC connection or calls the QUIC API: CPython 3.12's `ssl` module exposes no QUIC API, and `_ssl.pyd`, `_hashlib.pyd` and `libcrypto-3.dll` contain 0 `OSSL_QUIC` strings. The shipped `libssl-3.dll` carries the compiled-in `OSSL_QUIC_client_method`, `OSSL_QUIC_client_thread_method` and `OSSL_QUIC_server_method` symbols (3 `OSSL_QUIC` strings), but no shipped caller uses them. Not reachable on the shipped bytes; static evidence only.",
       "evidence": [
-        "https://openssl-library.org/news/secadv/20261117.txt",
+        "https://openssl-library.org/news/secadv/20261124.txt",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-107494",
         "native-app-payload.ccpack::payload/_ssl.pyd sha256 2f558ad6f38d4663f0874e110f524da208ed46674e31ec1d731d3cac88d56c53",
         "native-app-payload.ccpack::payload/_hashlib.pyd sha256 5b529341bee8c655ce102045c30bf884b8a8895ed1d6825d7a1e60a42c6740b7",
         "native-app-payload.ccpack::payload/libcrypto-3.dll sha256 75495fe0e079ab00d49be740d3c710a0b94e3f74f9648cb7cc9f768fc7f52319",
-        "Static import-table and string-table scan of every PE in every .ccpack in the shipped kit (C:\\CivicCastTester\\kit-staging\\d125c16d94402ce242363ba1bb9aadd39c1f2387; 500 PEs, 0 parse errors); nothing was run."
+        "Static PE scan of the shipped rc.11 kit d307041967a12defe3b1874323f001ef7f3c6f6b packs (zip members read, nothing run): `_ssl.pyd`, `_hashlib.pyd` and `libcrypto-3.dll` contain 0 `OSSL_QUIC` strings; `libssl-3.dll` contains 3 `OSSL_QUIC` strings (`OSSL_QUIC_client_method`, `OSSL_QUIC_client_thread_method`, `OSSL_QUIC_server_method`), with no shipped caller."
       ]
     },
     {
@@ -8242,15 +8242,15 @@
       "package": "cpython-openssl",
       "version": "3.5.9",
       "id": "CVE-2026-124709",
-      "reviewed": "2026-11-22",
+      "reviewed": "2026-12-02",
       "review_by": "2026-12-22",
-      "reason": "Not reachable on the shipped bytes. No QUIC stack is reachable: zero `OSSL_QUIC*` imports or strings in any shipped PE. Static evidence only.",
+      "reason": "CVE-2026-124709 is a QUIC server-side bug: a server that accepts a peer's QUIC connection retains rejected stream state for the connection's lifetime when the peer resets the stream. No shipped component runs a QUIC server or calls the QUIC API: the app serves HTTP/1.1 over TCP through uvicorn/Starlette, CPython 3.12's `ssl` module exposes no QUIC API, and `_ssl.pyd`, `_hashlib.pyd` and `libcrypto-3.dll` contain 0 `OSSL_QUIC` strings. The shipped `libssl-3.dll` carries the compiled-in `OSSL_QUIC_server_method` symbol (3 `OSSL_QUIC` strings), but no shipped caller uses it. Not reachable on the shipped bytes; static evidence only.",
       "evidence": [
         "https://openssl-library.org/news/secadv/20261117.txt",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-124709",
         "native-app-payload.ccpack::payload/_ssl.pyd sha256 2f558ad6f38d4663f0874e110f524da208ed46674e31ec1d731d3cac88d56c53",
         "native-app-payload.ccpack::payload/libcrypto-3.dll sha256 75495fe0e079ab00d49be740d3c710a0b94e3f74f9648cb7cc9f768fc7f52319",
-        "Static import-table and string-table scan of every PE in every .ccpack in the shipped kit (C:\\CivicCastTester\\kit-staging\\d125c16d94402ce242363ba1bb9aadd39c1f2387; 500 PEs, 0 parse errors); nothing was run."
+        "Static PE scan of the shipped rc.11 kit d307041967a12defe3b1874323f001ef7f3c6f6b packs (zip members read, nothing run): `_ssl.pyd`, `_hashlib.pyd` and `libcrypto-3.dll` contain 0 `OSSL_QUIC` strings; `libssl-3.dll` contains 3 `OSSL_QUIC` strings (`OSSL_QUIC_client_method`, `OSSL_QUIC_client_thread_method`, `OSSL_QUIC_server_method`), with no shipped caller."
       ]
     },
     {
@@ -8317,14 +8317,14 @@
       "package": "cryptography-openssl",
       "version": "4.0.3",
       "id": "CVE-2026-107494",
-      "reviewed": "2026-11-22",
+      "reviewed": "2026-12-02",
       "review_by": "2026-12-22",
-      "reason": "Not reachable on the shipped bytes. `OSSL_QUIC` string count is 0 in `_rust.pyd`, and cryptography exposes no QUIC API. Static evidence only.",
+      "reason": "CVE-2026-107494 is a QUIC stack bug: the stack queues a RETIRE_CONNECTION_ID frame also for retransmitted NEW_CONNECTION_ID frames, so a malicious remote QUIC peer can queue an unlimited number of them and exhaust memory. The advisory does not limit the affected role to client or server: the bug needs a QUIC connection with a malicious remote QUIC peer. cryptography exposes no QUIC API and its bundled OpenSSL is statically linked inside `_rust.pyd`, which contains 0 `OSSL_QUIC` strings. No shipped component opens or accepts a QUIC connection or calls the QUIC API. Not reachable on the shipped bytes; static evidence only.",
       "evidence": [
-        "https://openssl-library.org/news/secadv/20261117.txt",
+        "https://openssl-library.org/news/secadv/20261124.txt",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-107494",
         "native-app-payload.ccpack::payload/Lib/site-packages/cryptography/hazmat/bindings/_rust.pyd sha256 1d4332a447cab13dec8e3a533ad579e0e562b79e40822c931f33769758fc7156",
-        "Static import-table and string-table scan of every PE in every .ccpack in the shipped kit (C:\\CivicCastTester\\kit-staging\\d125c16d94402ce242363ba1bb9aadd39c1f2387; 500 PEs, 0 parse errors); nothing was run."
+        "Static PE scan of the shipped rc.11 kit d307041967a12defe3b1874323f001ef7f3c6f6b packs (zip members read, nothing run): `_rust.pyd` contains 0 `OSSL_QUIC` strings."
       ]
     },
     {
@@ -8359,14 +8359,14 @@
       "package": "cryptography-openssl",
       "version": "4.0.3",
       "id": "CVE-2026-124709",
-      "reviewed": "2026-11-22",
+      "reviewed": "2026-12-02",
       "review_by": "2026-12-22",
-      "reason": "Not reachable on the shipped bytes. No QUIC API is exposed and `OSSL_QUIC*` string count is 0 in `_rust.pyd`. Static evidence only.",
+      "reason": "CVE-2026-124709 is a QUIC server-side bug: a server that accepts a peer's QUIC connection retains rejected stream state for the connection's lifetime when the peer resets the stream. cryptography exposes no QUIC API and its bundled OpenSSL is statically linked inside `_rust.pyd`, which contains 0 `OSSL_QUIC` strings. No shipped component runs a QUIC server. Not reachable on the shipped bytes; static evidence only.",
       "evidence": [
         "https://openssl-library.org/news/secadv/20261117.txt",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-124709",
         "native-app-payload.ccpack::payload/Lib/site-packages/cryptography/hazmat/bindings/_rust.pyd sha256 1d4332a447cab13dec8e3a533ad579e0e562b79e40822c931f33769758fc7156",
-        "Static import-table and string-table scan of every PE in every .ccpack in the shipped kit (C:\\CivicCastTester\\kit-staging\\d125c16d94402ce242363ba1bb9aadd39c1f2387; 500 PEs, 0 parse errors); nothing was run."
+        "Static PE scan of the shipped rc.11 kit d307041967a12defe3b1874323f001ef7f3c6f6b packs (zip members read, nothing run): `_rust.pyd` contains 0 `OSSL_QUIC` strings."
       ]
     },
     {
@@ -8432,14 +8432,14 @@
       "package": "gstreamer-openssl",
       "version": "3.5.9",
       "id": "CVE-2026-107494",
-      "reviewed": "2026-11-22",
+      "reviewed": "2026-12-02",
       "review_by": "2026-12-22",
-      "reason": "Not reachable on the shipped bytes. Zero `OSSL_QUIC*` imports or strings in the 68 DLLs under `gstreamer/bin`, the 41 GStreamer plugins, or any other shipped PE. Static evidence only.",
+      "reason": "CVE-2026-107494 is a QUIC stack bug: the stack queues a RETIRE_CONNECTION_ID frame also for retransmitted NEW_CONNECTION_ID frames, so a malicious remote QUIC peer can queue an unlimited number of them and exhaust memory. The advisory does not limit the affected role to client or server: the bug needs a QUIC connection with a malicious remote QUIC peer. No shipped component opens or accepts a QUIC connection or calls the QUIC API: GStreamer has no QUIC element. The `libssl-3-x64.dll` under `gstreamer/bin` carries the compiled-in `OSSL_QUIC_client_method`, `OSSL_QUIC_client_thread_method` and `OSSL_QUIC_server_method` symbols (3 `OSSL_QUIC` strings) and is the only hit among the 68 DLLs under `gstreamer/bin`, the 41 GStreamer plugins and `libcrypto-3-x64.dll`; no shipped caller uses the API. Not reachable on the shipped bytes; static evidence only.",
       "evidence": [
-        "https://openssl-library.org/news/secadv/20261117.txt",
+        "https://openssl-library.org/news/secadv/20261124.txt",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-107494",
         "native-app-payload.ccpack::payload/dependencies/gstreamer/bin/libcrypto-3-x64.dll sha256 aa20423966287639a7ed2ca4c5df07cdfa69171b24be64ab24d360d58a99c960",
-        "Static import-table and string-table scan of every PE in every .ccpack in the shipped kit (C:\\CivicCastTester\\kit-staging\\d125c16d94402ce242363ba1bb9aadd39c1f2387; 500 PEs, 0 parse errors); nothing was run."
+        "Static PE scan of the shipped rc.11 kit d307041967a12defe3b1874323f001ef7f3c6f6b packs (zip members read, nothing run): the 68 DLLs under `gstreamer/bin` and the 41 GStreamer plugins were read; only `libssl-3-x64.dll` contains `OSSL_QUIC` (3 `OSSL_QUIC` strings: `OSSL_QUIC_client_method`, `OSSL_QUIC_client_thread_method`, `OSSL_QUIC_server_method`); `libcrypto-3-x64.dll` contains 0; no shipped caller."
       ]
     },
     {
@@ -8462,14 +8462,14 @@
       "package": "gstreamer-openssl",
       "version": "3.5.9",
       "id": "CVE-2026-124709",
-      "reviewed": "2026-11-22",
+      "reviewed": "2026-12-02",
       "review_by": "2026-12-22",
-      "reason": "Not reachable on the shipped bytes. No QUIC stack is reachable: zero `OSSL_QUIC*` imports or strings in the GStreamer tree or any shipped PE. Static evidence only.",
+      "reason": "CVE-2026-124709 is a QUIC server-side bug: a server that accepts a peer's QUIC connection retains rejected stream state for the connection's lifetime when the peer resets the stream. No shipped component runs a QUIC server or calls the QUIC API: GStreamer has no QUIC element. The `libssl-3-x64.dll` under `gstreamer/bin` carries the compiled-in `OSSL_QUIC_server_method` symbol (3 `OSSL_QUIC` strings) and is the only hit among the 68 DLLs under `gstreamer/bin` and the 41 GStreamer plugins; no shipped caller uses the API. Not reachable on the shipped bytes; static evidence only.",
       "evidence": [
         "https://openssl-library.org/news/secadv/20261117.txt",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-124709",
         "native-app-payload.ccpack::payload/dependencies/gstreamer/bin/libcrypto-3-x64.dll sha256 aa20423966287639a7ed2ca4c5df07cdfa69171b24be64ab24d360d58a99c960",
-        "Static import-table and string-table scan of every PE in every .ccpack in the shipped kit (C:\\CivicCastTester\\kit-staging\\d125c16d94402ce242363ba1bb9aadd39c1f2387; 500 PEs, 0 parse errors); nothing was run."
+        "Static PE scan of the shipped rc.11 kit d307041967a12defe3b1874323f001ef7f3c6f6b packs (zip members read, nothing run): the 68 DLLs under `gstreamer/bin` and the 41 GStreamer plugins were read; only `libssl-3-x64.dll` contains `OSSL_QUIC` (3 `OSSL_QUIC` strings: `OSSL_QUIC_client_method`, `OSSL_QUIC_client_thread_method`, `OSSL_QUIC_server_method`); `libcrypto-3-x64.dll` contains 0; no shipped caller."
       ]
     },
     {
@@ -8540,16 +8540,16 @@
       "package": "postgres-openssl",
       "version": "3.5.9",
       "id": "CVE-2026-107494",
-      "reviewed": "2026-11-22",
+      "reviewed": "2026-12-02",
       "review_by": "2026-12-22",
-      "reason": "Not reachable on the shipped bytes. Zero `OSSL_QUIC*` imports or strings in `postgres.exe`, `libpq.dll` or the rest of the server pack. Static evidence only.",
+      "reason": "CVE-2026-107494 is a QUIC stack bug: the stack queues a RETIRE_CONNECTION_ID frame also for retransmitted NEW_CONNECTION_ID frames, so a malicious remote QUIC peer can queue an unlimited number of them and exhaust memory. The advisory does not limit the affected role to client or server: the bug needs a QUIC connection with a malicious remote QUIC peer. No shipped component opens or accepts a QUIC connection or calls the QUIC API: `postgres.exe`, `libpq.dll` and `libcrypto-3-x64.dll` contain 0 `OSSL_QUIC` strings, and the shipped cluster listens on `127.0.0.1` with `ssl = off`. The only `OSSL_QUIC` strings in the server pack are the 3 compiled-in symbols in `libssl-3-x64.dll`, with no shipped caller. Not reachable on the shipped bytes; static evidence only.",
       "evidence": [
-        "https://openssl-library.org/news/secadv/20261117.txt",
+        "https://openssl-library.org/news/secadv/20261124.txt",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-107494",
         "native-server-binaries.ccpack::payload/bin/postgres.exe sha256 70334b2428dac81d111b4e3a6cfed01568b216e4ef3c5cc879d423a0fe69c0df",
         "native-server-binaries.ccpack::payload/bin/libpq.dll sha256 d87674d536cb8fcc4897f8d6a1c8445675e33447ca0e6ebac210559029f19d04",
         "native-server-binaries.ccpack::payload/bin/libcrypto-3-x64.dll sha256 aa20423966287639a7ed2ca4c5df07cdfa69171b24be64ab24d360d58a99c960",
-        "Static import-table and string-table scan of every PE in every .ccpack in the shipped kit (C:\\CivicCastTester\\kit-staging\\d125c16d94402ce242363ba1bb9aadd39c1f2387; 500 PEs, 0 parse errors); nothing was run."
+        "Static PE scan of the shipped rc.11 kit d307041967a12defe3b1874323f001ef7f3c6f6b packs (zip members read, nothing run): `postgres.exe`, `libpq.dll` and `libcrypto-3-x64.dll` contain 0 `OSSL_QUIC` strings; only `libssl-3-x64.dll` contains them (3 `OSSL_QUIC` strings), with no shipped caller."
       ]
     },
     {
@@ -8571,16 +8571,16 @@
       "package": "postgres-openssl",
       "version": "3.5.9",
       "id": "CVE-2026-124709",
-      "reviewed": "2026-11-22",
+      "reviewed": "2026-12-02",
       "review_by": "2026-12-22",
-      "reason": "Not reachable on the shipped bytes. No QUIC stack is reachable, and the shipped cluster listens on `127.0.0.1` with `ssl = off` (`civiccast/native/provision/conf.py:render_postgresql_conf`). Static evidence only.",
+      "reason": "CVE-2026-124709 is a QUIC server-side bug: a server that accepts a peer's QUIC connection retains rejected stream state for the connection's lifetime when the peer resets the stream. The shipped PostgreSQL cluster listens on `127.0.0.1` with `ssl = off` (`civiccast/native/provision/conf.py:render_postgresql_conf`) and runs no QUIC server; `postgres.exe`, `libpq.dll` and `libcrypto-3-x64.dll` contain 0 `OSSL_QUIC` strings. The only `OSSL_QUIC` strings in the server pack are the 3 compiled-in symbols in `libssl-3-x64.dll`, with no shipped caller. Not reachable on the shipped bytes; static evidence only.",
       "evidence": [
         "https://openssl-library.org/news/secadv/20261117.txt",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-124709",
         "native-server-binaries.ccpack::payload/bin/postgres.exe sha256 70334b2428dac81d111b4e3a6cfed01568b216e4ef3c5cc879d423a0fe69c0df",
         "native-server-binaries.ccpack::payload/bin/libpq.dll sha256 d87674d536cb8fcc4897f8d6a1c8445675e33447ca0e6ebac210559029f19d04",
         "civiccast/native/provision/conf.py:render_postgresql_conf",
-        "Static import-table and string-table scan of every PE in every .ccpack in the shipped kit (C:\\CivicCastTester\\kit-staging\\d125c16d94402ce242363ba1bb9aadd39c1f2387; 500 PEs, 0 parse errors); nothing was run."
+        "Static PE scan of the shipped rc.11 kit d307041967a12defe3b1874323f001ef7f3c6f6b packs (zip members read, nothing run): `postgres.exe`, `libpq.dll` and `libcrypto-3-x64.dll` contain 0 `OSSL_QUIC` strings; only `libssl-3-x64.dll` contains them (3 `OSSL_QUIC` strings), with no shipped caller."
       ]
     },
     {
