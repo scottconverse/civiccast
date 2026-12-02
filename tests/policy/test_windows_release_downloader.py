@@ -191,8 +191,7 @@ def test_ollama_zip_entry_check_accepts_current_pack_length(tmp_path: Path) -> N
     )[0]
     runner = tmp_path / "entry.ps1"
     runner.write_text(
-        definitions
-        + "\n$name = 'native-ollama-runtime.ccpack'\n"
+        definitions + "\n$name = 'native-ollama-runtime.ccpack'\n"
         "function Entry($n, $len) { [pscustomobject]@{FullName=$n; Length=$len} }\n"
         "Assert-OllamaZipEntry -Entries @(Entry $name 2249822891) -ExpectedName $name\n"
         "Assert-OllamaZipEntry -Entries @(Entry $name 4294967296) -ExpectedName $name\n"
