@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The published v1.0.0-rc.11 `download_windows_release_artifacts.ps1` asset and its line in `SHA256SUMS.txt` were replaced on December 2, 2026, after the first helper stopped at the Ollama runtime pack; the release notes and verification record carry the new hashes and the earlier values, and no other rc.11 asset changed.
+
 - `scripts/download_windows_release_artifacts.ps1` no longer pins the Ollama runtime pack to an exact byte length; it keeps a 4 GiB decompression bound and every checksum check, so downloading the published rc.10 and rc.11 packs into an empty folder works again.
 
 - The native audit is clean against the 2026-12-02 scanner database. Seven new advisories (the OpenSSL QUIC stream-reassembly issue, the FFmpeg frame-pool flush issue, the leptonica `l_byteaInitFromStream` overflow, and four libxml2 reader/buffer issues) are recorded per ID in `security/native-audit-triage.json`; none is reachable in the shipped build — no component accepts QUIC streams or shares a decoder context, leptonica only sees a bounded locally-rendered BMP, and the loopback-only PostgreSQL cluster runs no XML functions.
