@@ -1,8 +1,10 @@
-# CURRENT — Halo coordinator (2026-11-15)
+# CURRENT — Halo coordinator (2026-12-01)
 
-Updated 2026-11-15 by Claude (Opus 5.5) on the Halo PC. Claude on Halo has been coordinator since 2026-11-11 (owner instruction; Blackwell is down). Earlier versions of this note are in git history.
+## Checked December 1, 2026
 
-Everything before 2026-11-05 is in [CURRENT-HISTORY-to-2026-11-05.md](CURRENT-HISTORY-to-2026-11-05.md). That file is history. It sets no gates.
+- The 5060 Ti and Beelink run clean installs of the signed v1.0.0-rc.10 build. Both were healthy with three real video feeds at the December 1 check. The 5060 Ti completed its 24-hour measured soak at 19:16 Mountain and the Beelink at 20:32. See the [rc.10 soak report](../evidence/rc10-soak-2026-12-01/SOAK-REPORT.md).
+- Both PCs have a separate Live Monitor test page connected to their own rc.10 station. The candidate includes the monitor in the operator console. Neither installed station has the candidate build.
+- Other station status was not checked in this run. Machine, storage, runner and ticket details farther down are retained as historical context.
 
 ## Release state
 
@@ -10,7 +12,7 @@ Everything before 2026-11-05 is in [CURRENT-HISTORY-to-2026-11-05.md](CURRENT-HI
 - v1.0.0-rc.9 and rc.8 are superseded. rc.10 signed kit from source `e0319254f423f787a70e48a73f8badc01c23952d`, build run 46235579390. Details: `docs/releases/v1.0.0-rc.10-release-notes.md`.
 - No release, tag or station upgrade is authorized by this note. Publishing needs Scott's word "publish".
 
-## Machines (checked 2026-11-15, 07:50 local time)
+## Historical machine inventory (2026-11-15)
 
 | Machine | Role | State |
 |---|---|---|
@@ -44,7 +46,7 @@ Soak result (2026-11-14 to 2026-11-15, about 28 h per PC): [docs/evidence/rc6-so
 - The build script's zlib download address (`https://zlib.net/zlib132.zip`) is dead (404). The same file, with the pinned hash, came from the zlib GitHub release `v1.3.2`. Changing the address in the script changes `BUILDER_SHA256`; that needs Scott's OK.
 - Signing is not affected (Azure Trusted Signing, secrets in GitHub).
 
-## Open work on GitHub
+## Historical GitHub work (2026-11-15)
 
 - Open pull requests: this soak-record pull request (2026-11-15).
 - Open issues (2026-11-15): #343, #344 (from the soak), #342 (cable captions), #90 (on-air graphics: lower-third banner proven on R9 2026-11-12; station logo, bulletin board and clock not tested on a station), #327 (part 2 fixed by #328; part 1, health during a restart loop, partly fixed). #308, #311 and #330 were closed by the owner on 2026-11-14.
@@ -61,7 +63,7 @@ Retired as a release requirement (owner decision 2026-11-14). The real test PCs 
 - Gate A is not required for any release. The real test PCs over Tailscale are the station testing.
 - Issues #308, #311 and #330 are closed.
 
-## Next steps (in order)
+## Historical next steps (2026-11-15)
 
 1. Soak done and recorded (2026-11-15). Beelink and R7 keep soaking; Halo reads them every 20 minutes while this session runs.
 2. Soak problems are open issues: #343 (MSI slow health answers), #344 (R7 lost reload held the slate), #342 (two small cable caption faults). Fixing them before publish is Scott's decision.

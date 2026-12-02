@@ -51,6 +51,10 @@ setup admin, meeting operator, records clerk, publish operator and support admin
   (ActivityPub, off by default) lets Mastodon and similar services follow the
   station and see each new published meeting.
 
+## Unpublished source candidate
+
+Unpublished candidate **v1.0.0-rc.11** adds a Live Monitor for station operators. It opens from **Channels** and shows the feeds together with independent audio and captions. The public download below remains the signed rc.10 package. See the [rc.11 candidate verification record](docs/releases/v1.0.0-rc.11-verification.md).
+
 ## Current published package
 
 [`v1.0.0-rc.10`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.10)
@@ -88,10 +92,10 @@ The smallest supported machine is still **32 GB of RAM**. A processor with
 integrated graphics is enough; no separate graphics card is required. A 16 GB
 machine is **below the minimum and is not a supported configuration**.
 
-This is a **release candidate, not a 48-hour soak**. Four development stations
-(two NVIDIA, two AMD integrated graphics) were upgraded to this exact build and
-checked for cable output, captions and real video on all three channels. That was
-a short check. No Intel integrated-graphics station was tested. The
+Four development stations (two NVIDIA, two AMD integrated graphics) were
+upgraded to this exact build for short cable, caption and video checks. The 5060 Ti
+and Beelink later each completed a [24-hour three-channel soak](docs/evidence/rc10-soak-2026-12-01/SOAK-REPORT.md)
+on clean installs of the signed release. No Intel integrated-graphics station was tested. The
 [rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md)
 list the full results and the open OpenSSL advisory.
 

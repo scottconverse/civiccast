@@ -147,6 +147,8 @@ If it fails, the panel shows the reason (or "Finalization failed."). Fix the cau
 
 ## Channel confidence at a glance
 
+On **Channels**, select **Open live monitor** to open a separate browser page showing the station's channels together. Move it to a second screen if needed. Each channel has its own mute button, volume from 0 to 10, and captions switch. Audio starts muted. Captions appear below each video. They are the latest live text and may not be precisely synchronized with the video; they are not the official record. The controls affect only this browser tab. The monitor reads the same streams and captions available to viewers and can stay open separately from your signed-in operator console.
+
 Open **Channels** to see every channel's current output state, source/program label, measured audio loudness and caption proof in the lineup cards. Readings refresh every 30 seconds. Samples older than two minutes are marked **Stale**; a missing measurement or failed request says **Not measured**, **Not verified** or **Unavailable**, rather than healthy. A program label with **last observed** is historical. Caption **Verified on** requires a recent passing decode-back proof; measured LUFS alone is not a loudness-compliance claim. Select a card for existing output controls, detailed proof and recovery information.
 
 ## Start a channel

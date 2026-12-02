@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+Unpublished candidate **v1.0.0-rc.11**.
+
+- **Open live monitor** on **Channels** opens a separate view of the station feeds, with independent mute, volume from 0 to 10, and captions below each video.
+- The operator manual explains the monitor and refreshes the staff API role matrix and release history.
+
 ## [1.0.0-rc.10] - 2026-11-29
 
 Release candidate **v1.0.0-rc.10**, published November 29, 2026. The program is the same as rc.9; this candidate ships the refreshed manual and in-app Help. Full notes, verification and known issues:

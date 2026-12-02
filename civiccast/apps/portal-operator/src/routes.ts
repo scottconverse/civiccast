@@ -96,7 +96,8 @@ export function isTrimEditorRoute(pathname: string): boolean {
 // "Read more in the manual" link works before the operator has signed in
 // -- see PR #74's review, which caught this route being redirected away
 // before ManualScreen ever rendered).
+// The separate Live Monitor tab reads public feeds and exposes no station controls.
 export function isPublicRoute(pathname: string): boolean {
   const canonical = canonicalRoutePath(pathname)
-  return canonical === '/setup' || canonical === '/help' || canonical === '/login'
+  return canonical === '/setup' || canonical === '/help' || canonical === '/login' || canonical === '/live-monitor'
 }

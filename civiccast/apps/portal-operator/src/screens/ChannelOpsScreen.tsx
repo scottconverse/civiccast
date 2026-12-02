@@ -2255,6 +2255,10 @@ export function ChannelOpsScreen() {
             Monitor linear channel identity, current playout, fallback behavior, proof logs, and CTV feed readiness.
           </p>
         </div>
+        <a href={`${window.location.pathname}#/live-monitor`} target="_blank" rel="noopener noreferrer"
+          className="rounded-md px-3 py-2 text-sm font-semibold" style={{ background: 'var(--cc-surface)', border: '1px solid var(--cc-line)', color: 'var(--cc-ink)' }}>
+          Open live monitor ↗
+        </a>
         <div
           role="status"
           className="cc-mono rounded-full px-2.5 py-1 text-[11px]"
