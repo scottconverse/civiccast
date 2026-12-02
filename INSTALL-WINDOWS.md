@@ -1,11 +1,11 @@
 # Install CivicCast on Windows
 
-CivicCast v1.0.0-rc.10 is a complete native Windows station. It includes Python, PostgreSQL, FFmpeg, GStreamer and local AI runtimes. You do not need Git, Python, Docker, WSL, Ollama or GitHub CLI installed separately.
+CivicCast v1.0.0-rc.11 is a complete native Windows station. It includes Python, PostgreSQL, FFmpeg, GStreamer and local AI runtimes. You do not need Git, Python, Docker, WSL, Ollama or GitHub CLI installed separately.
 
-[RC10 manual PDF](https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.10/USER-MANUAL.pdf) · [rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md) · [Current source manual](docs/USER-MANUAL.md)
+[RC11 manual PDF](https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.11/USER-MANUAL.pdf) · [rc.11 release notes](docs/releases/v1.0.0-rc.11-release-notes.md) · [Current source manual](docs/USER-MANUAL.md)
 
 
-`v1.0.0-rc.10` is the current [published release](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.10). Check `setup.exe` against the SHA-256 on the [release page](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.10), then run it with the adjacent `packs` and `station` folders intact, or use the download command below.
+`v1.0.0-rc.11` is the current [published release](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.11). Check `setup.exe` against the SHA-256 on the [release page](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.11), then run it with the adjacent `packs` and `station` folders intact, or use the download command below.
 
 ## Download and install the complete station
 
@@ -14,9 +14,9 @@ Use Windows 11 x64, internet for the download, and a Windows administrator accou
 Open **Windows PowerShell** and paste:
 
 ```powershell
-$installerScript = Join-Path $env:TEMP 'CivicCast-Install-RC10.ps1'
-Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.10/download_windows_release_artifacts.ps1' -OutFile $installerScript
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File $installerScript -Tag v1.0.0-rc.10 -Version 1.0.0-rc.10 -Install -Destination "$env:USERPROFILE\Downloads\CivicCast-RC10"
+$installerScript = Join-Path $env:TEMP 'CivicCast-Install-RC11.ps1'
+Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/scottconverse/civiccast/releases/download/v1.0.0-rc.11/download_windows_release_artifacts.ps1' -OutFile $installerScript
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $installerScript -Tag v1.0.0-rc.11 -Version 1.0.0-rc.11 -Install -Destination "$env:USERPROFILE\Downloads\CivicCast-RC11"
 ```
 
 The helper downloads the installer, all five runtime packs and all six signed station packs. It verifies SHA-256 hashes and the installer's valid **Scott Converse** Authenticode signature, and creates the `packs` and `station` folders setup needs. Windows requests administrator approval if needed. Setup uses supported silent mode with the complete kit, without the separate optional raw-model acquisition screen. Wait for it to finish; any actual nonzero exit is reported as failure.
@@ -28,7 +28,7 @@ names the step in progress.
 
 For download only, replace `-Install` with `-IncludePacks`. Keep the resulting folder together when copying it to USB. The complete folder supplies the dependencies for offline installation.
 
-[RC10 downloader source](scripts/download_windows_release_artifacts.ps1). The source defaults target RC10. The command explicitly supplies both tag and version so it also targets RC10 when a frozen helper asset retains older defaults.
+[RC11 downloader source](scripts/download_windows_release_artifacts.ps1). The source defaults target RC11. The command explicitly supplies both tag and version so it also targets RC11 when a frozen helper asset retains older defaults.
 
 ## First start
 
@@ -63,10 +63,10 @@ It prompts privately, preserves station data and revokes that administrator's ex
 
 The release's `station-models.zip.001`, `.002` and subsequent parts form one ZIP64 archive. **Use the helper to verify and extract them.** Individual parts are not runtime packs.
 
-The layout below is the RC10 kit created by the published-download command. It matches the rc.10 release asset list.
+The layout below is the RC11 kit created by the published-download command. It matches the rc.11 release asset list.
 
 ```text
-CivicCast-RC10/
+CivicCast-RC11/
   setup.exe
   setup.exe.sidecar.json
   SHA256SUMS.txt
@@ -104,7 +104,7 @@ See [Windows release trust](docs/install/windows-release-trust.md) and [Support]
 
 ## Package evidence and historical results
 
-[rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md) are the current package record. The [rc.9 release notes](docs/releases/v1.0.0-rc.9-release-notes.md), [rc.8 release notes](docs/releases/v1.0.0-rc.8-release-notes.md) and [RC7 release notes](docs/releases/v1.0.0-rc.7-release-notes.md) remain as history. [RC2 package checks](docs/releases/v1.0.0-rc.2-verification.md) document that
+[rc.11 release notes](docs/releases/v1.0.0-rc.11-release-notes.md) are the current package record. The [rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md), [rc.9 release notes](docs/releases/v1.0.0-rc.9-release-notes.md), [rc.8 release notes](docs/releases/v1.0.0-rc.8-release-notes.md) and [RC7 release notes](docs/releases/v1.0.0-rc.7-release-notes.md) remain as history. [RC2 package checks](docs/releases/v1.0.0-rc.2-verification.md) document that
 historical package and its scoped acceptance. [Beta 17 follow-up](docs/ops/beta17-deferred.md)
 records deferred field findings.
 

@@ -10415,6 +10415,178 @@
         "scripts/build_native_pyav_wheel.py:FFMPEG_CONFIGURE_OPTIONS",
         "https://github.com/FFmpeg/FFmpeg/blob/611cec792aa54e2e53dbc1be95dcf5955d9a99ba/configure"
       ]
+    },
+    {
+      "package": "cpython-openssl",
+      "version": "3.5.9",
+      "id": "CVE-2026-84785",
+      "reviewed": "2026-12-02",
+      "review_by": "2027-01-01",
+      "reason": "CVE-2026-84785 needs an application that ACCEPTS incoming QUIC streams. The advisory states a peer-initiated stream is torn down under the default policy, so the bug needs a non-default QUIC server configuration. No shipped component runs one: the app serves HTTP/1.1 over TCP through uvicorn/Starlette, CPython 3.12's ssl module exposes no QUIC API, GStreamer has no QUIC element, and PostgreSQL runs with ssl = off on loopback. A scan of civiccast/ and scripts/ finds no QUIC call site. The compiled QUIC symbols are unused API surface, not a reachable path.",
+      "evidence": [
+        "https://openssl-library.org/news/secadv/20261124.txt",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-84785",
+        "native-app-payload.ccpack::payload/libssl-3.dll sha256 8957182a9c385bfd9f3f790921de2ddc614cf91f99edbed4e9e5446a46504e32",
+        "requirements-native-app.txt:uvicorn==0.51.0 (HTTP/1.1 over TCP; no HTTP/3 stack)",
+        "Static PE scan of the shipped kit d307041967a12defe3b1874323f001ef7f3c6f6b packs (zip members read, nothing run): the libssl DLLs carry the compiled-in OSSL_QUIC API symbols (SSL_new_listener, SSL_accept_connection, OSSL_QUIC_server, SSL_set_default_stream_mode), but no shipped caller uses them.",
+        "native-app-payload.ccpack::payload/python312.zip::ssl.pyc (shipped CPython 3.12.16) contains 0 QUIC strings"
+      ]
+    },
+    {
+      "package": "cryptography-openssl",
+      "version": "4.0.3",
+      "id": "CVE-2026-84785",
+      "reviewed": "2026-12-02",
+      "review_by": "2027-01-01",
+      "reason": "CVE-2026-84785 needs an application that ACCEPTS incoming QUIC streams. The advisory states a peer-initiated stream is torn down under the default policy, so the bug needs a non-default QUIC server configuration. No shipped component runs one: the app serves HTTP/1.1 over TCP through uvicorn/Starlette, CPython 3.12's ssl module exposes no QUIC API, GStreamer has no QUIC element, and PostgreSQL runs with ssl = off on loopback. A scan of civiccast/ and scripts/ finds no QUIC call site. The compiled QUIC symbols are unused API surface, not a reachable path. The bundled cryptography OpenSSL is statically linked inside _rust.pyd, which contains no OSSL_QUIC symbols at all.",
+      "evidence": [
+        "https://openssl-library.org/news/secadv/20261124.txt",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-84785",
+        "native-app-payload.ccpack::payload/Lib/site-packages/cryptography/hazmat/bindings/_rust.pyd sha256 1d4332a447cab13dec8e3a533ad579e0e562b79e40822c931f33769758fc7156",
+        "Static PE scan of the shipped kit d307041967a12defe3b1874323f001ef7f3c6f6b packs (zip members read, nothing run): the libssl DLLs carry the compiled-in OSSL_QUIC API symbols (SSL_new_listener, SSL_accept_connection, OSSL_QUIC_server, SSL_set_default_stream_mode), but no shipped caller uses them."
+      ]
+    },
+    {
+      "package": "gstreamer-openssl",
+      "version": "3.5.9",
+      "id": "CVE-2026-84785",
+      "reviewed": "2026-12-02",
+      "review_by": "2027-01-01",
+      "reason": "CVE-2026-84785 needs an application that ACCEPTS incoming QUIC streams. The advisory states a peer-initiated stream is torn down under the default policy, so the bug needs a non-default QUIC server configuration. No shipped component runs one: the app serves HTTP/1.1 over TCP through uvicorn/Starlette, CPython 3.12's ssl module exposes no QUIC API, GStreamer has no QUIC element, and PostgreSQL runs with ssl = off on loopback. A scan of civiccast/ and scripts/ finds no QUIC call site. The compiled QUIC symbols are unused API surface, not a reachable path.",
+      "evidence": [
+        "https://openssl-library.org/news/secadv/20261124.txt",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-84785",
+        "native-app-payload.ccpack::payload/dependencies/gstreamer/bin/libssl-3-x64.dll sha256 ee0c06ebc370dcada77d8d182821c774962e68616d93bc4d928c9ddc4be7cfe2",
+        "Static PE scan of the shipped kit d307041967a12defe3b1874323f001ef7f3c6f6b packs (zip members read, nothing run): the libssl DLLs carry the compiled-in OSSL_QUIC API symbols (SSL_new_listener, SSL_accept_connection, OSSL_QUIC_server, SSL_set_default_stream_mode), but no shipped caller uses them."
+      ]
+    },
+    {
+      "package": "postgres-openssl",
+      "version": "3.5.9",
+      "id": "CVE-2026-84785",
+      "reviewed": "2026-12-02",
+      "review_by": "2027-01-01",
+      "reason": "CVE-2026-84785 needs an application that ACCEPTS incoming QUIC streams. The advisory states a peer-initiated stream is torn down under the default policy, so the bug needs a non-default QUIC server configuration. No shipped component runs one: the app serves HTTP/1.1 over TCP through uvicorn/Starlette, CPython 3.12's ssl module exposes no QUIC API, GStreamer has no QUIC element, and PostgreSQL runs with ssl = off on loopback. A scan of civiccast/ and scripts/ finds no QUIC call site. The compiled QUIC symbols are unused API surface, not a reachable path. The shipped cluster sets ssl = off (civiccast/native/provision/conf.py:render_postgresql_conf), so libssl is not used for the loopback connection.",
+      "evidence": [
+        "https://openssl-library.org/news/secadv/20261124.txt",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-84785",
+        "native-server-binaries.ccpack::payload/bin/libssl-3-x64.dll sha256 ee0c06ebc370dcada77d8d182821c774962e68616d93bc4d928c9ddc4be7cfe2",
+        "civiccast/native/provision/conf.py:render_postgresql_conf",
+        "Static PE scan of the shipped kit d307041967a12defe3b1874323f001ef7f3c6f6b packs (zip members read, nothing run): the libssl DLLs carry the compiled-in OSSL_QUIC API symbols (SSL_new_listener, SSL_accept_connection, OSSL_QUIC_server, SSL_set_default_stream_mode), but no shipped caller uses them."
+      ]
+    },
+    {
+      "package": "ffmpeg",
+      "version": "N-129333-g7fdb4c2341",
+      "id": "CVE-2026-137076",
+      "reviewed": "2026-12-02",
+      "review_by": "2027-01-01",
+      "reason": "CVE-2026-137076 needs ONE decoder context reused across different streams (avcodec_flush_buffers leaves the frame pool; undecodable regions of a later stream show the earlier stream's pixels). The product never shares a decoder context between inputs: every ffmpeg run is a fresh subprocess (civiccast/stream/_ffmpeg.py:run_ffmpeg and start_ffmpeg call subprocess.Popen), each GStreamer clip is decoded by its own decodebin built per clip (civiccast/egress/gst/engine.py:_build_playlist), and faster-whisper opens a new av.open container per decode_audio call. A context therefore never decodes a second stream.",
+      "evidence": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26211",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-137076",
+        "civiccast/stream/_ffmpeg.py:run_ffmpeg",
+        "native-windows-runtime-dependencies.lock.json"
+      ]
+    },
+    {
+      "package": "gstreamer-ffmpeg",
+      "version": "7.1.5-security1",
+      "id": "CVE-2026-137076",
+      "reviewed": "2026-12-02",
+      "review_by": "2027-01-01",
+      "reason": "CVE-2026-137076 needs ONE decoder context reused across different streams (avcodec_flush_buffers leaves the frame pool; undecodable regions of a later stream show the earlier stream's pixels). The product never shares a decoder context between inputs: every ffmpeg run is a fresh subprocess (civiccast/stream/_ffmpeg.py:run_ffmpeg and start_ffmpeg call subprocess.Popen), each GStreamer clip is decoded by its own decodebin built per clip (civiccast/egress/gst/engine.py:_build_playlist), and faster-whisper opens a new av.open container per decode_audio call. A context therefore never decodes a second stream. avdec_h264 is the only affected decoder present; it decodes the station's own live leg and is torn down with the pipeline.",
+      "evidence": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26211",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-137076",
+        "civiccast/egress/gst/engine.py:_build_playlist",
+        "docs/ops/evidence/rc1-native-security/secured-factories-pipelines.json",
+        "native-windows-gstreamer-ffmpeg.lock.json"
+      ]
+    },
+    {
+      "package": "pyav-ffmpeg",
+      "version": "611cec792a-security1-minimal-msvc",
+      "id": "CVE-2026-137076",
+      "reviewed": "2026-12-02",
+      "review_by": "2027-01-01",
+      "reason": "CVE-2026-137076 needs ONE decoder context reused across different streams (avcodec_flush_buffers leaves the frame pool; undecodable regions of a later stream show the earlier stream's pixels). The product never shares a decoder context between inputs: every ffmpeg run is a fresh subprocess (civiccast/stream/_ffmpeg.py:run_ffmpeg and start_ffmpeg call subprocess.Popen), each GStreamer clip is decoded by its own decodebin built per clip (civiccast/egress/gst/engine.py:_build_playlist), and faster-whisper opens a new av.open container per decode_audio call. A context therefore never decodes a second stream. faster-whisper decodes only the audio stream (container.decode(audio=0)); PyAV is not used by product code for video decode.",
+      "evidence": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26211",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-137076",
+        "https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/faster_whisper/audio.py#L46",
+        "requirements-native-app.txt:faster-whisper==1.2.1"
+      ]
+    },
+    {
+      "package": "leptonica",
+      "version": "1.87.0",
+      "id": "CVE-2026-137063",
+      "reviewed": "2026-12-02",
+      "review_by": "2027-01-01",
+      "reason": "CVE-2026-137063 is a heap overflow in l_byteaInitFromStream() that requires a supplied stream larger than 1,000,000,000 bytes. The only leptonica consumer is the bundled tesseract.exe, and the product invokes it on page.bmp, a BMP that PDFium/Pillow renders from an uploaded PDF under a hard 20,000,000-pixel cap (civiccast/agenda_import/pdf_processing.py:398-424). No user-supplied file reaches leptonica, and this build disables every third-party leptonica codec (ZLIB/PNG/GIF/JPEG/TIFF/WEBP/OPENJPEG), scripts/build_native_ocr.py.",
+      "evidence": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-137063",
+        "https://github.com/DanBloomberg/leptonica/blob/1.87.0/src/bytearray.c#L177-L197",
+        "civiccast/agenda_import/pdf_processing.py",
+        "scripts/build_native_ocr.py"
+      ]
+    },
+    {
+      "package": "postgres-libxml2",
+      "version": "2.15.4",
+      "id": "CVE-2026-137073",
+      "reviewed": "2026-12-02",
+      "review_by": "2027-01-01",
+      "reason": "PostgreSQL 17.12's XML support does not use the affected API: no xmlReaderNewWalker() call exists in src/backend/utils/adt/xml.c on REL_17_12. No product code calls any PostgreSQL XML function: a scan of civiccast/ and alembic/ finds no xmlparse/xpath/xmlelement/xmlforest/xmltable use, and all product XML is handled by Python xml.etree. The shipped cluster is loopback-only with one scram-sha-256 rule (civiccast/native/provision/conf.py:render_postgresql_conf, render_pg_hba_conf), so no untrusted client can run SQL at all. The flaw needs a closed xmlTextReader reused through xmlReaderNewWalker(); that reader API is not used.",
+      "evidence": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-137073",
+        "https://gitlab.gnome.org/GNOME/libxml2/-/issues/1212",
+        "https://github.com/postgres/postgres/blob/REL_17_12/src/backend/utils/adt/xml.c",
+        "civiccast/native/provision/conf.py"
+      ]
+    },
+    {
+      "package": "postgres-libxml2",
+      "version": "2.15.4",
+      "id": "CVE-2026-137074",
+      "reviewed": "2026-12-02",
+      "review_by": "2027-01-01",
+      "reason": "PostgreSQL 17.12's XML support does not use the affected API: no xmlReaderNewWalker() or xmlTextReaderConstEncoding() call exists in src/backend/utils/adt/xml.c on REL_17_12. No product code calls any PostgreSQL XML function: a scan of civiccast/ and alembic/ finds no xmlparse/xpath/xmlelement/xmlforest/xmltable use, and all product XML is handled by Python xml.etree. The shipped cluster is loopback-only with one scram-sha-256 rule (civiccast/native/provision/conf.py:render_postgresql_conf, render_pg_hba_conf), so no untrusted client can run SQL at all. The flaw needs a reader reset by xmlReaderNewWalker(); that API is not used.",
+      "evidence": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-137074",
+        "https://gitlab.gnome.org/GNOME/libxml2/-/issues/1212",
+        "https://github.com/postgres/postgres/blob/REL_17_12/src/backend/utils/adt/xml.c",
+        "civiccast/native/provision/conf.py"
+      ]
+    },
+    {
+      "package": "postgres-libxml2",
+      "version": "2.15.4",
+      "id": "CVE-2026-137075",
+      "reviewed": "2026-12-02",
+      "review_by": "2027-01-01",
+      "reason": "PostgreSQL 17.12's XML support does not use the affected API: xmlBufferAddHead() is only reached through a reused xmlBuffer, and xml.c creates and frees a fresh xmlBuffer per operation (xmlBufferCreate at lines 721, 931, 2628, 4198) rather than reusing one. No product code calls any PostgreSQL XML function: a scan of civiccast/ and alembic/ finds no xmlparse/xpath/xmlelement/xmlforest/xmltable use, and all product XML is handled by Python xml.etree. The shipped cluster is loopback-only with one scram-sha-256 rule (civiccast/native/provision/conf.py:render_postgresql_conf, render_pg_hba_conf), so no untrusted client can run SQL at all. No attacker XML reaches the buffer in any case.",
+      "evidence": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-137075",
+        "https://gitlab.gnome.org/GNOME/libxml2/-/issues/1213",
+        "https://github.com/postgres/postgres/blob/REL_17_12/src/backend/utils/adt/xml.c",
+        "civiccast/native/provision/conf.py"
+      ]
+    },
+    {
+      "package": "postgres-libxml2",
+      "version": "2.15.4",
+      "id": "CVE-2026-137082",
+      "reviewed": "2026-12-02",
+      "review_by": "2027-01-01",
+      "reason": "PostgreSQL 17.12's XML support does not use the affected API: XML_PARSE_SAX1 does not appear in src/backend/utils/adt/xml.c on REL_17_12; the parser options used are XML_PARSE_NOENT | XML_PARSE_DTDATTR and blanks handling. No product code calls any PostgreSQL XML function: a scan of civiccast/ and alembic/ finds no xmlparse/xpath/xmlelement/xmlforest/xmltable use, and all product XML is handled by Python xml.etree. The shipped cluster is loopback-only with one scram-sha-256 rule (civiccast/native/provision/conf.py:render_postgresql_conf, render_pg_hba_conf), so no untrusted client can run SQL at all. The flaw needs a context parsed with SAX1 and then reused without it; that sequence does not exist.",
+      "evidence": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-137082",
+        "https://gitlab.gnome.org/GNOME/libxml2/-/issues/1177",
+        "https://github.com/postgres/postgres/blob/REL_17_12/src/backend/utils/adt/xml.c",
+        "civiccast/native/provision/conf.py"
+      ]
     }
   ]
 }

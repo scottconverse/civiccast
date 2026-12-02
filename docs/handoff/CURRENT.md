@@ -3,13 +3,13 @@
 ## Checked December 1, 2026
 
 - The 5060 Ti and Beelink run clean installs of the signed v1.0.0-rc.10 build. Both were healthy with three real video feeds at the December 1 check. The 5060 Ti completed its 24-hour measured soak at 19:16 Mountain and the Beelink at 20:32. See the [rc.10 soak report](../evidence/rc10-soak-2026-12-01/SOAK-REPORT.md).
-- Both PCs have a separate Live Monitor test page connected to their own rc.10 station. The candidate includes the monitor in the operator console. Neither installed station has the candidate build.
+- Both PCs have a separate Live Monitor test page connected to their own rc.10 station. The published rc.11 build includes the monitor in the operator console. One mini PC has since been updated in place to rc.11; the other test station still runs rc.10.
 - Other station status was not checked in this run. Machine, storage, runner and ticket details farther down are retained as historical context.
 
 ## Release state
 
-- Current release: **v1.0.0-rc.10** (published 2026-11-29, owner decision). Record: `docs/releases/v1.0.0-rc.10-verification.md`.
-- v1.0.0-rc.9 and rc.8 are superseded. rc.10 signed kit from source `e0319254f423f787a70e48a73f8badc01c23952d`, build run 46235579390. Details: `docs/releases/v1.0.0-rc.10-release-notes.md`.
+- Current release: **v1.0.0-rc.11** (published 2026-12-02). Record: `docs/releases/v1.0.0-rc.11-verification.md`.
+- v1.0.0-rc.10, rc.9 and rc.8 are superseded. rc.11 signed kit from source `d307041967a12defe3b1874323f001ef7f3c6f6b`, build run 46824535988. Details: `docs/releases/v1.0.0-rc.11-release-notes.md`.
 - No release, tag or station upgrade is authorized by this note. Publishing needs Scott's word "publish".
 
 ## Historical machine inventory (2026-11-15)

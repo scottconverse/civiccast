@@ -28,19 +28,19 @@ community-driven; there is no commercial support contract or SLA.
 The source manual describes current station operation, scheduling,
 output and recorded-caption settings. For an installed station, use the Help
 bundled with its release or the matching manual assets from that release page.
-rc.10 is published as a release candidate ([release notes](docs/releases/v1.0.0-rc.10-release-notes.md)). Its known issues are listed there. Source changes after publication do not update an installed station.
+rc.11 is published as a release candidate ([release notes](docs/releases/v1.0.0-rc.11-release-notes.md)). Its known issues are listed there. Source changes after publication do not update an installed station.
 For every failure, preserve the installer log and support bundle.
 
 ## Native Windows release candidate
 
 The native Windows runtime ([ADR 0021](docs/adr/0021-native-windows-runtime.md))
-is a public pre-release. The current published package is `v1.0.0-rc.10`, available
-from its [GitHub Release](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.10).
-Its [release notes](docs/releases/v1.0.0-rc.10-release-notes.md)
+is a public pre-release. The current published package is `v1.0.0-rc.11`, available
+from its [GitHub Release](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.11).
+Its [release notes](docs/releases/v1.0.0-rc.11-release-notes.md)
 identify the signed installer, verification and known issues.
 Package and installation claims must name the exact published version; source
 changes do not update an installed station. The
-[rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md)
+[rc.11 release notes](docs/releases/v1.0.0-rc.11-release-notes.md)
 contain package-specific results and boundaries. There is no dedicated,
 SLA-backed support intake for the native release candidate.
 
@@ -125,7 +125,7 @@ the evidence status and avoids treating incomplete checks as confirmed bugs.
 
 ### Retired WSL2 Support History
 
-The old WSL2 product line was a different product with its own version numbers (its `rc13` to `rc18` are not newer than this native rc.10). The following paragraph records that line only. It is not
+The old WSL2 product line was a different product with its own version numbers (its `rc13` to `rc18` are not newer than this native rc.11). The following paragraph records that line only. It is not
 installation or support guidance for the native product in this repository.
 
 `v1.0.0-rc13` was withdrawn after a genuine clean-host bootstrap failure;

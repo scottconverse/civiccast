@@ -2,7 +2,12 @@
 
 ## [Unreleased]
 
-Unpublished candidate **v1.0.0-rc.11**.
+- The native audit is clean against the 2026-12-02 scanner database. Seven new advisories (the OpenSSL QUIC stream-reassembly issue, the FFmpeg frame-pool flush issue, the leptonica `l_byteaInitFromStream` overflow, and four libxml2 reader/buffer issues) are recorded per ID in `security/native-audit-triage.json`; none is reachable in the shipped build — no component accepts QUIC streams or shares a decoder context, leptonica only sees a bounded locally-rendered BMP, and the loopback-only PostgreSQL cluster runs no XML functions.
+
+## [1.0.0-rc.11] - 2026-12-02
+
+Release candidate **v1.0.0-rc.11**, published December 2, 2026. Full notes, verification and known issues:
+`docs/releases/v1.0.0-rc.11-release-notes.md`.
 
 - **Open live monitor** on **Channels** opens a separate view of the station feeds, with independent mute, volume from 0 to 10, and captions below each video.
 - The operator manual explains the monitor and refreshes the staff API role matrix and release history.
