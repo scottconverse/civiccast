@@ -230,6 +230,26 @@ function Get-ExpectedSha256 {
   throw "No checksum available for '$FileName': not in the release manifest and the GitHub Release asset has no usable digest."
 }
 
+# A runtime pack is rebuilt for every release, so its exact byte length cannot
+# be a constant in a script that serves every tag. This upper bound still
+# refuses an implausible entry -- a decompression bomb -- before it is
+# extracted; a real Ollama pack is about 2.1 GiB.
+$script:MaxPackEntryBytes = 4294967296
+
+function Assert-OllamaZipEntry {
+  param(
+    [object[]]$Entries,
+    [string]$ExpectedName
+  )
+
+  $entries = @($Entries)
+  if ($entries.Count -ne 1) { throw 'Unexpected Ollama archive contents.' }
+  $entry = $entries[0]
+  if ($entry.FullName -cne $ExpectedName -or $entry.Length -le 0 -or $entry.Length -gt $script:MaxPackEntryBytes) {
+    throw 'Unexpected Ollama archive contents.'
+  }
+}
+
 function Assert-Sha256 {
   param(
     [string]$Path,
@@ -505,8 +525,9 @@ if ($AssetSet -eq "NativeCandidate") {
     foreach ($name in $runtimeNames) {
       if (-not $sums.ContainsKey($name)) { throw "Missing runtime checksum: $name" }
       $packPath = Join-Path $packRoot $name
-      if ((Test-Path -LiteralPath $packPath) -and $name -eq 'native-ollama-runtime.ccpack' -and (Get-Item -LiteralPath $packPath).Length -eq 2249822889) {
-        Assert-Sha256 -Path $packPath -ExpectedHash $sums[$name]
+      if ($name -eq 'native-ollama-runtime.ccpack' -and (Test-Path -LiteralPath $packPath) -and
+          ((Get-FileHash -Algorithm SHA256 -LiteralPath $packPath).Hash.ToLowerInvariant() -eq $sums[$name].ToLowerInvariant())) {
+        Write-Step "Reusing verified $packPath"
         continue
       }
       if ($name -eq 'native-ollama-runtime.ccpack' -and @($release.assets | Where-Object { $_.name -eq $name }).Count -eq 0) {
@@ -518,7 +539,7 @@ if ($AssetSet -eq "NativeCandidate") {
         Add-Type -AssemblyName System.IO.Compression.FileSystem
         $zip = [IO.Compression.ZipFile]::OpenRead($zipPath)
         try {
-          if ($zip.Entries.Count -ne 1 -or $zip.Entries[0].FullName -cne $name -or $zip.Entries[0].Length -ne 2249822889) { throw 'Unexpected Ollama archive contents.' }
+          Assert-OllamaZipEntry -Entries $zip.Entries -ExpectedName $name
           $extracted = $packPath + '.extracting'
           try {
             [IO.Compression.ZipFileExtensions]::ExtractToFile($zip.Entries[0], $extracted, $true)
