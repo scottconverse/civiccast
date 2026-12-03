@@ -38,15 +38,15 @@ This whole document is historical (retired WSL2 line). For the native line
 this repository ships, read [START-HERE](../tester/START-HERE.md),
 [INSTALL-WINDOWS.md](../../INSTALL-WINDOWS.md), and
 [Windows Release Trust And Verification](../install/windows-release-trust.md)
-instead -- they carry the latest published `v1.0.0-rc.11` release guidance.
-The [RC11 verification record](../releases/v1.0.0-rc.11-verification.md)
+instead -- they carry the latest published `v1.0.0` release guidance.
+The [1.0.0 verification record](../releases/v1.0.0-verification.md)
 is the current package record for this native line. The historical native
 release identities below remain background only.
 
 The supported minimum for the native line is **32 GB of RAM**, with a processor
 whose integrated graphics are enough; no separate graphics card is required. A
-16 GB machine is below the minimum. The [rc.11 release notes](../releases/v1.0.0-rc.11-release-notes.md)
-carry the candidate's soak evidence and open items.
+16 GB machine is below the minimum. The [1.0.0 release notes](../releases/v1.0.0-release-notes.md)
+carry the release's soak evidence and open items.
 
 ## Historical: Installer Status (retired WSL2 line)
 

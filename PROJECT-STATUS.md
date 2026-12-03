@@ -10,16 +10,16 @@
 > are historical Beta 10 audit records; the linked Beta 11 inventory is a dated
 > source audit, not the current defect list.
 
-## Current release: RC11
+## Current release: 1.0.0
 
-v1.0.0-rc.11 is the current published native Windows package, published
-2026-12-02. It adds the operator Live Monitor, refreshes the manual and in-app
+v1.0.0 is the current published native Windows package, published
+2026-12-03. It adds the operator Live Monitor, refreshes the manual and in-app
 Help, and clears the security scan. It carries the rc.10 and rc.9 program
 forward: rc.9 stopped the cable output crashing on a future-dated closing frame,
 preferred the Media Foundation H.264 encoder, let the stall watchdog see a cable
 feed with audio but no video, and added the station logo control. The minimum
 machine is 32 GB of RAM.
-Its signed package and scoped checks are in the [RC11 record](docs/releases/v1.0.0-rc.11-verification.md); the [RC11 release notes](docs/releases/v1.0.0-rc.11-release-notes.md) list known issues. RC10, RC9, RC8, RC7, RC6, RC5, Beta 20 and Beta 19 remain historical.
+Its signed package and scoped checks are in the [1.0.0 record](docs/releases/v1.0.0-verification.md); the [1.0.0 release notes](docs/releases/v1.0.0-release-notes.md) list known issues. RC11, RC10, RC9, RC8, RC7, RC6, RC5, Beta 20 and Beta 19 remain historical.
 
 ## Historical Beta 17 release
 

@@ -3,9 +3,9 @@
 CivicCast brings station scheduling, channel playout, meeting recording,
 caption review, and resident publication into one native Windows system.
 
-## Current release state (December 2, 2026)
+## Current release state (December 3, 2026)
 
-- Published: [v1.0.0-rc.11](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.11) (December 2, 2026). Its [verification record](releases/v1.0.0-rc.11-verification.md) documents the package and its [release notes](releases/v1.0.0-rc.11-release-notes.md) list the changes and the station check. It is a release candidate, not a 48-hour soak. Release candidates rc.1 to rc.10 came out between October 30 and November 29, 2026.
+- Published: [v1.0.0](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0) (December 3, 2026). Its [verification record](releases/v1.0.0-verification.md) documents the package and its [release notes](releases/v1.0.0-release-notes.md) list the changes and the station check. It has the same product code as 1.0.0-rc.11, which ran 24 hours on two stations; this exact installer was not installed on a station before release. Release candidates rc.1 to rc.11 came out between October 30 and December 2, 2026.
 - The Beta releases below are history.
 
 ## Sprint 6 source work shipped in Beta 20
@@ -73,8 +73,8 @@ is not a Beta 15 field result or Beta 16 package qualification.
 
 ## Roadmap ownership and evidence
 
-The owner sets implementation and release scope. The [v1.0.0-rc.11 verification
-record](releases/v1.0.0-rc.11-verification.md) documents the current package. The [Beta 20 verification
+The owner sets implementation and release scope. The [v1.0.0 verification
+record](releases/v1.0.0-verification.md) documents the current package. The [Beta 20 verification
 record](releases/v1.0.0-beta.20-verification.md) documents the last Beta package. The [Beta 15 verification record](releases/v1.0.0-beta.15-verification.md) documents that older package's exact
 identity and installation observations. The [Beta 17 deferred
 backlog](ops/beta17-deferred.md) cites the separate Beta 15 R9 field report and

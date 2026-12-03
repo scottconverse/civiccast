@@ -1350,8 +1350,8 @@ This reference is maintained in `docs/technical-ops-reference.md`. The user-faci
 ## Published package evidence and historical release identity
 
 This reference describes CivicCast `1.0.0`, the source edition. The current
-published package is `1.0.0-rc.11` (published December 2, 2026); it adds the
-operator Live Monitor and refreshes the manual. The [RC11 verification record](releases/v1.0.0-rc.11-verification.md)
+published package is `1.0.0` (published December 3, 2026); it has the same
+product code as 1.0.0-rc.11 and includes the operator Live Monitor and the refreshed manual. The [1.0.0 verification record](releases/v1.0.0-verification.md)
 identifies the signed published package and its scoped checks. The [Beta 20 verification record](releases/v1.0.0-beta.20-verification.md)
 and the [Beta 19 verification record](releases/v1.0.0-beta.19-verification.md)
 remain historical. Earlier results remain tied to their own release records.

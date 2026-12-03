@@ -1,19 +1,19 @@
-# CURRENT — Halo coordinator (2026-12-02)
+# CURRENT — Halo coordinator (2026-12-03)
 
-## Checked December 2, 2026
+## Checked December 3, 2026
 
-- Both test stations run v1.0.0-rc.11 with the published signed installer. The mini PC (64 GB RAM, AMD integrated graphics) was updated in place from rc.10 at 01:03. The desktop PC with the NVIDIA RTX 5060 Ti was updated in place from rc.10 at about 09:13. Both run rc.11 since then.
-- A 24-hour measured run on rc.11 is in progress on both stations. It ends at 01:03 and 09:13 on December 3. It is in progress; result not yet recorded.
+- Both test stations run v1.0.0-rc.11 (the same product code as v1.0.0) with the published signed installer. The mini PC (64 GB RAM, AMD integrated graphics) was updated in place from rc.10 at 01:03. The desktop PC with the NVIDIA RTX 5060 Ti was updated in place from rc.10 at about 09:13. Both run rc.11 since then.
+- Both stations completed a 24-hour measured run on rc.11 with no restart after start-up. Results are in the [1.0.0 verification record](../releases/v1.0.0-verification.md). The exact 1.0.0 installer was not installed on a station before release (owner decision, December 3).
 - A clean third PC (desktop with an NVIDIA RTX 5070 Ti, no CivicCast before) passed a silent clean install, a silent uninstall, an install with the README download command over the kept data folder, one hour of three channels with real video (70 health checks, all healthy and on air, 0 ERROR lines), and an uninstall with its normal window. It was cleaned afterwards and is not a station.
-- Known small issues are listed in the [rc.11 verification record](../releases/v1.0.0-rc.11-verification.md).
+- Known small issues are listed in the [1.0.0 verification record](../releases/v1.0.0-verification.md).
 - Earlier evidence: the 5060 Ti and Beelink completed their rc.10 clean installs and 24-hour soaks (19:16 and 20:32 Mountain on December 1). See the [rc.10 soak report](../evidence/rc10-soak-2026-12-01/SOAK-REPORT.md).
 - Other station status was not checked in this run. Machine, storage, runner and ticket details farther down are retained as historical context.
 
 ## Release state
 
-- Current release: **v1.0.0-rc.11** (published 2026-12-02). Record: `docs/releases/v1.0.0-rc.11-verification.md`.
-- The source tree reports version 1.0.0 (unpublished, same code as rc.11). It is not a public release and does not replace the published rc.11 downloads.
-- v1.0.0-rc.10, rc.9 and rc.8 are superseded. rc.11 signed kit from source `d307041967a12defe3b1874323f001ef7f3c6f6b`, build run 46824535988. Details: `docs/releases/v1.0.0-rc.11-release-notes.md`.
+- Current release: **v1.0.0** (published 2026-12-03). Record: `docs/releases/v1.0.0-verification.md`.
+- v1.0.0 has the same product code as rc.11; only the version stamp, the download helper and the records changed. The exact 1.0.0 installer was not installed on a station before release (owner decision, December 3).
+- v1.0.0-rc.11, rc.10, rc.9 and rc.8 are superseded. v1.0.0 signed kit from source `184f338968c7e35db4dc5db22f952f4644b6f7c5`, build run 47042598545. Details: `docs/releases/v1.0.0-release-notes.md`.
 - No release, tag or station upgrade is authorized by this note. Publishing needs Scott's word "publish".
 
 ## Historical machine inventory (2026-11-15)
