@@ -71,27 +71,6 @@ It replaces [`v1.0.0-rc.11`](https://github.com/scottconverse/civiccast/releases
 Windows 11 is the verified platform. Source changes after publication do not
 update an installed station.
 
-What rc.9 to rc.11 changed, in plain words:
-
-- **The cable output no longer crashes** when a stream ends with a future-dated
-  closing frame. The cable output stream now guards against it.
-- **Automatic H.264 encoding prefers the Media Foundation encoder** over
-  `nvh264enc`.
-- **The stall watchdog now sees a cable feed that has audio but no video.**
-- **An operator can put a station logo on air.** Upload a PNG or JPEG on the
-  **Channels** page.
-- **The FFmpeg runtime is newer**, and the native vulnerability audit is clean
-  on the rc.10 build against the November 29, 2026 scanner database, apart from
-  the open OpenSSL advisory described in the
-  [rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md).
-- **rc.10 itself only refreshed the manual and in-app Help.** The other items
-  above are rc.9 program changes, which rc.10 carries unchanged.
-- **The new Live Monitor shows all the feeds together.** **Channels → Open live
-  monitor** opens a separate view of every configured channel, with independent
-  mute, volume from 0 to 10 and captions below each video (rc.11).
-- **The rc.11 security scan is clean**, apart from the open advisories listed in
-  its release notes.
-
 The smallest supported machine is still **32 GB of RAM**. A processor with
 integrated graphics is enough; no separate graphics card is required. A 16 GB
 machine is **below the minimum and is not a supported configuration**.
@@ -235,7 +214,7 @@ CivicCast can consume the selected shared connector and retain structured items 
 
 ## Documentation
 
-- [Documentation Index](docs/index.html)
+- [Documentation website](https://scottconverse.github.io/civiccast/)
 - [User Manual](docs/USER-MANUAL.md)
 - [FAQ](FAQ.md)
 - [Operator Language Guide](docs/operator-language-guide.md)
@@ -254,6 +233,27 @@ Conventional Commits are required.
 
 Older packages and evidence, newest first. They are kept as history; for a new
 station, install the current published package above.
+
+What rc.9 to rc.11 changed, in plain words:
+
+- **The cable output no longer crashes** when a stream ends with a future-dated
+  closing frame. The cable output stream now guards against it.
+- **Automatic H.264 encoding prefers the Media Foundation encoder** over
+  `nvh264enc`.
+- **The stall watchdog now sees a cable feed that has audio but no video.**
+- **An operator can put a station logo on air.** Upload a PNG or JPEG on the
+  **Channels** page.
+- **The FFmpeg runtime is newer**, and the native vulnerability audit is clean
+  on the rc.10 build against the November 29, 2026 scanner database, apart from
+  the open OpenSSL advisory described in the
+  [rc.10 release notes](docs/releases/v1.0.0-rc.10-release-notes.md).
+- **rc.10 itself only refreshed the manual and in-app Help.** The other items
+  above are rc.9 program changes, which rc.10 carries unchanged.
+- **The new Live Monitor shows all the feeds together.** **Channels → Open live
+  monitor** opens a separate view of every configured channel, with independent
+  mute, volume from 0 to 10 and captions below each video (rc.11).
+- **The rc.11 security scan is clean**, apart from the open advisories listed in
+  its release notes.
 
 ### rc.11
 
