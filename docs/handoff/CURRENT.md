@@ -2,8 +2,8 @@
 
 ## Checked December 3, 2026
 
-- Both test stations run v1.0.0-rc.11 (the same product code as v1.0.0) with the published signed installer. The mini PC (64 GB RAM, AMD integrated graphics) was updated in place from rc.10 at 01:03. The desktop PC with the NVIDIA RTX 5060 Ti was updated in place from rc.10 at about 09:13. Both run rc.11 since then.
-- Both stations completed a 24-hour measured run on rc.11 with no restart after start-up. Results are in the [1.0.0 verification record](../releases/v1.0.0-verification.md). The exact 1.0.0 installer was not installed on a station before release (owner decision, December 3).
+- Both test stations run v1.0.0-rc.11 (the same server code as v1.0.0, before the Live Monitor fix) with the published signed installer. The mini PC (64 GB RAM, AMD integrated graphics) was updated in place from rc.10 at 01:03. The desktop PC with the NVIDIA RTX 5060 Ti was updated in place from rc.10 at about 09:13. Both run rc.11 since then.
+- Both stations completed a 24-hour measured run on rc.11 with no restart after start-up. Results are in the [1.0.0 verification record](../releases/v1.0.0-verification.md). A clean install and an update over rc.11 passed on two stations using the first 1.0.0 build on December 3; the re-published 1.0.0 build was hash-checked and signature-checked.
 - A clean third PC (desktop with an NVIDIA RTX 5070 Ti, no CivicCast before) passed a silent clean install, a silent uninstall, an install with the README download command over the kept data folder, one hour of three channels with real video (70 health checks, all healthy and on air, 0 ERROR lines), and an uninstall with its normal window. It was cleaned afterwards and is not a station.
 - Known small issues are listed in the [1.0.0 verification record](../releases/v1.0.0-verification.md).
 - Earlier evidence: the 5060 Ti and Beelink completed their rc.10 clean installs and 24-hour soaks (19:16 and 20:32 Mountain on December 1). See the [rc.10 soak report](../evidence/rc10-soak-2026-12-01/SOAK-REPORT.md).
@@ -12,8 +12,8 @@
 ## Release state
 
 - Current release: **v1.0.0** (published 2026-12-03). Record: `docs/releases/v1.0.0-verification.md`.
-- v1.0.0 has the same product code as rc.11; only the version stamp, the download helper and the records changed. The exact 1.0.0 installer was not installed on a station before release (owner decision, December 3).
-- v1.0.0-rc.11, rc.10, rc.9 and rc.8 are superseded. v1.0.0 signed kit from source `184f338968c7e35db4dc5db22f952f4644b6f7c5`, build run 47042598545. Details: `docs/releases/v1.0.0-release-notes.md`.
+- v1.0.0 has the same server code as rc.11 plus the Live Monitor fix; the version stamp, the download helper and the records also changed. The first 1.0.0 build passed a clean install and an update over rc.11 on two stations on December 3; the owner then re-published 1.0.0 at 22:11 UTC with the Live Monitor fix, and the rebuilt installer was hash-checked and signature-checked. setup.exe SHA-256 `d8ca1cf5f0024abf7b02f3bc3f3aecfcf34e3546a3d5d0026a75cb16986a109f`, 261,705,304 bytes.
+- v1.0.0-rc.11, rc.10, rc.9 and rc.8 are superseded. v1.0.0 signed kit from source `bb6bbd35778f4da1a7c95767fcf4304212472ee3`, build run 47198355468. Details: `docs/releases/v1.0.0-release-notes.md`.
 - No release, tag or station upgrade is authorized by this note. Publishing needs Scott's word "publish".
 
 ## Historical machine inventory (2026-11-15)

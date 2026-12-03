@@ -52,9 +52,10 @@ not scratch.
 
 ## Release identity
 
-v1.0.0 is the current public release, published 2026-12-03 as the final
-GitHub release (not a pre-release). Its signed installer was built from
-source 184f3389; the tag target is 184f3389. See the [1.0.0 verification
+v1.0.0 is the current public release, re-published 2026-12-03 22:11 UTC as the
+final GitHub release (not a pre-release) after the first build was replaced for
+its frozen operator Live Monitor. Its signed installer was built from source
+bb6bbd35; the tag target is bb6bbd35. See the [1.0.0 verification
 record](docs/releases/v1.0.0-verification.md) for the exact package and
 its scoped checks.
 

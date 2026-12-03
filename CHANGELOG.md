@@ -2,14 +2,16 @@
 
 ## [Unreleased]
 
-- The operator Live Monitor now reconnects a channel whose video stops moving, instead of showing a frozen picture until the page is reloaded.
-
 ## [1.0.0] - 2026-12-03
 
-Release **v1.0.0**, published December 3, 2026. It has the same product code as 1.0.0-rc.11; this release sets the version stamp to 1.0.0 and updates the download helper and the records. Full notes, verification and known issues:
+Release **v1.0.0**, published December 3, 2026. It has the same server code as 1.0.0-rc.11, plus the Live Monitor fix; this release sets the version stamp to 1.0.0 and updates the download helper and the records. Full notes, verification and known issues:
 `docs/releases/v1.0.0-release-notes.md`.
 
-- Version set to 1.0.0. Same code as 1.0.0-rc.11; no functional change.
+- The operator Live Monitor now reconnects a channel whose video stops moving, instead of showing a frozen picture until the page is reloaded.
+
+- Version set to 1.0.0. Same server code as 1.0.0-rc.11, plus the Live Monitor fix.
+
+- v1.0.0 was re-published on December 3, 2026: the first 1.0.0 build was deleted and replaced by this one at 22:11 UTC because its operator Live Monitor froze. The first build had passed a clean install and an update over rc.11 on two stations; this rebuilt installer was hash-checked and signature-checked.
 
 - The rc.11 records were corrected: the station update caused three channel restarts (not one), the QUIC triage entries for CVE-2026-107494 and CVE-2026-124709 now state the libssl `OSSL_QUIC` strings truthfully, the release-truth note names the replaced download helper source, and "72 verified hashes" now reads "72 hash check lines".
 

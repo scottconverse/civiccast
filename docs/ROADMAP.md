@@ -5,7 +5,7 @@ caption review, and resident publication into one native Windows system.
 
 ## Current release state (December 3, 2026)
 
-- Published: [v1.0.0](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0) (December 3, 2026). Its [verification record](releases/v1.0.0-verification.md) documents the package and its [release notes](releases/v1.0.0-release-notes.md) list the changes and the station check. It has the same product code as 1.0.0-rc.11, which ran 24 hours on two stations; this exact installer was not installed on a station before release. Release candidates rc.1 to rc.11 came out between October 30 and December 2, 2026.
+- Published: [v1.0.0](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0) (December 3, 2026). Its [verification record](releases/v1.0.0-verification.md) documents the package and its [release notes](releases/v1.0.0-release-notes.md) list the changes and the station check. It has the same server code as 1.0.0-rc.11, which ran 24 hours on two stations, plus a fix for a frozen Live Monitor video. The first 1.0.0 build passed a clean install and an update over rc.11 on two stations on December 3, 2026; the owner then re-published 1.0.0 at 22:11 UTC with this fix, and the rebuilt installer was hash-checked and signature-checked. Release candidates rc.1 to rc.11 came out between October 30 and December 2, 2026.
 - The Beta releases below are history.
 
 ## Sprint 6 source work shipped in Beta 20

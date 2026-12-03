@@ -55,15 +55,18 @@ setup admin, meeting operator, records clerk, publish operator and support admin
 
 [`v1.0.0`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0)
 is the current published native Windows release (published December 3, 2026). It
-is the final 1.0.0 release, not a release candidate. It has the same product code
-as 1.0.0-rc.11, which ran 24 hours on two stations; this release changes the
-version stamp, the download helper and the records.
-Its source tag and the signed artifacts are commit `184f3389`; the build run was
-47042598545. The signed `setup.exe` has SHA-256
-`c119047e0197506b0895c72d37f8c63b7cded8b7aa8f4e88f2ed769fe1dec0f4`
-and a valid Authenticode signature. This exact installer was built, signed and
-hash-checked, but by the owner's decision on December 3, 2026 it was not
-installed on a station before release. The
+is the final 1.0.0 release, not a release candidate. It has the same server code
+as 1.0.0-rc.11, which ran 24 hours on two stations, plus a fix that reconnects a
+frozen Live Monitor video; this release also sets the version stamp, the download
+helper and the records.
+Its source tag and the signed artifacts are commit `bb6bbd35`; the build run was
+47198355468. The signed `setup.exe` (261,705,304 bytes) has SHA-256
+`d8ca1cf5f0024abf7b02f3bc3f3aecfcf34e3546a3d5d0026a75cb16986a109f`
+and a valid Authenticode signature. The first 1.0.0 build passed a clean install
+and an update over rc.11 on two stations on December 3, 2026; the owner then
+re-published 1.0.0 with this Live Monitor fix at 22:11 UTC, and this rebuilt
+installer was hash-checked and signature-checked, though its install was not
+repeated on a station before release. The
 [1.0.0 release notes](docs/releases/v1.0.0-release-notes.md) identify the package and its known issues; the
 [1.0.0 verification record](docs/releases/v1.0.0-verification.md) lists the checks behind it.
 It replaces [`v1.0.0-rc.11`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.11)
@@ -75,12 +78,12 @@ The smallest supported machine is still **32 GB of RAM**. A processor with
 integrated graphics is enough; no separate graphics card is required. A 16 GB
 machine is **below the minimum and is not a supported configuration**.
 
-The same product code as this release ran 24 hours on two stations with no
-restart after start-up: a mini PC with 64 GB of RAM and AMD integrated graphics,
-and a desktop with an NVIDIA RTX 5060 Ti. Both had been updated in place from
-rc.10 to rc.11 and stayed on the air for all 1440 minutes with slate 0 and no
-video stalls after start-up. This exact 1.0.0 installer was not installed on a
-station before release. No Intel integrated-graphics station was tested. The
+The same server code as this release, before the Live Monitor fix, ran 24 hours
+on two stations with no restart after start-up: a mini PC with 64 GB of RAM and AMD
+integrated graphics, and a desktop with an NVIDIA RTX 5060 Ti. Both had been
+updated in place from rc.10 to rc.11 and stayed on the air for all 1440 minutes
+with slate 0 and no video stalls after start-up. No Intel integrated-graphics
+station was tested. The
 [1.0.0 release notes](docs/releases/v1.0.0-release-notes.md)
 list the full results, the known issues and the open advisories.
 
