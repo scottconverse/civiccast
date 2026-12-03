@@ -39,10 +39,15 @@ function ChannelMonitor({ channel }: { channel: Channel }) {
     let stopped = false
     let player: Hls | undefined
     let retry: number | undefined
+    let lastTime = element.currentTime
+    let lastProgressAt = Date.now()
     const source = `/media/live/${id}/playlist.m3u8`
     function connect() {
       if (stopped || !element) return
       player?.destroy()
+      player = undefined
+      lastTime = element.currentTime
+      lastProgressAt = Date.now()
       setPlayback('Connecting video…')
       if (Hls.isSupported()) {
         player = new Hls()
@@ -76,8 +81,28 @@ function ChannelMonitor({ channel }: { channel: Channel }) {
         void element.play().catch(() => { if (!stopped) { setNeedsPlay(true); setPlayback('Video paused — select Play video.') } })
       }
     }, 5000)
+    // A player can report "playing" while the picture is frozen: hls.js may
+    // report only a non-fatal stall, and the live edge can drift away without
+    // an error. Watch the media clock and reconnect when it stops advancing.
+    const watchdog = window.setInterval(() => {
+      if (stopped) return
+      const now = Date.now()
+      const edge = player?.liveSyncPosition
+      if (typeof edge === 'number' && !element.paused && edge - element.currentTime > 30) {
+        try { element.currentTime = edge } catch { /* the player will reconnect if it cannot seek */ }
+        lastTime = edge
+        lastProgressAt = now
+        return
+      }
+      if (element.currentTime - lastTime >= 0.5) { lastTime = element.currentTime; lastProgressAt = now; return }
+      if (element.paused) { lastTime = element.currentTime; lastProgressAt = now; return }
+      if (now - lastProgressAt >= 15000) {
+        connect()
+        setPlayback('Video stalled; reconnecting…')
+      }
+    }, 5000)
     return () => {
-      stopped = true; window.clearTimeout(retry); window.clearInterval(resume); player?.destroy()
+      stopped = true; window.clearTimeout(retry); window.clearInterval(resume); window.clearInterval(watchdog); player?.destroy()
       element.removeEventListener('playing', playing); element.removeEventListener('waiting', waiting); element.removeEventListener('error', error)
       element.removeAttribute('src'); element.load()
     }
