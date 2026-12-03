@@ -1,16 +1,16 @@
 {
   "source": "docs/USER-MANUAL.md",
-  "source_sha256": "5b0437c6e567df7df988cfdcb4c0c2fbfab1757b6dd42fe9614aa9a05f0aad71",
+  "source_sha256": "378648dadf0cb3101bce95e5e1866121f2b7c691de38ca3f225169672c979ccb",
   "artifacts": [
     {
       "path": "docs/USER-MANUAL.pdf",
-      "sha256": "3ede9bca4fa369eece668a5c971c50c50864de3a04d14a005b120c42636a1d6b",
-      "size_bytes": 7358986
+      "sha256": "31163e3d9036f5df52a4bf5103c702e91fb0d118c0f4b7dd47439aa3dfcd26e7",
+      "size_bytes": 7350150
     },
     {
       "path": "docs/USER-MANUAL.docx",
-      "sha256": "5970fdd686ca3973bcfbc658ff449604366045326fc9846237aa7a0c248ea8e3",
-      "size_bytes": 5669470
+      "sha256": "c0a2975848817ad1eaee9a161d3ba6fed15d19fdf24161cc8d3f86322c2d792e",
+      "size_bytes": 5669572
     }
   ]
 }

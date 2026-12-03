@@ -3,7 +3,7 @@
 > **Historical prompt:** This is for the Beta 5 kit and its former ports and
 > interface. Do not use it as a current test procedure for the published
 > release. Follow the current owner-authorized handoff, [tester start page](tester/START-HERE.md),
-> and [RC11 verification record](releases/v1.0.0-rc.11-verification.md).
+> and [1.0.0 verification record](releases/v1.0.0-verification.md).
 > The old run duration and instructions below are preserved as a dated artifact.
 
 

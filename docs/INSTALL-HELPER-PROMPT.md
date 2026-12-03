@@ -2,9 +2,9 @@
 
 Use this guide only for an owner-authorized Windows beta field test. It is
 candidate-neutral: the tester handoff and release verification record identify
-the approved installer and procedure. v1.0.0-rc.11 is the current public
+the approved installer and procedure. v1.0.0 is the current public
 pre-release, published 2026-11-29 from signed source e0319254f423f787a70e48a73f8badc01c23952d (tag target
-d307041967a12defe3b1874323f001ef7f3c6f6b). See the [RC11 verification record](releases/v1.0.0-rc.11-verification.md)
+184f338968c7e35db4dc5db22f952f4644b6f7c5). See the [1.0.0 verification record](releases/v1.0.0-verification.md)
 for its exact package identity and scoped checks. This guide does not itself
 authorize an installation, upgrade, release or station cutover.
 

@@ -42,7 +42,10 @@ _RELEASE_TRUTH = yaml.safe_load(
     (REPO_ROOT / "docs" / "releases" / "release-truth.yaml").read_text(encoding="utf-8")
 )
 CURRENT_TAG = _RELEASE_TRUTH["current"]
-_CURRENT_MATCH = re.fullmatch(r"v1\.0\.0-(beta|rc)\.(\d+)", CURRENT_TAG)
+# Matches a prerelease (v1.0.0-rc.11, v1.0.0-beta.20) or the final release
+# (v1.0.0). The final release supersedes every published beta and rc, so the
+# guard still checks the complete earlier beta range below.
+_CURRENT_MATCH = re.fullmatch(r"v1\.0\.0(?:-(beta|rc)\.(\d+))?", CURRENT_TAG)
 assert _CURRENT_MATCH is not None, f"Update release posture guard for {CURRENT_TAG}"
 # RC publication supersedes every published beta. Keep checking the complete
 # earlier beta range instead of failing during collection on the new tag shape.

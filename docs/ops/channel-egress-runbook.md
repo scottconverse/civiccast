@@ -221,7 +221,7 @@ or clear evidence and must not call it EAS proof.
 
 ## Running Three Channels On One Box
 
-v1.0.0-rc.11 adds a browser view for all configured
+1.0.0 adds a browser view for all configured
 channels. See [View all channels](../meeting-operator-guide.md#view-all-channels).
 Use the receiver checks below to verify cable or other outgoing feeds.
 

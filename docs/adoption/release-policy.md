@@ -1,8 +1,8 @@
 # CivicCast Release Policy
 
-> **Release state:** [v1.0.0-rc.11](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.11)
-> is the current published GitHub pre-release. Its
-> [verification record](../releases/v1.0.0-rc.11-verification.md) describes
+> **Release state:** [v1.0.0](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0)
+> is the current published GitHub release. Its
+> [verification record](../releases/v1.0.0-verification.md) describes
 > the exact public package and its evidence limitations; an owner-held
 > corrected candidate does not replace the published package until publication.
 >

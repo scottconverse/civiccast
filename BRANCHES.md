@@ -52,10 +52,10 @@ not scratch.
 
 ## Release identity
 
-v1.0.0-rc.11 is the current public release, published 2026-12-02 as a
-GitHub pre-release (not a production release). Its signed installer was built from
-source d3070419; the tag target is d3070419. See the [RC11 verification
-record](docs/releases/v1.0.0-rc.11-verification.md) for the exact package and
+v1.0.0 is the current public release, published 2026-12-03 as the final
+GitHub release (not a pre-release). Its signed installer was built from
+source 184f3389; the tag target is 184f3389. See the [1.0.0 verification
+record](docs/releases/v1.0.0-verification.md) for the exact package and
 its scoped checks.
 
 RC10, RC9, RC8, RC7, RC6, RC5, Beta 20 and earlier releases are superseded; Beta 8 and Beta 9 were never

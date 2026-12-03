@@ -2,7 +2,10 @@
 
 ## [Unreleased]
 
-Unpublished candidate **v1.0.0**.
+## [1.0.0] - 2026-12-03
+
+Release **v1.0.0**, published December 3, 2026. It has the same product code as 1.0.0-rc.11; this release sets the version stamp to 1.0.0 and updates the download helper and the records. Full notes, verification and known issues:
+`docs/releases/v1.0.0-release-notes.md`.
 
 - Version set to 1.0.0. Same code as 1.0.0-rc.11; no functional change.
 

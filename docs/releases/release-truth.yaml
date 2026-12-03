@@ -21,7 +21,7 @@ schema_version: 1
 repository: scottconverse/civiccast
 
 # The tag that public surfaces may present as the current install target.
-current: v1.0.0-rc.11
+current: v1.0.0
 # Live tags matching these regexes predate this manifest and are exempt from
 # per-entry listing (they remain visible on GitHub as history). Anything else
 # unlisted is drift.
@@ -37,10 +37,15 @@ historical_unlisted_patterns:
   - '^v4\.0\.0-rc\.'
 
 entries:
-  - tag: v1.0.0-rc.11
+  - tag: v1.0.0
     status: current
     notes: >-
-      Published by publish_beta_candidate.py, artifact source d307041967a12defe3b1874323f001ef7f3c6f6b, tag target d307041967a12defe3b1874323f001ef7f3c6f6b, build run 46824535988. On December 2, 2026 the download helper asset and `SHA256SUMS.txt` were replaced; the helper now comes from main commit 29819d5cb5a25f47c37ccf5be2161d1ebbe4f0af (pull request 416); no other asset changed. The publisher's formal physical-host consumer receipt was not produced; installer hash, version, signature and manual checks passed; this exact signed installer was installed on two stations (in-place updates from rc.10, both running rc.11 since); the first was checked for health, three real channels, captions, cable output and the live monitor; a separate clean PC passed a silent clean install, an install with the README download command over the kept data folder, one hour of three channels with real video, and both uninstall paths. A 24-hour measured run on both stations is in progress; result not recorded. Known small issues are listed in the verification record. See docs/releases/v1.0.0-rc.11-verification.md. Gate A not run.
+      Published 2026-12-03 16:44:47 UTC as the final native Windows release (26 assets, not a pre-release, marked Latest). Artifact producer commit and tag target 184f338968c7e35db4dc5db22f952f4644b6f7c5, build run 47042598545. Same product code as v1.0.0-rc.11; only the version stamp, the download helper and the records changed. The exact signed 1.0.0 installer (261,705,536 bytes, SHA-256 c119047e0197506b0895c72d37f8c63b7cded8b7aa8f4e88f2ed769fe1dec0f4, Authenticode Valid, publisher Scott Converse, timestamped) was built, signed and hash-checked; by owner decision on December 3, 2026 it was not installed on a station before release. The same product code as rc.11 ran a 24-hour measured run on two stations with no restart after start-up. See docs/releases/v1.0.0-verification.md. Gate A not run.
+  - tag: v1.0.0-rc.11
+    status: superseded
+    superseded_by: v1.0.0
+    notes: >-
+      Published by publish_beta_candidate.py, artifact source d307041967a12defe3b1874323f001ef7f3c6f6b, tag target d307041967a12defe3b1874323f001ef7f3c6f6b, build run 46824535988. On December 2, 2026 the download helper asset and `SHA256SUMS.txt` were replaced; the helper now comes from main commit 29819d5cb5a25f47c37ccf5be2161d1ebbe4f0af (pull request 416); no other asset changed. The publisher's formal physical-host consumer receipt was not produced; installer hash, version, signature and manual checks passed; this exact signed installer was installed on two stations (in-place updates from rc.10, both running rc.11 since); the first was checked for health, three real channels, captions, cable output and the live monitor; a separate clean PC passed a silent clean install, an install with the README download command over the kept data folder, one hour of three channels with real video, and both uninstall paths. A 24-hour measured run on both stations passed: no restart after start-up, all three channels on air in all 1440 minutes, slate 0 and no video stalls after start-up. Known small issues are listed in the verification record. See docs/releases/v1.0.0-rc.11-verification.md. Gate A not run.
   - tag: v1.0.0-rc.10
     status: superseded
     superseded_by: v1.0.0-rc.11
