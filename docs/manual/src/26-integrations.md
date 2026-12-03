@@ -461,7 +461,7 @@ Other things worth reading with a token: `GET /api/staff/runtime-safe-to-air`, `
 
 ## Package status and verification
 
-This chapter describes the v1.0.0-rc.11 edition. Use the verification record that matches the installed package. The [rc.10 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-verification.md) is for rc.10; the [Beta 20 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md) and [Beta 18 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) remain historical. Commission each external service and headend for the station's actual configuration.
+This chapter describes the v1.0.0 edition. Use the verification record that matches the installed package. The [rc.10 verification record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.10-verification.md) is for rc.10; the [Beta 20 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.20-verification.md) and [Beta 18 record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-beta.18-verification.md) remain historical. Commission each external service and headend for the station's actual configuration.
 
 ## Related
 

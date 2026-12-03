@@ -51,6 +51,13 @@ setup admin, meeting operator, records clerk, publish operator and support admin
   (ActivityPub, off by default) lets Mastodon and similar services follow the
   station and see each new published meeting.
 
+## Unpublished source candidate
+
+`v1.0.0` is an unpublished candidate and is not available as a public release.
+Its program is the same as the published v1.0.0-rc.11 package; this version sets
+the name to the final 1.0.0 with no functional change. Source changes do not
+update an installed station or replace the published downloads below.
+
 ## Current published package
 
 [`v1.0.0-rc.11`](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0-rc.11)

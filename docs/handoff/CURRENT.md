@@ -1,14 +1,18 @@
-# CURRENT — Halo coordinator (2026-12-01)
+# CURRENT — Halo coordinator (2026-12-02)
 
-## Checked December 1, 2026
+## Checked December 2, 2026
 
-- The 5060 Ti and Beelink run clean installs of the signed v1.0.0-rc.10 build. Both were healthy with three real video feeds at the December 1 check. The 5060 Ti completed its 24-hour measured soak at 19:16 Mountain and the Beelink at 20:32. See the [rc.10 soak report](../evidence/rc10-soak-2026-12-01/SOAK-REPORT.md).
-- Both PCs have a separate Live Monitor test page connected to their own rc.10 station. The published rc.11 build includes the monitor in the operator console. One mini PC has since been updated in place to rc.11; the other test station still runs rc.10.
+- Both test stations run v1.0.0-rc.11 with the published signed installer. The mini PC (64 GB RAM, AMD integrated graphics) was updated in place from rc.10 at 01:03. The desktop PC with the NVIDIA RTX 5060 Ti was updated in place from rc.10 at about 09:13. Both run rc.11 since then.
+- A 24-hour measured run on rc.11 is in progress on both stations. It ends at 01:03 and 09:13 on December 3. It is in progress; result not yet recorded.
+- A clean third PC (desktop with an NVIDIA RTX 5070 Ti, no CivicCast before) passed a silent clean install, a silent uninstall, an install with the README download command over the kept data folder, one hour of three channels with real video (70 health checks, all healthy and on air, 0 ERROR lines), and an uninstall with its normal window. It was cleaned afterwards and is not a station.
+- Known small issues are listed in the [rc.11 verification record](../releases/v1.0.0-rc.11-verification.md).
+- Earlier evidence: the 5060 Ti and Beelink completed their rc.10 clean installs and 24-hour soaks (19:16 and 20:32 Mountain on December 1). See the [rc.10 soak report](../evidence/rc10-soak-2026-12-01/SOAK-REPORT.md).
 - Other station status was not checked in this run. Machine, storage, runner and ticket details farther down are retained as historical context.
 
 ## Release state
 
 - Current release: **v1.0.0-rc.11** (published 2026-12-02). Record: `docs/releases/v1.0.0-rc.11-verification.md`.
+- The source tree reports version 1.0.0 (unpublished, same code as rc.11). It is not a public release and does not replace the published rc.11 downloads.
 - v1.0.0-rc.10, rc.9 and rc.8 are superseded. rc.11 signed kit from source `d307041967a12defe3b1874323f001ef7f3c6f6b`, build run 46824535988. Details: `docs/releases/v1.0.0-rc.11-release-notes.md`.
 - No release, tag or station upgrade is authorized by this note. Publishing needs Scott's word "publish".
 

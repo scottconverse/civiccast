@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+Unpublished candidate **v1.0.0**.
+
+- Version set to 1.0.0. Same code as 1.0.0-rc.11; no functional change.
+
 - The rc.11 records were corrected: the station update caused three channel restarts (not one), the QUIC triage entries for CVE-2026-107494 and CVE-2026-124709 now state the libssl `OSSL_QUIC` strings truthfully, the release-truth note names the replaced download helper source, and "72 verified hashes" now reads "72 hash check lines".
 
 - The published v1.0.0-rc.11 `download_windows_release_artifacts.ps1` asset and its line in `SHA256SUMS.txt` were replaced on December 2, 2026, after the first helper stopped at the Ollama runtime pack; the release notes and verification record carry the new hashes and the earlier values, and no other rc.11 asset changed.
