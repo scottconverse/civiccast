@@ -459,7 +459,7 @@ CivicCast ships a hardware probe that reports the operator-relevant facts about 
 
 ```text
 $ civiccast doctor
-CivicCast 1.0.0-rc.11 - hardware probe
+CivicCast 1.0.0 - hardware probe
   hostname: station-1
   os:       windows (Windows 11 26100, x86_64)
 
@@ -1232,7 +1232,7 @@ version from the station you are monitoring.
 
 ```bash
 curl -s http://127.0.0.1:8000/health
-{"status":"degraded","version":"1.0.0-rc.11","schema":"not-configured"}
+{"status":"degraded","version":"1.0.0","schema":"not-configured"}
 ```
 
 **The HTTP status code is liveness.** `/health` returns `200` whenever the
@@ -1349,10 +1349,10 @@ This reference is maintained in `docs/technical-ops-reference.md`. The user-faci
 
 ## Published package evidence and historical release identity
 
-This reference describes CivicCast `1.0.0-rc.11`, the current published
-package (published December 2, 2026). It adds the operator Live Monitor and
-refreshes the manual. The [RC11 verification record](releases/v1.0.0-rc.11-verification.md)
-identifies the signed package and its scoped checks. The [Beta 20 verification record](releases/v1.0.0-beta.20-verification.md)
+This reference describes CivicCast `1.0.0`, the source edition. The current
+published package is `1.0.0-rc.11` (published December 2, 2026); it adds the
+operator Live Monitor and refreshes the manual. The [RC11 verification record](releases/v1.0.0-rc.11-verification.md)
+identifies the signed published package and its scoped checks. The [Beta 20 verification record](releases/v1.0.0-beta.20-verification.md)
 and the [Beta 19 verification record](releases/v1.0.0-beta.19-verification.md)
 remain historical. Earlier results remain tied to their own release records.
 Consult `docs/releases/release-truth.yaml` for the authored release state; this

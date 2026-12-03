@@ -47,13 +47,13 @@ The manual was written from the product's own code and from a screen-by-screen i
 
 ## Edition and package evidence
 
-This manual describes the 1.0.0-rc.11 edition. The manual bundled with a release describes that release; source documentation can describe newer controls. For publication, download, installation, and acceptance status, use the matching release page and the version-specific verification record; do not infer status from this manual.
+This manual describes the 1.0.0 edition. The manual bundled with a release describes that release; source documentation can describe newer controls. For publication, download, installation, and acceptance status, use the matching release page and the version-specific verification record; do not infer status from this manual.
 
 The October 17 documentation correction reconciles operating instructions and
 refreshes the CLI, API and settings references. Existing installed Help may still
 contain the older wording until its application package is updated.
 
-This edition adds **Open live monitor** on **Channels**. The monitor shows station feeds together with independent mute, volume, and captions. See [Chapter 4](#ch-running-meeting). The [rc.11 package record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.11-verification.md) lists the checks for this release.
+This edition is the same program as 1.0.0-rc.11. The **Open live monitor** on **Channels** shows station feeds together with independent mute, volume, and captions. See [Chapter 4](#ch-running-meeting). The [rc.11 package record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-rc.11-verification.md) lists the checks for that published package.
 
 Check the [releases page](https://github.com/scottconverse/civiccast/releases) for available downloads. For an installed package, use its matching Help and verification record. A **historical observation** describes behavior or evidence from the named earlier release. A **Known issue (version)** names the version in which the behavior was checked; the label alone does not say whether it remains true now. Historical host measurements remain distinct from installation checks of any package.
 

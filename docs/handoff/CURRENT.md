@@ -9,6 +9,7 @@
 ## Release state
 
 - Current release: **v1.0.0-rc.11** (published 2026-12-02). Record: `docs/releases/v1.0.0-rc.11-verification.md`.
+- The source tree reports version 1.0.0 (unpublished, same code as rc.11). It is not a public release and does not replace the published rc.11 downloads.
 - v1.0.0-rc.10, rc.9 and rc.8 are superseded. rc.11 signed kit from source `d307041967a12defe3b1874323f001ef7f3c6f6b`, build run 46824535988. Details: `docs/releases/v1.0.0-rc.11-release-notes.md`.
 - No release, tag or station upgrade is authorized by this note. Publishing needs Scott's word "publish".
 
