@@ -3,8 +3,8 @@
 Use this guide only for an owner-authorized Windows beta field test. It is
 candidate-neutral: the tester handoff and release verification record identify
 the approved installer and procedure. v1.0.0 is the current public
-pre-release, published 2026-11-29 from signed source e0319254f423f787a70e48a73f8badc01c23952d (tag target
-184f338968c7e35db4dc5db22f952f4644b6f7c5). See the [1.0.0 verification record](releases/v1.0.0-verification.md)
+release, published 2026-12-03 from signed source bb6bbd35778f4da1a7c95767fcf4304212472ee3 (tag target
+bb6bbd35778f4da1a7c95767fcf4304212472ee3), build run 47198355468. See the [1.0.0 verification record](releases/v1.0.0-verification.md)
 for its exact package identity and scoped checks. This guide does not itself
 authorize an installation, upgrade, release or station cutover.
 

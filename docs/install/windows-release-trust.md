@@ -11,7 +11,7 @@
 and use that release's `SHA256SUMS.txt`, installer signature and station/pack
 manifests to verify the bytes you receive. The [1.0.0 release
 notes](../releases/v1.0.0-release-notes.md) identify the exact signed
-package (`setup.exe` SHA-256 `c119047e0197506b0895c72d37f8c63b7cded8b7aa8f4e88f2ed769fe1dec0f4`,
+package (`setup.exe` SHA-256 `d8ca1cf5f0024abf7b02f3bc3f3aecfcf34e3546a3d5d0026a75cb16986a109f`,
 Authenticode Valid, signer `CN=Scott Converse`), its verification and its
 known issues. Earlier installation results remain
 in their own verification records.
