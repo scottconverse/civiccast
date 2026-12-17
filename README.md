@@ -355,7 +355,7 @@ result remains Beta 11 evidence and does not qualify later packages.
 
 - **Code:** [Apache License 2.0](LICENSE-CODE).
 - **Documentation:** [Creative Commons Attribution 4.0 International](LICENSE-DOCS).
-- **Combined repository license:** see [LICENSE](LICENSE).
+- **Combined repository license:** see [NOTICE](NOTICE).
 
 ## Security
 
