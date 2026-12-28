@@ -1,8 +1,6 @@
 # CivicCast
 
-CivicCast brings station scheduling, channel playout, meeting recording, caption
-review, sourced summaries, and resident publication into one native Windows
-system. Staff use one operator console; residents watch through a separate
+CivicCast is a Windows station system for local government and community media staff that handles scheduling, playout, recording, captions and a resident portal. [A Fork Commons project](https://forkcommons.org/projects/civiccast.html). Staff use one operator console; residents watch through a separate
 portal. Optional cloud services may charge their own usage fees, while CivicCast
 has no per-minute software fee.
 
