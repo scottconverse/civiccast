@@ -2852,6 +2852,7 @@ def create_app() -> FastAPI:
         )
 
     _install_staff_openapi_contract(app)
+    _install_agent_ready_public_routes(app)
     if lan_only_station:
         # BEFORE the portal mount, deliberately. Starlette matches in
         # registration order and the resident portal is mounted at "/" as a
@@ -4131,6 +4132,161 @@ def _install_staff_openapi_contract(app: FastAPI) -> None:
         return app.openapi_schema
 
     app.openapi = custom_openapi  # type: ignore[method-assign]
+
+
+def _env_flag(name: str, *, default: bool) -> bool:
+    raw = os.environ.get(name)
+    if raw is None or not raw.strip():
+        return default
+    norm = raw.strip().lower()
+    if norm in {"1", "true", "yes", "on"}:
+        return True
+    if norm in {"0", "false", "no", "off"}:
+        return False
+    return default
+
+
+def _collect_component_refs(node: Any, seen: set[tuple[str, str]]) -> None:
+    if isinstance(node, dict):
+        ref = node.get("$ref")
+        if isinstance(ref, str) and ref.startswith("#/components/"):
+            parts = ref.removeprefix("#/components/").split("/", 1)
+            if len(parts) == 2 and parts[0] != "securitySchemes":
+                name = parts[1].replace("~1", "/").replace("~0", "~")
+                seen.add((parts[0], name))
+        for val in node.values():
+            _collect_component_refs(val, seen)
+    elif isinstance(node, list):
+        for item in node:
+            _collect_component_refs(item, seen)
+
+
+def _filter_public_openapi(full_schema: dict[str, Any]) -> dict[str, Any]:
+    import posixpath
+
+    raw_paths = full_schema.get("paths") or {}
+    public_paths: dict[str, Any] = {}
+    for path, item in raw_paths.items():
+        if not isinstance(path, str) or not isinstance(item, dict):
+            continue
+        norm_path = posixpath.normpath("/" + path.lstrip("/"))
+        if not (
+            norm_path == "/health"
+            or norm_path == "/api/version"
+            or norm_path.startswith("/api/public/")
+        ):
+            continue
+        safe_ops = {
+            method: (
+                {k: v for k, v in op.items() if k != "security"} if isinstance(op, dict) else op
+            )
+            for method, op in item.items()
+            if method.lower() in {"get", "head", "options"}
+        }
+        if safe_ops:
+            public_paths[path] = safe_ops
+
+    referenced: set[tuple[str, str]] = set()
+    _collect_component_refs(public_paths, referenced)
+    all_components = full_schema.get("components") or {}
+    public_components: dict[str, dict[str, Any]] = {}
+    queue = sorted(referenced)
+    visited: set[tuple[str, str]] = set()
+    while queue:
+        section, name = queue.pop()
+        if (section, name) in visited:
+            continue
+        visited.add((section, name))
+        sec_map = all_components.get(section)
+        if not isinstance(sec_map, dict) or name not in sec_map:
+            continue
+        comp_def = sec_map[name]
+        public_components.setdefault(section, {})[name] = comp_def
+        nested: set[tuple[str, str]] = set()
+        _collect_component_refs(comp_def, nested)
+        for dep in nested:
+            if dep not in visited:
+                queue.append(dep)
+
+    filtered: dict[str, Any] = {
+        "openapi": full_schema.get("openapi", "3.1.0"),
+        "info": {
+            "title": f"{full_schema.get('info', {}).get('title', 'CivicCast')} (Public Commons API)",
+            "version": full_schema.get("info", {}).get("version", __version__),
+            "description": (
+                "Unauthenticated public read endpoints for CivicCast schedules, "
+                "live status, published media, captions, and station health."
+            ),
+        },
+        "paths": public_paths,
+    }
+    if public_components:
+        filtered["components"] = public_components
+    return filtered
+
+
+def _install_agent_ready_public_routes(app: FastAPI) -> None:
+    """Expose public discovery and filtered public OpenAPI without leaking staff routes."""
+
+    @app.get("/api/public/openapi.json", include_in_schema=False)
+    async def public_openapi() -> JSONResponse:
+        return JSONResponse(_filter_public_openapi(app.openapi()))
+
+    @app.get("/robots.txt", include_in_schema=False)
+    async def robots_txt() -> Response:
+        public_allow = _env_flag("CIVICCAST_AGENT_PUBLIC_ALLOW", default=True)
+        ai_train = _env_flag("CIVICCAST_AGENT_AI_TRAIN_ALLOW", default=False)
+        signal = (
+            f"search={'yes' if public_allow else 'no'}, "
+            f"ai-input={'yes' if public_allow else 'no'}, "
+            f"ai-train={'yes' if ai_train else 'no'}"
+        )
+        lines = [
+            "# CivicCast Agent-Ready Access Policy",
+            "User-agent: *",
+            f"Content-Signal: {signal}",
+        ]
+        if public_allow:
+            lines.extend(
+                [
+                    "Allow: /api/public/",
+                    "Allow: /llms.txt",
+                    "Allow: /health",
+                    "Disallow: /openapi.json",
+                    "Disallow: /operator/",
+                    "Disallow: /api/staff/",
+                    "Disallow: /api/installer/",
+                ]
+            )
+        else:
+            lines.append("Disallow: /")
+        return Response("\n".join(lines) + "\n", media_type="text/plain")
+
+    @app.get("/llms.txt", include_in_schema=False)
+    async def llms_txt() -> Response:
+        body = "\n".join(
+            [
+                "# CivicCast",
+                "",
+                "> Open-source, self-hosted civic broadcast station in a box (Apache-2.0).",
+                "",
+                "## Public Agent-Readable Endpoints",
+                "- Health & readiness: `/health`",
+                "- Public OpenAPI schema (staff routes excluded): `/api/public/openapi.json`",
+                "- Access policy: `/robots.txt`",
+                "- Public assets & captions: `/api/public/assets`",
+                "- Public schedule & program guide: `/api/public/schedule`",
+                "- Public live channels & playback: `/api/public/live`",
+                "- Public podcast feeds: `/api/public/podcast`",
+                "",
+                "## Operator Controls",
+                "- Staff routes under `/api/staff/*` require a scoped operator bearer token.",
+                "- Toggle public live-agent access (`CIVICCAST_AGENT_PUBLIC_ALLOW`, default true) "
+                "and AI training crawlers (`CIVICCAST_AGENT_AI_TRAIN_ALLOW`, default false).",
+                "",
+            ]
+        )
+        return Response(body, media_type="text/plain")
 
 
 app = create_app()

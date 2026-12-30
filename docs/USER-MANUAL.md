@@ -1,8 +1,8 @@
 ---
 title: CivicCast User Manual
-subtitle: For station staff, volunteers and city IT staff - v1.0.0 (native Windows line)
+subtitle: For station staff, volunteers and city IT staff - v1.0.1-beta.1 (post-1.0.0 source line)
 author: The CivicCast Authors
-date: 2026-11-28
+date: 2026-12-29
 urlcolor: blue
 toccolor: black
 ---
@@ -62,7 +62,7 @@ The October 17 documentation correction reconciles operating instructions and
 refreshes the CLI, API and settings references. Existing installed Help may still
 contain the older wording until its application package is updated.
 
-This edition is the 1.0.0 release; its program is the same as 1.0.0-rc.11. The **Open live monitor** on **Channels** shows station feeds together with independent mute, volume, and captions. See [Chapter 4](#ch-running-meeting). The [1.0.0 package record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-verification.md) lists the checks for that published package.
+This edition covers the published `v1.0.0` baseline plus post-`v1.0.0` unreleased source additions (`v1.0.1-beta.1` source line). The `v1.0.0` program is the same as `1.0.0-rc.11` with the **Open live monitor** reconnect fix on **Channels** (independent mute, volume, and captions; see [Chapter 4](#ch-running-meeting)). The [1.0.0 package record](https://github.com/scottconverse/civiccast/blob/main/docs/releases/v1.0.0-verification.md) lists the checks for that published package. Post-`v1.0.0` source builds add the ForkCommons Agent-Ready Level 2 public discovery routes described in Parts I, II, and III; the published `v1.0.0` PDF and Word downloads remain pinned to the shipped `v1.0.0` package.
 
 Check the [releases page](https://github.com/scottconverse/civiccast/releases) for available downloads. For an installed package, use its matching Help and verification record. A **historical observation** describes behavior or evidence from the named earlier release. A **Known issue (version)** names the version in which the behavior was checked; the label alone does not say whether it remains true now. Historical host measurements remain distinct from installation checks of any package.
 
@@ -2400,6 +2400,12 @@ If a resident types an address and clicks **Subscribe**, a result box says "Subs
 > **For IT staff:** Mail delivery is chosen with the provider setting `CIVICCAST_PROVIDER_MAIL` (default is the local placeholder). See Part II (integrations chapter).
 
 The **Submit a program** form lower on Home lets a producer send a program to the station. It is a staff-facing intake feature and is not covered in this chapter.
+
+### How AI assistants read your public portal (post-1.0.0 source)
+
+Everything already published for residents—live channel listings, upcoming schedules, published recordings, and reviewed captions—remains open to search engines and AI assistants without CAPTCHAs or login walls. By default, **AI training crawlers are asked not to copy your station for bulk model training** (`ai-train=no`), while live assistants answering a resident's question may read public pages and listings. Staff screens, drafts, unpublished recordings, and setup pages stay locked behind staff sign-in and cannot be read by public AI assistants.
+
+> **For IT staff:** See [Agent-Ready public discovery and operator controls](#ch-integrations) for `/robots.txt`, `/llms.txt`, `/api/public/openapi.json`, and the environment toggles.
 
 ### Related
 
@@ -6275,6 +6281,23 @@ Other things worth reading with a token: `GET /api/staff/runtime-safe-to-air`, `
 
 **Historical Beta 10 audit note:** A whole-repository audit reported test/feature divergence at that time. It is not a test result for the current package. Use the current verification record for this release's checks and try an integration on a test channel before automating it.
 
+### Agent-Ready public discovery and operator controls (post-1.0.0 source)
+
+Source builds after `v1.0.0` implement **ForkCommons Agent-Ready Standard Level 2** (not yet in the published `v1.0.0` installer):
+
+| Path or file | Auth | Purpose |
+| --- | --- | --- |
+| `GET /robots.txt` | Public | Emits `Content-Signal` (`search`, `ai-input`, `ai-train`), allows `/api/public/`, `/llms.txt`, and `/health`, and disallows `/openapi.json`, `/operator/`, `/api/staff/`, and `/api/installer/`. |
+| `GET /llms.txt` | Public | Plain Markdown overview of the station and its public machine-readable links. |
+| `GET /api/public/openapi.json` | Public | Filtered read-only OpenAPI 3.1 schema covering only `GET`, `HEAD`, and `OPTIONS` routes under `/health`, `/api/version`, and `/api/public/*`. Operation-level `security`, `securitySchemes`, and unused component definitions are stripped. |
+| `GET /openapi.json` | Staff token (LAN-only) | Full API schema including staff and setup routes; stays protected by `authenticate_staff_request` (F-06). |
+| `install-manifest.json` | Repo root | Machine-readable Level 2 manifest pointing harnesses to the verified `v1.0.0` Windows installer helper, `SHA256SUMS.txt`, and `civiccast doctor --json`. |
+
+Operator environment variables (polite `robots.txt` crawler signals, not a network firewall):
+
+- `CIVICCAST_AGENT_PUBLIC_ALLOW` (default `true`): Accepts `1`/`true`/`yes`/`on` or `0`/`false`/`no`/`off`. When off, `/robots.txt` switches to `Disallow: /` and `search=no, ai-input=no`.
+- `CIVICCAST_AGENT_AI_TRAIN_ALLOW` (default `false`): Controls `ai-train=yes|no` in `Content-Signal`.
+
 ### If it did not work
 
 - **The relay does not start.** Check `CIVICCAST_TS_RELAY`, whether `tsp.exe` exists in one of the places listed above, and the log fragments in the relay table. See also [Troubleshooting matrix](#ch-troubleshooting).
@@ -6421,6 +6444,21 @@ The **background workers** run on threads, each under a supervisor of its own th
 When the supervisor has started the control plane in maintenance mode, none of these workers is started at all, because each one writes something. When the control plane is asked to stop, it first drains every live channel (waiting for each video worker to exit, then forcing it after a deadline), and it gracefully finishes any recording that is under way, so that a restart produces a finished recording and not an orphan.
 
 **Why threads in one process, and not many services.** The code keeps the control plane as one process on purpose. A station is one computer with one or two people to run it, and every extra process is another thing that can fail to start. The cost is that a fault that stops the control plane stops every worker thread with it. The supervisor then restarts the control plane, the channels start again (Figure 16-8), and the as-run log keeps its place (Figure 16-4).
+
+### Agent-Ready public vs. staff trust boundary (post-1.0.0 source)
+
+The diagram below shows how unauthenticated public discovery and read-only resident routes stay separated from staff-authenticated endpoints and the loopback-only setup API. Public routes are registered before the SPA catch-all mounts so `/robots.txt`, `/llms.txt`, and `/api/public/openapi.json` never fall through to `index.html`.
+
+```mermaid
+flowchart LR
+  Agent["Resident or AI Assistant"] --> Public["Public Discovery<br/>/robots.txt, /llms.txt, /health, /api/version"]
+  Agent --> PubAPI["Public API (read-only OpenAPI)<br/>/api/public/* & /api/public/openapi.json"]
+  Staff["Staff Console or Script"] --> Auth["Staff Bearer Auth<br/>authenticate_staff_request"]
+  Auth --> StaffAPI["Staff API & Full Schema<br/>/api/staff/* & /openapi.json"]
+  Local["Station PC (127.0.0.1)"] --> Setup["Loopback Guard<br/>/api/setup/*"]
+```
+
+**What this shows.** Unauthenticated public discovery reaches health/version checks, `robots.txt`, `llms.txt`, and the read-only filtered public OpenAPI schema (which excludes mutating methods and security schemes). Staff routes and, on LAN-only stations, the full `/openapi.json` remain gated behind bearer-token authentication with failure-only rate limiting; first-time setup remains loopback-only.
 
 <!-- SOURCES: civiccast/native/supervisor/config.py:37-126; civiccast/native/supervisor/states.py:1-291; civiccast/native/supervisor/children.py:1-700; civiccast/native/supervisor/service.py (log root, pipe standup, ollama skip/recheck 1491-1535, db port parse 2049-2069); civiccast/native/supervisor/authz.py; civiccast/native/supervisor/job_object.py:1-60; civiccast/native/supervisor/install_layout.py; civiccast/app.py:729-940 (lifespan, workers), 1195-1720 (ThreadSupervisor list), 2186-2230 (middleware), 2550-2640 (portal mounts); civiccast/auth/middleware.py; docs/adr/0021-native-windows-runtime.md; docs/adr/0023-nats-removed-in-process-event-bus.md; inventory/screens/installer-install-layout.md sections 4 and 10; inventory/screens/installer-nsis-service-finish.md; inventory/generated/api.md route groups; fact sheet (installer/supervisor subagent) items 4-5 -->
 
