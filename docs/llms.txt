@@ -1,0 +1,23 @@
+# CivicCast
+
+> Open source station software for local government and community media staff: scheduling, playout, recording, captions and a resident website. Code under Apache-2.0. A Fork Commons project.
+
+CivicCast runs on Windows. Staff use one operator console and residents watch on a separate portal. It runs channels on a schedule, takes meetings live, makes captions, and publishes recordings. It imports agendas. AI draft summaries need a person to approve them.
+
+## Get it
+
+- Price: no per-minute software fee. Optional cloud services may charge their own fees.
+- Current release: 1.0.0
+- Verified platform: Windows 11
+- [Release 1.0.0](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0)
+- [Windows install steps](https://scottconverse.github.io/civiccast/install-windows.html)
+
+## Limits
+
+- Emergency alert display is off by default and needs IT staff to set it up. CivicCast is not an FCC EAS relay.
+
+## Pages
+
+- [Overview](https://scottconverse.github.io/civiccast/)
+- [User manual](https://github.com/scottconverse/civiccast/blob/main/docs/USER-MANUAL.md)
+- [Source code](https://github.com/scottconverse/civiccast)
