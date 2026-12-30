@@ -180,6 +180,15 @@ target. See [BRANCHES.md](BRANCHES.md) for project history. Current release
 identities are recorded in
 [`docs/releases/release-truth.yaml`](docs/releases/release-truth.yaml).
 
+## Agent-Ready access (Level 2, unreleased on `main`)
+
+Post-`v1.0.0` source builds implement **Level 2** of the [ForkCommons Agent-Ready Standard](https://github.com/forkcommons/.github/blob/main/docs/AGENT-READY-STANDARD.md) so AI assistants and automated installation harnesses can inspect public station data cleanly while keeping operator screens locked (these endpoints are not yet in the published `v1.0.0` download):
+
+- **Public discovery:** `GET /robots.txt` (emits `Content-Signal` and allows `/api/public/`, `/llms.txt`, and `/health`; disallows `/openapi.json`, `/operator/`, `/api/staff/`, and `/api/installer/`) and `GET /llms.txt`.
+- **Filtered public OpenAPI:** `GET /api/public/openapi.json` exposes only read-only (`GET`, `HEAD`, `OPTIONS`) routes under `/health`, `/api/version`, and `/api/public/*`, stripping `security` requirements, `securitySchemes`, and unused components. Staff-only `/openapi.json` remains protected by staff Bearer authentication on LAN-only stations (F-06).
+- **Operator crawler-policy toggles (env):** `CIVICCAST_AGENT_PUBLIC_ALLOW` defaults to `true` (toggles `/robots.txt` between allowing public paths vs. `Disallow: /` and `search`/`ai-input` signals); `CIVICCAST_AGENT_AI_TRAIN_ALLOW` defaults to `false` (sets `ai-train=yes|no` in `Content-Signal` — a polite crawler directive, not a network firewall).
+- **Install manifest:** [`install-manifest.json`](install-manifest.json) maps harnesses to the verified `v1.0.0` Windows download-and-verify script (`download_windows_release_artifacts.ps1` + `SHA256SUMS.txt`), `civiccast doctor --json`, and the post-`v1.0.0` Level 2 public endpoints.
+
 ## The broader 3.0 spec and roadmap
 
 The [3.0 Master Spec](docs/spec/3.0/civiccast-3.0-station-in-a-box-MASTER.md)

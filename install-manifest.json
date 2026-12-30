@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "product": "CivicCast",
-  "summary": "Open-source civic broadcast platform combining native Windows playout, local AI captions, station backup, and a resident portal (Agent-Ready endpoints added on main post-1.0.0).",
+  "summary": "Open-source civic broadcast platform combining native Windows playout, local AI captions, station backup, and a resident portal (Agent-Ready Level 2 endpoints added on main post-1.0.0; not yet in the v1.0.0 download).",
   "version": "1.0.0",
   "license": "Apache-2.0",
   "homepage": "https://scottconverse.github.io/civiccast/",

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Added **ForkCommons Agent-Ready Standard Level 2** public discovery routes (`GET /robots.txt` with `Content-Signal` and `Disallow: /openapi.json`, `GET /llms.txt`, and read-only filtered `GET /api/public/openapi.json`) while keeping `/openapi.json` behind staff authentication on LAN-only stations (F-06).
+- Added operator environment toggles `CIVICCAST_AGENT_PUBLIC_ALLOW` (default `true`) and `CIVICCAST_AGENT_AI_TRAIN_ALLOW` (default `false`).
+- Added root `install-manifest.json` aligned with the verified `v1.0.0` Windows release helper and updated `README.md`, `docs/USER-MANUAL.md` (non-technical, technical, and architecture with Mermaid diagram), and `docs/index.html` to describe the post-`v1.0.0` Agent-Ready surface.
+
 ## [1.0.0] - 2026-12-03
 
 Release **v1.0.0**, published December 3, 2026. It has the same server code as 1.0.0-rc.11, plus the Live Monitor fix; this release sets the version stamp to 1.0.0 and updates the download helper and the records. Full notes, verification and known issues:
