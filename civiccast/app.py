@@ -4170,13 +4170,15 @@ def _filter_public_openapi(full_schema: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(path, str) or not isinstance(item, dict):
             continue
         norm_path = posixpath.normpath("/" + path.lstrip("/"))
-        if not (norm_path == "/health" or norm_path == "/api/version" or norm_path.startswith("/api/public/")):
+        if not (
+            norm_path == "/health"
+            or norm_path == "/api/version"
+            or norm_path.startswith("/api/public/")
+        ):
             continue
         safe_ops = {
             method: (
-                {k: v for k, v in op.items() if k != "security"}
-                if isinstance(op, dict)
-                else op
+                {k: v for k, v in op.items() if k != "security"} if isinstance(op, dict) else op
             )
             for method, op in item.items()
             if method.lower() in {"get", "head", "options"}
@@ -4210,7 +4212,7 @@ def _filter_public_openapi(full_schema: dict[str, Any]) -> dict[str, Any]:
         "openapi": full_schema.get("openapi", "3.1.0"),
         "info": {
             "title": f"{full_schema.get('info', {}).get('title', 'CivicCast')} (Public Commons API)",
-            "version": full_schema.get("info", {}).get('version', __version__),
+            "version": full_schema.get("info", {}).get("version", __version__),
             "description": (
                 "Unauthenticated public read endpoints for CivicCast schedules, "
                 "live status, published media, captions, and station health."

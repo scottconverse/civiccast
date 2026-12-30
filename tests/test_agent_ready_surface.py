@@ -114,9 +114,7 @@ def test_filter_public_openapi_strips_security_and_unescapes_json_pointer_refs()
             "/api/public/catalog": {
                 "get": {
                     "security": [{"StaffBearer": []}],
-                    "responses": {
-                        "200": {"$ref": "#/components/schemas/Foo~1Bar"}
-                    },
+                    "responses": {"200": {"$ref": "#/components/schemas/Foo~1Bar"}},
                 },
                 "post": {"responses": {"200": {"description": "should strip"}}},
             },
