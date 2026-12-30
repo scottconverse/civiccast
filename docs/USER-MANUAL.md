@@ -6291,12 +6291,12 @@ Source builds after `v1.0.0` implement **ForkCommons Agent-Ready Standard Level 
 | `GET /llms.txt` | Public | Plain Markdown overview of the station and its public machine-readable links. |
 | `GET /api/public/openapi.json` | Public | Filtered read-only OpenAPI 3.1 schema covering only `GET`, `HEAD`, and `OPTIONS` routes under `/health`, `/api/version`, and `/api/public/*`. Operation-level `security`, `securitySchemes`, and unused component definitions are stripped. |
 | `GET /openapi.json` | Staff token (LAN-only) | Full API schema including staff and setup routes; stays protected by `authenticate_staff_request` (F-06). |
-| `install-manifest.json` | Repo root | Machine-readable Level 2 manifest pointing harnesses to the verified `v1.0.0` Windows installer helper, `SHA256SUMS.txt`, and `civiccast doctor --json`. |
+| `install-manifest.json` | Repo root | Machine-readable manifest declaring `agent_readiness_level: 1` (published `v1.0.0` download) and `unreleased_main_level: 2` (post-`v1.0.0` `main`), pointing harnesses to the verified `v1.0.0` Windows installer helper, `SHA256SUMS.txt`, and `civiccast doctor --json`. |
 
 Operator environment variables (polite `robots.txt` crawler signals, not a network firewall):
 
-- `CIVICCAST_AGENT_PUBLIC_ALLOW` (default `true`): Accepts `1`/`true`/`yes`/`on` or `0`/`false`/`no`/`off`. When off, `/robots.txt` switches to `Disallow: /` and `search=no, ai-input=no`.
-- `CIVICCAST_AGENT_AI_TRAIN_ALLOW` (default `false`): Controls `ai-train=yes|no` in `Content-Signal`.
+- `CIVICCAST_AGENT_PUBLIC_ALLOW` (default `true`): Accepts `1`/`true`/`yes`/`on` or `0`/`false`/`no`/`off`/`disabled`/`n`/`none`. Unrecognized values log a warning and fail closed (`False`). When off, `/robots.txt` switches to `Disallow: /` and `search=no, ai-input=no`.
+- `CIVICCAST_AGENT_AI_TRAIN_ALLOW` (default `false`): Controls `ai-train=yes|no` in `Content-Signal` (same boolean parsing; unrecognized values log a warning and fail closed).
 
 ### If it did not work
 

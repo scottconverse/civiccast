@@ -102,22 +102,23 @@ def validate_portal_url(value: str) -> str:
     host = parts.hostname.lower()
     if host in _BLOCKED_LITERAL_HOSTS:
         raise ValueError(f"portal_url must not target {host!r} (blocked local/metadata host).")
-    # Reject non-canonical IPv4 literals (decimal integer, hex, or leading-zero octal octets)
-    # that ipaddress.ip_address() rejects as hostnames but HTTP clients/browsers resolve locally.
-    labels = host.rstrip(".").split(".")
-    if labels and (
-        all(lbl.isdigit() for lbl in labels)
-        or any(lbl.startswith("0x") and len(lbl) > 2 for lbl in labels)
-        or (
-            len(labels) == 4
-            and any(len(lbl) > 1 and lbl.startswith("0") and lbl.isdigit() for lbl in labels)
-        )
-    ):
-        raise ValueError(f"portal_url must not use a non-canonical numeric IP host (got {host!r}).")
     try:
         ip = ipaddress.ip_address(host)
     except ValueError:
-        pass  # a normal DNS hostname, not a literal IP -- nothing more to check here
+        # Reject non-canonical IPv4 literals (decimal integer, hex, or leading-zero octal octets)
+        # that ipaddress.ip_address() rejects as hostnames but HTTP clients/browsers resolve locally.
+        labels = host.rstrip(".").split(".")
+        if labels and (
+            all(lbl.isdigit() for lbl in labels)
+            or any(lbl.startswith("0x") and len(lbl) > 2 for lbl in labels)
+            or (
+                len(labels) == 4
+                and any(len(lbl) > 1 and lbl.startswith("0") and lbl.isdigit() for lbl in labels)
+            )
+        ):
+            raise ValueError(
+                f"portal_url must not use a non-canonical numeric IP host (got {host!r})."
+            ) from None
     else:
         if not ip.is_global:
             raise ValueError(

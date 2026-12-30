@@ -62,18 +62,24 @@ def test_robots_and_llms_defaults_and_operator_toggles_and_route_truth(monkeypat
     assert "/api/public/openapi.json" in llms.text
     assert "/health" in llms.text
 
-    # Deterministic Route-Truth Check: every non-wildcard route listed in /llms.txt
-    # must resolve in the live public OpenAPI schema or built-in discovery routes.
+    # Deterministic Route-Truth Check: every non-wildcard route listed in BOTH
+    # runtime /llms.txt AND static docs/llms.txt must resolve in public OpenAPI or discovery.
     pub_paths = set(client.get("/api/public/openapi.json").json()["paths"].keys())
     builtin_discovery = {"/robots.txt", "/llms.txt", "/api/public/openapi.json", "/health"}
     advertised = re.findall(r"`(/[a-zA-Z0-9_./{}-]+)`", llms.text)
+    static_llms = (Path(__file__).resolve().parent.parent / "docs" / "llms.txt").read_text(
+        encoding="utf-8"
+    )
+    static_advertised = re.findall(r"`(/[a-zA-Z0-9_./{}-]+)`", static_llms)
     assert advertised, "Expected /llms.txt to advertise at least one route"
-    for route in advertised:
-        if route.endswith("*"):
-            continue
-        assert route in pub_paths or route in builtin_discovery, (
-            f"/llms.txt advertises non-existent public route: {route}"
-        )
+    assert static_advertised, "Expected docs/llms.txt to advertise at least one route"
+    for source_label, routes in (("/llms.txt", advertised), ("docs/llms.txt", static_advertised)):
+        for route in routes:
+            if route.endswith("*"):
+                continue
+            assert route in pub_paths or route in builtin_discovery, (
+                f"{source_label} advertises non-existent public route: {route}"
+            )
 
     monkeypatch.setenv("CIVICCAST_AGENT_AI_TRAIN_ALLOW", "1")
     robots_train = client.get("/robots.txt")
@@ -196,6 +202,8 @@ def test_validate_portal_url_blocks_non_canonical_numeric_ips() -> None:
     assert validate_portal_url("https://meetings.example.gov/agendas") == (
         "https://meetings.example.gov/agendas"
     )
+    # Canonical public IPv4 literals must still be allowed.
+    assert validate_portal_url("https://93.184.216.34/agendas") == "https://93.184.216.34/agendas"
 
 
 def test_cloud_adapters_reject_oversized_responses(monkeypatch) -> None:
