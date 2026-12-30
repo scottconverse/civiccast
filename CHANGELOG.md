@@ -3,8 +3,10 @@
 ## [Unreleased]
 
 - Added **ForkCommons Agent-Ready Standard Level 2** public discovery routes (`GET /robots.txt` with `Content-Signal` and `Disallow: /openapi.json`, `GET /llms.txt`, and read-only filtered `GET /api/public/openapi.json`) while keeping `/openapi.json` behind staff authentication on LAN-only stations (F-06).
-- Added operator environment toggles `CIVICCAST_AGENT_PUBLIC_ALLOW` (default `true`) and `CIVICCAST_AGENT_AI_TRAIN_ALLOW` (default `false`).
-- Added root `install-manifest.json` aligned with the verified `v1.0.0` Windows release helper and updated `README.md`, `docs/USER-MANUAL.md` (non-technical, technical, and architecture with Mermaid diagram), and `docs/index.html` to describe the post-`v1.0.0` Agent-Ready surface.
+- Added operator environment toggles `CIVICCAST_AGENT_PUBLIC_ALLOW` (default `true`; unrecognized values log a warning and fail closed) and `CIVICCAST_AGENT_AI_TRAIN_ALLOW` (default `false`).
+- Fixed runtime `/llms.txt` to list exact registered `/api/public/*` routes (replacing non-existent bare prefixes) and aligned `docs/llms.txt`, `SECURITY.md`, `docs/ops/staff-route-protection.md`, `docs/install-windows.html`, and `docs/assets/web/landing.css` (12px floor + 44px secondary/footer targets).
+- Updated root `install-manifest.json` to `agent_readiness_level: 1` (published `v1.0.0`) with `unreleased_main_level: 2` (post-`v1.0.0` `main`), hardened `validate_portal_url` against non-canonical numeric/hex/octal IPv4 literals, and bounded cloud LLM response reads to 10 MiB.
+- Added strict manifest schema checks, route-truth verification for `/llms.txt`, and a SHA-pinned `forkcommons-agent-check` CI verification step (removing the silent sibling-repo skip).
 
 ## [1.0.0] - 2026-12-03
 

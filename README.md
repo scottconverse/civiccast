@@ -123,6 +123,10 @@ uv run civiccast --version
 uv run civiccast doctor
 
 # Serve the umbrella API on http://localhost:8000.
+# Bare uvicorn serves only API routes (GET / returns 404 unless
+# CIVICCAST_PUBLIC_PORTAL_DIST is set). Check /health, /llms.txt, /robots.txt,
+# and /api/public/openapi.json. Set CIVICCAST_LAN_ONLY_STATION=1 to gate
+# /openapi.json behind staff bearer auth (default on installed Windows stations).
 uv run uvicorn civiccast.app:app --reload
 ```
 
@@ -186,8 +190,8 @@ Post-`v1.0.0` source builds implement **Level 2** of the [ForkCommons Agent-Read
 
 - **Public discovery:** `GET /robots.txt` (emits `Content-Signal` and allows `/api/public/`, `/llms.txt`, and `/health`; disallows `/openapi.json`, `/operator/`, `/api/staff/`, and `/api/installer/`) and `GET /llms.txt`.
 - **Filtered public OpenAPI:** `GET /api/public/openapi.json` exposes only read-only (`GET`, `HEAD`, `OPTIONS`) routes under `/health`, `/api/version`, and `/api/public/*`, stripping `security` requirements, `securitySchemes`, and unused components. Staff-only `/openapi.json` remains protected by staff Bearer authentication on LAN-only stations (F-06).
-- **Operator crawler-policy toggles (env):** `CIVICCAST_AGENT_PUBLIC_ALLOW` defaults to `true` (toggles `/robots.txt` between allowing public paths vs. `Disallow: /` and `search`/`ai-input` signals); `CIVICCAST_AGENT_AI_TRAIN_ALLOW` defaults to `false` (sets `ai-train=yes|no` in `Content-Signal` — a polite crawler directive, not a network firewall).
-- **Install manifest:** [`install-manifest.json`](install-manifest.json) maps harnesses to the verified `v1.0.0` Windows download-and-verify script (`download_windows_release_artifacts.ps1` + `SHA256SUMS.txt`), `civiccast doctor --json`, and the post-`v1.0.0` Level 2 public endpoints.
+- **Operator crawler-policy toggles (env):** `CIVICCAST_AGENT_PUBLIC_ALLOW` defaults to `true` (toggles `/robots.txt` between allowing public paths vs. `Disallow: /` and `search`/`ai-input` signals; unrecognized values log a warning and fail closed); `CIVICCAST_AGENT_AI_TRAIN_ALLOW` defaults to `false` (sets `ai-train=yes|no` in `Content-Signal` — a polite crawler directive, not a network firewall).
+- **Install manifest:** [`install-manifest.json`](install-manifest.json) declares `agent_readiness_level: 1` for the published `v1.0.0` download and `unreleased_main_level: 2` for the post-`v1.0.0` public discovery endpoints on `main`, mapping harnesses to `download_windows_release_artifacts.ps1` + `SHA256SUMS.txt` and `civiccast doctor --json`.
 
 ## The broader 3.0 spec and roadmap
 

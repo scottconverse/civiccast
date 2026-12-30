@@ -44,10 +44,20 @@ These routes now require a staff bearer token at the application layer. Deployme
 
 ### Deliberately unauthenticated routes
 
-`/health`, `/api/version`, `/api/hardware` and `/api/public/*` answer without
-a token. That is a design choice, not an oversight: the installer sizes a
-deployment and confirms the service is running before a station or any staff
-token exists.
+`/health`, `/api/version`, `/api/hardware`, `/api/public/*` (including
+`/api/public/openapi.json` on post-`v1.0.0` `main`), `/robots.txt`, and
+`/llms.txt` answer without a token. That is a design choice, not an oversight:
+the installer sizes a deployment and confirms the service is running before a
+station or any staff token exists, and `/api/public/openapi.json` strips staff
+routes, mutating methods, and `securitySchemes`.
+
+`POST /api/staff/auth/login` is the sole unauthenticated exception under
+`/api/staff/*` so an operator can obtain a staff bearer token.
+
+Public agent discovery on `main` is toggled via `CIVICCAST_AGENT_PUBLIC_ALLOW`
+(default `true`; unrecognized values log a warning and fail closed) and
+`CIVICCAST_AGENT_AI_TRAIN_ALLOW` (default `false`, advisory `ai-train=no`
+directive in `/robots.txt`).
 
 `/docs`, `/redoc` and `/openapi.json` are **not** on that list on a station.
 Every installed station runs with `CIVICCAST_LAN_ONLY_STATION=1` (set by

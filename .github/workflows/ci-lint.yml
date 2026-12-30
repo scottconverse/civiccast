@@ -70,6 +70,13 @@ jobs:
         # against "a stray old version slipping onto a published surface".
         run: uv run python scripts/policy/check_release_identity.py
 
+      - name: Verify Agent-Ready install-manifest.json against pinned forkcommons/.github
+        run: |
+          git clone --no-checkout https://github.com/forkcommons/.github.git /tmp/fc-agent-check
+          git -C /tmp/fc-agent-check fetch --depth 1 origin 871215375682d2168e0e3a398317b8962a9b325f
+          git -C /tmp/fc-agent-check checkout 871215375682d2168e0e3a398317b8962a9b325f
+          python /tmp/fc-agent-check/tools/forkcommons-agent-check/agent_check.py verify-manifest install-manifest.json
+
   workflows:
     name: Lint GitHub Actions workflows
     runs-on: ubuntu-latest

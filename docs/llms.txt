@@ -1,16 +1,27 @@
 # CivicCast
 
-> Open source station software for local government and community media staff: scheduling, playout, recording, captions and a resident website. Code under Apache-2.0. A Fork Commons project.
+> Open source station software for local government and community media staff: scheduling, playout, recording, captions and a resident website. Code under Apache-2.0; documentation under CC BY 4.0. A Fork Commons project.
 
 CivicCast runs on Windows. Staff use one operator console and residents watch on a separate portal. It runs channels on a schedule, takes meetings live, makes captions, and publishes recordings. It imports agendas. AI draft summaries need a person to approve them.
 
 ## Get it
 
 - Price: no per-minute software fee. Optional cloud services may charge their own fees.
-- Current release: 1.0.0
+- Current release: 1.0.0 (`agent_readiness_level: 1`; Level 2 discovery endpoints are unreleased on `main` as `unreleased_main_level: 2`)
 - Verified platform: Windows 11
 - [Release 1.0.0](https://github.com/scottconverse/civiccast/releases/tag/v1.0.0)
 - [Windows install steps](https://scottconverse.github.io/civiccast/install-windows.html)
+- [Install manifest (JSON)](https://github.com/scottconverse/civiccast/blob/main/install-manifest.json)
+- [ForkCommons Agent-Ready Standard](https://github.com/forkcommons/.github/blob/main/docs/AGENT-READY-STANDARD.md)
+
+## Agent-Ready Runtime Endpoints (post-`v1.0.0`, unreleased on `main`)
+
+- Health & readiness: `/health`
+- Crawl & AI policy (`ai-train=no` advisory default): `/robots.txt`
+- Runtime overview: `/llms.txt`
+- Read-only public OpenAPI schema (staff routes excluded): `/api/public/openapi.json`
+- Public data routes: `/api/public/assets`, `/api/public/schedule/coming-up`, `/api/public/programlog/channels/{channel_id}/guide`, `/api/public/live/current`, `/api/public/podcast/{channel_id}.xml`, `/api/public/podcast/audio/{asset_id}.mp3`
+- Operator env toggles: `CIVICCAST_AGENT_PUBLIC_ALLOW` (default `true`; unrecognized values fail closed with a warning) and `CIVICCAST_AGENT_AI_TRAIN_ALLOW` (default `false`).
 
 ## Limits
 
@@ -19,5 +30,5 @@ CivicCast runs on Windows. Staff use one operator console and residents watch on
 ## Pages
 
 - [Overview](https://scottconverse.github.io/civiccast/)
-- [User manual](https://github.com/scottconverse/civiccast/blob/main/docs/USER-MANUAL.md)
+- [User manual (main, v1.0.1-beta.1 source)](https://github.com/scottconverse/civiccast/blob/main/docs/USER-MANUAL.md)
 - [Source code](https://github.com/scottconverse/civiccast)

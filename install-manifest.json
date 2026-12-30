@@ -6,7 +6,8 @@
   "license": "Apache-2.0",
   "homepage": "https://scottconverse.github.io/civiccast/",
   "repository": "https://github.com/scottconverse/civiccast",
-  "agent_readiness_level": 2,
+  "agent_readiness_level": 1,
+  "unreleased_main_level": 2,
   "platforms": [
     {
       "os": "windows",

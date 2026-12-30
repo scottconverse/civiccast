@@ -41,15 +41,31 @@ Out of scope:
 - Third-party syndication targets (YouTube, Facebook, etc.) — report to them directly.
 - Denial-of-service via raw bandwidth exhaustion against a publicly-reachable origin (mitigation is operational, not in-code).
 
-## Known posture: staff routes require bearer-token auth
+## Supported versions
+
+| Version | Status | Notes |
+| --- | --- | --- |
+| `v1.0.0` (published) | Supported | Signed Windows release (`bb6bbd35`). Does not yet include post-`v1.0.0` Agent-Ready Level 2 discovery endpoints. |
+| `main` (unreleased) | Development | Adds Level 2 public discovery routes (`/robots.txt`, `/llms.txt`, `/api/public/openapi.json`) and `CIVICCAST_AGENT_*` toggles (`unreleased_main_level: 2`). |
+| `< 1.0.0` (`rc.*`, `beta.*`) | Unsupported | Historical candidates; upgrade to `v1.0.0`. |
+
+## Known posture: staff routes and Agent-Ready discovery
 
 Phase 1 hardening adds first-party bearer-token authentication to every
-`/api/staff/*` endpoint (upload, schedule create/cancel, asset metadata edit,
+`/api/staff/*` endpoint except the unauthenticated login entrypoint
+`POST /api/staff/auth/login` (upload, schedule create/cancel, asset metadata edit,
 live-room operation, caption review, translated-caption proof, summary review,
 transcript CSV export, signed-record export/verification, publish
 approval/preflight/retry, podcast episode generation, subscriber dispatch
 proof, and installer first-run proof). Missing or invalid bearer tokens must
 receive `401 Unauthorized`; reports of bypasses are vulnerabilities.
+
+Post-`v1.0.0` `main` also exposes unauthenticated read-only discovery routes
+(`/robots.txt`, `/llms.txt`, and filtered `/api/public/openapi.json`) controlled
+by `CIVICCAST_AGENT_PUBLIC_ALLOW` (default `true`; unrecognized values fail
+closed with a warning) and `CIVICCAST_AGENT_AI_TRAIN_ALLOW` (default `false`).
+On stations running with `CIVICCAST_LAN_ONLY_STATION=1` (all installed native
+stations), `/openapi.json` stays behind staff bearer authentication (F-06).
 
 Bearer-token auth is not the whole deployment story. Public deployments must
 still:

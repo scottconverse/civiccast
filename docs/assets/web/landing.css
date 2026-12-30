@@ -112,6 +112,36 @@
   min-height: 44px;
 }
 
+/* Minimum 12px readable text floor and 44px touch targets on secondary/footer links. */
+.window-label,
+.import-illustration > p,
+.footer-bottom,
+.journey button span,
+.demo-heading > span,
+.doc-paths span,
+.cost-sheet > p,
+.start small,
+.tour-disclosure,
+.schedule-row > span,
+.schedule-row small,
+.schedule-row i,
+.on-air,
+.caption-compare small,
+.demo-chips span,
+.publish-row b,
+.demo-foot {
+  font-size: 12px !important;
+}
+
+.evidence-links a,
+footer a,
+.faq a,
+.accessibility details a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 @media (max-width: 760px) {
   .nav {
     display: grid;
