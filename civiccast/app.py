@@ -4141,9 +4141,10 @@ def _env_flag(name: str, *, default: bool) -> bool:
     norm = raw.strip().lower()
     if norm in {"1", "true", "yes", "on"}:
         return True
-    if norm in {"0", "false", "no", "off"}:
+    if norm in {"0", "false", "no", "off", "disabled", "n", "none"}:
         return False
-    return default
+    _LOG.warning("Unrecognized boolean value %r for %s; failing closed (False).", raw, name)
+    return False
 
 
 def _collect_component_refs(node: Any, seen: set[tuple[str, str]]) -> None:
@@ -4275,9 +4276,11 @@ def _install_agent_ready_public_routes(app: FastAPI) -> None:
                 "- Public OpenAPI schema (staff routes excluded): `/api/public/openapi.json`",
                 "- Access policy: `/robots.txt`",
                 "- Public assets & captions: `/api/public/assets`",
-                "- Public schedule & program guide: `/api/public/schedule`",
-                "- Public live channels & playback: `/api/public/live`",
-                "- Public podcast feeds: `/api/public/podcast`",
+                "- Upcoming schedule: `/api/public/schedule/coming-up`",
+                "- Channel program guide: `/api/public/programlog/channels/{channel_id}/guide`",
+                "- Current live stream status: `/api/public/live/current`",
+                "- Channel podcast RSS feed: `/api/public/podcast/{channel_id}.xml`",
+                "- Podcast episode audio: `/api/public/podcast/audio/{asset_id}.mp3`",
                 "",
                 "## Operator Controls",
                 "- Staff routes under `/api/staff/*` require a scoped operator bearer token.",

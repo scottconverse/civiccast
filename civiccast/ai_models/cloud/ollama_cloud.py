@@ -114,7 +114,13 @@ class OllamaCloudAdapter:
         )
         try:
             with egress.urlopen(request, timeout=self._TIMEOUT_SECONDS) as response:
-                payload = json.loads(response.read().decode("utf-8"))
+                max_bytes = 10 * 1024 * 1024
+                raw_bytes = response.read(max_bytes + 1)
+                if len(raw_bytes) > max_bytes:
+                    raise egress.CloudRuntimeUnavailableError(
+                        f"Ollama Cloud response exceeded {max_bytes} byte limit for {url}."
+                    )
+                payload = json.loads(raw_bytes.decode("utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
             raise egress.CloudRuntimeUnavailableError(
                 f"Ollama Cloud request failed for {url}. Check network and credentials."
