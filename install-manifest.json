@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "product": "CivicCast",
+  "summary": "Open-source civic broadcast platform combining native Windows playout, local AI captions, station backup, and a resident portal (Agent-Ready endpoints added on main post-1.0.0).",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "homepage": "https://scottconverse.github.io/civiccast/",
+  "repository": "https://github.com/scottconverse/civiccast",
+  "agent_readiness_level": 2,
+  "platforms": [
+    {
+      "os": "windows",
+      "arch": "x64",
+      "install_kind": "script",
+      "download_url": "https://github.com/scottconverse/civiccast/releases/download/v1.0.0/download_windows_release_artifacts.ps1",
+      "checksums_url": "https://github.com/scottconverse/civiccast/releases/download/v1.0.0/SHA256SUMS.txt",
+      "signature_note": "download_windows_release_artifacts.ps1 verifies SHA-256 hashes and setup.exe Azure Trusted Signing (Scott Converse) before installing.",
+      "silent_install": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File download_windows_release_artifacts.ps1 -Tag v1.0.0 -Version 1.0.0 -Install",
+      "headless_bootstrap": "civiccast doctor --json; civiccast installer health-check"
+    }
+  ],
+  "health_endpoints": [
+    "/health"
+  ],
+  "doctor_command": "civiccast doctor --json",
+  "public_endpoints": {
+    "robots_txt": "/robots.txt",
+    "llms_txt": "/llms.txt",
+    "openapi_public": "/api/public/openapi.json",
+    "api_base": "/api/public",
+    "mcp_public": null,
+    "mcp_agent": null
+  },
+  "operator_controls": {
+    "public_agents_default": true,
+    "ai_training_default": false,
+    "delegated_agents_default": false,
+    "token_auth": "scoped-bearer",
+    "policy_endpoints": [],
+    "audit_endpoint": null
+  },
+  "human_only_gates": [
+    "Operator staff authentication and token issuance (/api/staff/auth/*)",
+    "Installer commissioning and broadcast egress configuration"
+  ]
+}
